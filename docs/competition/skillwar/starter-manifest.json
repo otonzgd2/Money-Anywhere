@@ -62,6 +62,178 @@
         "docs/mockups/job-application.html",
         "docs/mockups/opportunity-map.html"
       ]
+    },
+    "event-scaffold": {
+      "use": "Disclosed team scaffold and reusable libraries per Booklet p.5. Build the contest AI logic and demo in Kiro on event day.",
+      "paths": [
+        "docs/competition/skillwar/event-day-ai-brief.md",
+        "docs/competition/skillwar/check-event-api.cjs",
+        "docs/competition/skillwar/stage-checklist.md",
+        "contracts/adapters/job-catalogue.js",
+        "contracts/adapters/money.js",
+        "contracts/adapters/store.js",
+        "contracts/adapters/geocoder.js",
+        "contracts/adapters/profile-facts.js",
+        "contracts/adapters/gov.js",
+        "contracts/adapters/gov-prefill-demo.js",
+        "contracts/adapters/demo-tax.js",
+        {
+          "source": "docs/competition/skillwar/starter/server.cjs",
+          "path": "contracts/starter-server.cjs"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/START-HERE.md",
+          "path": "START-HERE.md"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/event-brief.md",
+          "path": "event-brief.md"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/kiro-steering.md",
+          "path": ".kiro/steering/competition.md"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/gitignore",
+          "path": ".gitignore"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/env.example",
+          "path": ".env.example"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/.gitattributes",
+          "path": "app/.gitattributes"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/.gitignore",
+          "path": "app/.gitignore"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/.metadata",
+          "path": "app/.metadata"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/README.md",
+          "path": "app/README.md"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/analysis_options.yaml",
+          "path": "app/analysis_options.yaml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/.gitignore",
+          "path": "app/android/.gitignore"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/build.gradle.kts",
+          "path": "app/android/app/build.gradle.kts"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/debug/AndroidManifest.xml",
+          "path": "app/android/app/src/debug/AndroidManifest.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/AndroidManifest.xml",
+          "path": "app/android/app/src/main/AndroidManifest.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/kotlin/com/moneyanywhere/money_anywhere/MainActivity.kt",
+          "path": "app/android/app/src/main/kotlin/com/moneyanywhere/money_anywhere/MainActivity.kt"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/drawable-v21/launch_background.xml",
+          "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/drawable/launch_background.xml",
+          "path": "app/android/app/src/main/res/drawable/launch_background.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+          "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+          "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+          "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+          "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+          "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/values-night/styles.xml",
+          "path": "app/android/app/src/main/res/values-night/styles.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/main/res/values/styles.xml",
+          "path": "app/android/app/src/main/res/values/styles.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/app/src/profile/AndroidManifest.xml",
+          "path": "app/android/app/src/profile/AndroidManifest.xml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/build.gradle.kts",
+          "path": "app/android/build.gradle.kts"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/gradle.properties",
+          "path": "app/android/gradle.properties"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/gradle/wrapper/gradle-wrapper.jar",
+          "path": "app/android/gradle/wrapper/gradle-wrapper.jar"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/gradle/wrapper/gradle-wrapper.properties",
+          "path": "app/android/gradle/wrapper/gradle-wrapper.properties"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/gradlew",
+          "path": "app/android/gradlew"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/gradlew.bat",
+          "path": "app/android/gradlew.bat"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/android/settings.gradle.kts",
+          "path": "app/android/settings.gradle.kts"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/lib/api.dart",
+          "path": "app/lib/api.dart"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/lib/main.dart",
+          "path": "app/lib/main.dart"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/pubspec.lock",
+          "path": "app/pubspec.lock"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/pubspec.yaml",
+          "path": "app/pubspec.yaml"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/test/api_test.dart",
+          "path": "app/test/api_test.dart"
+        },
+        {
+          "source": "docs/competition/skillwar/starter/flutter/test/widget_test.dart",
+          "path": "app/test/widget_test.dart"
+        }
+      ]
     }
   }
 }

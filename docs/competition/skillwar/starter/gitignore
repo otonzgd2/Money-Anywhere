@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+contracts/.data/
+*.db-wal
+*.db-shm
+*.db-journal
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+.gradle/
+local.properties
+*.jks
+*.keystore
+*.apk
+*.aab
