@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ทางรอด | คู่มือวันแข่ง</title>
+<style>
+:root{--ink:#142b36;--muted:#4c626b;--accent:#086655;--paper:#f5f7f2;--card:#fff;--line:#cbd8ce;--mint:#dcefe3;--warn:#fff1cf;--shell:#143c38;--light:#ebf6eb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Leelawadee UI",Tahoma,sans-serif}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible{outline:3px solid #00766a;outline-offset:4px}code,pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:.87em}code{overflow-wrap:anywhere}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3ee;border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;margin:.7rem 0}.wrap{width:min(1100px,100% - 40px);margin-inline:auto}.hero{background:var(--shell);color:var(--light);padding:clamp(2rem,6vw,4.4rem) 0 2rem;border-bottom:6px solid #80d7ac}.kicker{font-size:.83rem;font-weight:750;letter-spacing:.08em;color:#c4e9d5;margin:0 0 .6rem}h1{font-size:clamp(2.25rem,6vw,4.3rem);line-height:1.14;margin:0;letter-spacing:-.032em}.hero .deck{font-size:clamp(1rem,2vw,1.23rem);max-width:66ch;margin:.9rem 0 1.25rem}.actions,.jump{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.actions a{font-weight:700;display:inline-block;border:1px solid #97c7b3;border-radius:.55rem;padding:.45rem .85rem;color:var(--light);text-decoration:none}.actions a:first-child{background:#bde9cb;color:var(--ink);border-color:#bde9cb}.actions a:hover{outline:2px solid #bde9cb}.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:1.6rem 0 0}.milestones div{background:#23534a;border:1px solid #5d9783;padding:.5rem .85rem;border-radius:.5rem}.milestones strong{font-size:1.25rem;display:block;font-variant-numeric:tabular-nums}.milestones span{font-size:.9rem}.jump{padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.92rem;gap:.65rem 1.25rem}main{padding-bottom:2.5rem}section{margin-top:2rem;scroll-margin-top:1rem}h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.025em;line-height:1.25;margin:0 0 .7rem}h3{font-size:1.05rem;margin:0 0 .4rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:.9rem 1rem;min-width:0}.card p,.card ul{margin:.4rem 0 0}.owner{display:inline-block;color:#133c31;background:var(--mint);border-radius:.35rem;padding:.1rem .38rem;margin-right:.3rem;font-size:.83em}.note,.danger{border-left:4px solid var(--accent);background:var(--mint);padding:.7rem .9rem;margin:.8rem 0}.danger{border-color:#936000;background:var(--warn)}p{margin:.55rem 0}ul,ol{padding-inline-start:1.55rem}li+li{margin-top:.3rem}.table-shell{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:.75rem}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.64rem .8rem;vertical-align:top;border-bottom:1px solid var(--line)}thead th{background:var(--mint);font-size:.9rem}tbody tr:last-child>*{border-bottom:0}tbody th{color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}tbody tr:nth-child(even){background:#f7faf6}.small{font-size:.9rem;color:var(--muted)}footer{padding:1rem 0 2rem;border-top:1px solid var(--line)}.checklist{list-style:none;margin:0;padding:0}.checklist li+li{margin-top:.5rem}.checklist label{display:flex;gap:.55rem;align-items:flex-start}.checklist input{margin-top:.43rem;accent-color:var(--accent);width:1rem;height:1rem;flex:none}details{border-bottom:1px solid var(--line);padding:.55rem 0}summary{font-weight:700;cursor:pointer}.key{font-weight:750}
+@media(max-width:660px){.wrap{width:calc(100% - 28px)}.grid{grid-template-columns:1fr}.milestones{gap:.35rem}.milestones div{padding:.4rem}.milestones span{font-size:.78rem}.milestones strong{font-size:1rem}th,td{padding:.52rem .5rem}tbody th{white-space:normal;min-width:7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:black;font-size:10pt}.wrap{width:100%}.hero{background:white;color:black;padding:0 0 .5rem;border-bottom:2px solid #222}.hero .kicker,.small{color:#444}.milestones div,.card{background:white;color:black;break-inside:avoid}.actions,.jump{display:none}section{margin-top:1rem}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:inherit}footer{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">ทางรอด · Money Anywhere · เวลาไทย</p>
+    <h1>คู่มือวันแข่ง</h1>
+    <p class="deck">ทีม 4 คนสร้างและทดสอบเส้นเดียวให้ผ่านก่อน เปิดแชตภาษาไทย → โมเดลเรียกเครื่องมือ → เห็นงานพร้อมที่มา → ยืนยันแล้วเปิดแผน</p>
+    <div class="actions">
+      <a href="Money-Anywhere-Event-Starter.zip">ดาวน์โหลดชุดตั้งต้น</a>
+      <a href="Money-Anywhere-Event-Prompts.md">เปิดพรอมต์สำหรับ Kiro</a>
+      <a href="#timeline">ดูตารางวันแข่ง</a>
+    </div>
+    <div class="milestones" aria-label="สามเวลาที่ต้องจำ">
+      <div><strong>11:00</strong><span>ตรวจเส้นหลักร่วมกัน</span></div>
+      <div><strong>13:30</strong><span>ล็อก build ที่จะส่ง</span></div>
+      <div><strong>14:00</strong><span>ปิดรับงานตาม Booklet</span></div>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+<nav class="jump" aria-label="สารบัญ">
+  <a href="#prepared">ของที่พร้อม</a><a href="#roles">เจ้าของงาน</a><a href="#timeline">ตารางเวลา</a><a href="#start">เริ่มใน Kiro</a><a href="#recover">แก้เมื่อสะดุด</a><a href="#submit">เช็กก่อนส่ง</a>
+</nav>
+<main>
+<section id="prepared">
+  <h2>ของที่พร้อมก่อนแข่ง</h2>
+  <div class="grid">
+    <article class="card"><h3>เปิด API และ Android shell ได้</h3><p>Starter มี AI-DLC 2.11.4 สำหรับ Kiro, OpenAPI และ API พื้นฐานสำหรับ health, consent, catalogue และ preview สิทธิ, Flutter shell, API client และคำสั่งเปิดแอปผ่าน USB หรือ Emulator</p></article>
+    <article class="card"><h3>นำข้อมูลซ้อมและเกณฑ์ตรวจมาใช้ได้</h3><p>มี SQLite ตัวอย่างติดป้าย <strong>DEMO / MOCK</strong>, inventory สำหรับแจ้งผู้จัด และตัวตรวจ HTTP สำหรับเทียบเส้นหลัก เปิด <code>START-HERE.md</code> ใน ZIP เพื่อเริ่มรัน</p></article>
+    <article class="card"><h3>ซ้อมเครื่องจริงก่อนเวลาเริ่ม</h3><p>ตรวจ Kiro กับ AI-DLC บนเครื่องคนที่ 1–3, Git บนบัญชีทีม, Flutter/SDK, <code>adb devices</code>, สาย USB, HDMI และเครื่องที่จะเปิดตัวสำรอง</p></article>
+    <article class="card"><h3>คนทำ Pitch เปิดงานได้เอง</h3><p>เตรียมเด็ค 6 หน้า โครงสาธิต 7 นาที คำตอบ Q&amp;A 2 นาที และตำแหน่งใส่ภาพจาก build วันงาน ใช้ผลที่ทีมสังเกตจริงตอนรับภาพและตัวเลข</p></article>
+  </div>
+  <p class="note">Starter ให้โครงกับข้อมูลต้นทาง ทีมจะสร้าง orchestration, guard, การค้นตามบริบท, confirmation และ UI ใน Kiro วันแข่ง พร้อมเก็บ Kiro Activity Log ของงานจริง</p>
+</section>
+<section id="roles">
+  <h2>เจ้าของงานและไฟล์</h2>
+  <div class="grid">
+    <article class="card"><h3><span class="owner">คนที่ 1</span> หัวหน้าทีมและ AI</h3><p>สร้าง repo, กำหนดสัญญาระหว่าง API กับ UI, ดู <code>main</code>, <code>event-brief.md</code>, <code>contracts/openapi.yaml</code> และ QA เขียน orchestration และ guard ใน <code>contracts/event/ai/</code> ช่วยทีมด้วยการแกะปัญหาและตรวจ integration</p></article>
+    <article class="card"><h3><span class="owner">คนที่ 2</span> Flutter และทดสอบบนมือถือ</h3><p>ดู <code>app/</code> ทั้งหมด ต่อ consent, chat, แถวผลค้น และการเปิดแผน ใช้ fixture จากรูปทรง OpenAPI ทดสอบ widget ระหว่างรอ API แล้วต่อเครื่องจริงตอนรวมงาน</p></article>
+    <article class="card"><h3><span class="owner">คนที่ 3</span> Backend, API และข้อมูล</h3><p>ดู <code>contracts/starter-server.cjs</code>, <code>contracts/event/backend/</code> และ fixtures/data ต่อ routes, catalogue และแผน เก็บแผนและกัน task ซ้ำที่ชั้นข้อมูล เก็บ mock ในฐานแยกของเครื่อง</p></article>
+    <article class="card"><h3><span class="owner">คนที่ 4</span> Pitch และสิ่งส่งมอบ</h3><p>ทำเด็คและวิดีโอในโฟลเดอร์แยก รับภาพ เวอร์ชัน และข้อจำกัดจากหัวหน้าทีม ถ้าพบสิ่งที่อยากปรับ ให้ส่งบันทึกสั้น ๆ ให้คนที่ 1 จัดลำดับ</p></article>
+  </div>
+  <ol>
+    <li>คนที่ 1 สร้าง commit เปิดงานหลัง 09:45 จากนั้นผู้เขียนทั้งสามคนใช้ clone แยกและ branch <code>p1-ai</code>, <code>p2-mobile</code>, <code>p3-backend</code> จาก SHA เดียว คนที่ 1 รวมเข้า <code>main</code></li>
+    <li>ก่อน 10:00 จด seam ใน <code>event-brief.md</code> ให้ชัดว่า UI ส่งอะไร, route ขออะไรจาก AI และ AI ได้อะไรจาก backend ใส่ชื่อฟังก์ชัน, รูปทรง input/output, error และ fixture สำหรับทดสอบ</li>
+    <li>ถ้าต้องเปลี่ยน OpenAPI หรือแตะไฟล์ของอีกคน ให้แจ้งคนที่ 1 พร้อมผลกระทบ เจ้าของไฟล์ทำ patch เดียวและแจ้ง SHA ให้ผู้ใช้สัญญานั้นอัปเดต</li>
+    <li>เปิด API และใช้ฐานข้อมูลของแต่ละ clone แยกกัน เริ่มทดสอบรวมโดยให้คนที่ 1 เลือก backend และ APK จาก commit เดียวเป็นเครื่องอ้างอิง</li>
+  </ol>
+</section>
+<section id="timeline">
+  <h2>ตารางวันแข่ง</h2>
+  <p class="small">เวลาที่เผื่อให้ AI รวมการอ่านพรอมต์ หน้าจออนุมัติ AI-DLC และการทดสอบรอบแรก เป็นงบเวลาเพื่อวางแผน เวลาจริงขึ้นกับโมเดล เครือข่ายและผล build</p>
+  <div class="table-shell">
+    <table aria-label="ตารางเวลาสำหรับทีมสี่คน">
+      <thead><tr><th scope="col">เวลา</th><th scope="col">งานที่ต้องได้</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">09:45–10:00</th><td><strong>เปิด repo และล็อกสัญญา.</strong> คนที่ 1 รับโจทย์ขยาย สร้าง repo ใหม่ นำเข้า Starter จด SHA ตรวจ AI-DLC และบอกทีมว่า seam กับเงื่อนไขผ่านคืออะไร</td></tr>
+        <tr><th scope="row">10:00–10:45</th><td><strong>Gen พร้อมกัน.</strong> คนที่ 1 ทำ AI <strong>30–40 นาที</strong> คนที่ 2 ทำ Flutter <strong>25–35 นาที</strong> คนที่ 3 ทำ API และ fixtures <strong>25–40 นาที</strong> คนที่ 4 ร่างเด็คแยก <strong>25–35 นาที</strong></td></tr>
+        <tr><th scope="row">10:45</th><td><strong>รวมครั้งแรก.</strong> คนที่ 1 รวม AI และ backend ให้รันด้วยคำสั่งเดียว แล้วให้ Flutter ต่อ OpenAPI จริง เก็บ SHA และผลตรวจแรก</td></tr>
+        <tr><th scope="row">11:00</th><td><strong>จุดตัดสินใจ.</strong> ต้องสังเกตคำขอสด → tool call → ผลมีที่มา → ยืนยัน → เปิดแผน ถ้ายังขาด ให้ตัดหน้ารองและแก้จุดที่ขาดในเส้นนี้</td></tr>
+        <tr><th scope="row">11:00–12:00</th><td>แก้ consent, เขตและการดูงานอื่น, ผลว่าง, provider fallback, ลิงก์และ retry ด้วย action ID เดิม ทดสอบ HTTP และ Android จริงเท่าที่ทำได้</td></tr>
+        <tr><th scope="row">12:00–13:00</th><td>เปิด repo ให้กรรมการอ่าน ตรวจสิทธิจากอีกเครื่อง ซ้อมมีเวลา 7+2 นาที ส่งภาพและผลจาก build จริงให้คนที่ 4</td></tr>
+        <tr><th scope="row">13:00–13:30</th><td>แก้เฉพาะปัญหาที่ทำให้รัน สาธิต หรือส่งงานไม่ได้ รัน smoke check ซ้ำ และล็อก SHA กับ APK เวลา <strong>13:30</strong></td></tr>
+        <tr><th scope="row">13:30–13:45</th><td>ส่งออก Kiro Activity Log JSON ตรวจวิดีโอสำรอง เด็คและลิงก์ ตั้งเป้ากดส่งภายใน <strong>13:45</strong></td></tr>
+        <tr><th scope="row">14:00</th><td>ปิดรับอย่างเป็นทางการ เก็บหลักฐานเวลาส่งและลิงก์ที่กรรมการเข้าถึงได้</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="start">
+  <h2>เปิด Kiro และเริ่ม Gen</h2>
+  <p>ใช้คนละ AI-DLC intent และเปิด Kiro ใน clone ของตัวเอง ถ้าใช้ IDE เลือก agent <strong>aidlc</strong> ก่อนเริ่ม ถ้าใช้ CLI ให้รัน <code>kiro-cli --v3</code></p>
+  <div class="grid">
+    <div class="card">
+      <h3>ตรวจเครื่องกับชุดตั้งต้น</h3>
+      <pre><code>node preflight-event.cjs
+node contracts/starter-server.cjs</code></pre>
+      <p class="small">รัน preflight หลังแตก ZIP และก่อนแก้ไฟล์ ตรวจเครื่องมือและ <code>aidlc doctor --offline</code> ในคำสั่งเดียว เครื่องแต่ละคนต้องติดตั้ง <code>aidlc</code> และเปิด Kiro ได้</p>
+      <p class="small">เปิดอีก terminal แล้วรันตัวตรวจตอน API เปิดอยู่ หลังเริ่มแก้ไฟล์แล้วตรวจ AI-DLC ซ้ำด้วย <code>aidlc doctor --offline</code></p>
+      <pre><code>node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --starter</code></pre>
+    </div>
+    <div class="card">
+      <h3>วางพรอมต์เดียวต่อเจ้าของงาน</h3>
+      <p>คัดลอกบล็อกของตัวเองจาก <a href="Money-Anywhere-Event-Prompts.md">ไฟล์พรอมต์สำหรับ Kiro</a> ใช้ <code>/aidlc --scope express ...</code> ทีมใช้เฉพาะไฟล์ที่ตัวเองเป็นเจ้าของ และยึดโจทย์ใน <code>event-brief.md</code></p>
+      <p class="small">โมเดลที่ Kiro ใช้สร้างโค้ดกับโมเดลที่ backend เรียกตอนสาธิตตั้งค่าแยกกัน ทดสอบเส้นที่เรียกโมเดลจากแอปจริงก่อนยืนยันว่า live ผ่าน</p>
+    </div>
+  </div>
+  <p class="note">ตอนส่งต่องาน แจ้งเพียง <span class="key">SHA, เปลี่ยนอะไร, คำสั่งที่รัน, ผลที่เห็น และสิ่งที่รอ</span> เพื่อให้หัวหน้าทีมรวมและทดสอบได้ทันที</p>
+</section>
+<section id="recover">
+  <h2>ตัดสินใจเมื่อสะดุด</h2>
+  <details open><summary>11:00 แล้วยังขาดเส้นหลัก</summary><p>คนที่ 1 ชี้รอยต่อที่ขาด เช่น API ยังไม่คืน row หรือ Flutter ยังเปิดแผนไม่ได้ ให้เจ้าของแก้จุดนั้นก่อน หยุดหน้ารองและ polish ชั่วคราว คง consent, ที่มาและการยืนยันก่อนเขียน</p></details>
+  <details open><summary>โมเดลจริงตอบช้าหรือ timeout</summary><p>เก็บผล timeout และสาธิต rules fallback ที่ป้ายแสดงสถานะจริง ใช้ <code>--require-live</code> ตรวจ provider เมื่อกลับมา และจดผลที่สังเกตได้</p></details>
+  <details open><summary>พบ regression หรือเวลาซ้อมลดลง</summary><p>คนที่ 1 เลือก SHA ล่าสุดที่ผ่าน smoke และ build ของ SHA นั้น จดสิ่งที่โหมดนี้ทำได้จริง หากต้องใช้วิดีโอสำรอง ให้เปิดคลิปจากผลงานวันแข่งและนับเวลาไม่เกิน 3 นาที</p></details>
+  <p class="danger">หลังกำหนด build แล้ว อย่าให้สองคนซ้อนแก้ไฟล์เดียวกัน คนที่ 1 ตัดสินว่าจะรับ patch ใหม่หรือใช้ SHA ที่ผ่านแล้ว</p>
+</section>
+<section id="submit">
+  <h2>เช็กก่อนส่ง</h2>
+  <div class="card">
+    <ul class="checklist">
+      <li><label><input type="checkbox"> <span>GitHub repo ใหม่และสิทธิ Public หรือ Shared ใช้ได้จากเครื่องอื่น ตรวจเวลา repo และ commit แรก</span></label></li>
+      <li><label><input type="checkbox"> <span>APK กับ API มาจาก SHA ที่ล็อกไว้ ทดสอบหลักฐาน tool call, source และ confirm ก่อนเดินขึ้นเวที</span></label></li>
+      <li><label><input type="checkbox"> <span>ส่ง Kiro Activity Log JSON จาก session ที่พัฒนา AI จริง และเปิดตรวจว่าไฟล์อ่านได้</span></label></li>
+      <li><label><input type="checkbox"> <span>เด็คไม่เกิน 8 หน้าเนื้อหา วิดีโอสำรองไม่เกิน 3 นาที ลิงก์ทั้งสองเปิดได้</span></label></li>
+      <li><label><input type="checkbox"> <span>README และเด็คบอกโค้ดตั้งต้นและข้อมูลที่ใช้จริง ติดป้าย DEMO / MOCK ในเส้นสาธิตที่ใช้ข้อมูลตัวอย่าง</span></label></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="wrap small">อ้างอิง Participant Booklet หน้า 5–7 และ 11 กับคู่มือวันแข่งใน Starter ส่วนช่วงเวลา Gen เป็นเวลาที่ทีมเผื่อสำหรับรอบแรก</footer>
+</div>
+</body>
+</html>

@@ -5,7 +5,7 @@ const manifest = require('./starter-manifest.json');
 
 const source = resolve(__dirname, '../../..');
 const optional = { '--with-reference-data': ['reference-data'], '--with-mock-inputs': ['mock-inputs'],
-  '--event-kit': ['reference-data', 'mock-inputs', 'event-scaffold'] };
+  '--event-kit': ['reference-data', 'mock-inputs', 'event-scaffold', 'kiro-aidlc'] };
 const usage = 'node docs/competition/skillwar/export-starter.cjs <new-directory> [--event-kit | --with-reference-data --with-mock-inputs]';
 
 function run([destination, ...flags]) {
@@ -23,7 +23,16 @@ function run([destination, ...flags]) {
   const safePath = path => typeof path === 'string' && !isAbsolute(path) && !path.includes('\\') && !path.includes(':') &&
     !path.split('/').some(part => !part || ['.', '..', '.git'].includes(part.toLowerCase()));
   for (const group of groups) {
-    for (const entry of manifest.groups[group].paths) {
+    const { paths, frameworkManifest } = manifest.groups[group];
+    let frameworkPaths = [];
+    if (frameworkManifest) {
+      if (!safePath(frameworkManifest)) throw new Error('Invalid AI-DLC framework manifest path');
+      const framework = JSON.parse(readFileSync(join(source, frameworkManifest), 'utf8'));
+      if (framework.harnessDir !== '.kiro' || !framework.files) throw new Error('Invalid Kiro AI-DLC manifest');
+      frameworkPaths = Object.keys(framework.files);
+      if (frameworkPaths.some(path => !path.startsWith('.kiro/'))) throw new Error('AI-DLC files must be inside .kiro/');
+    }
+    for (const entry of [...paths, ...frameworkPaths]) {
       const { source: from, path } = typeof entry === 'string' ? { source: entry, path: entry } : entry;
       if (!safePath(from) || !safePath(path)) throw new Error(`Invalid manifest path in ${group}`);
       if (entries.has(path) && entries.get(path) !== from) throw new Error(`Conflicting sources for ${path}`);
