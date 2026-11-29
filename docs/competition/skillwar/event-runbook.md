@@ -43,6 +43,8 @@ git status --short
 
 เปิดโฟลเดอร์ใหม่ใน Kiro ด้วย credential วันงาน วางโจทย์ขยายและทำ [ใบงาน Kiro](kiro-build.md) Commit เป็นช่วงตามงานจริง แล้วอัปเดต README ส่งงานให้มีชื่อทีม วิธีรัน สรุปโจทย์ ชื่อผู้ใช้เป้าหมาย สิ่งที่สร้างวันแข่ง รายการ pre-built, data disclosure และลิงก์สิ่งส่งมอบ
 
+เมื่อต้องการชุดที่เปิด API และ Flutter shell ได้ทันที ให้เพิ่ม `--event-kit` ซึ่งรวม reference และ mock data พร้อมโครงตั้งต้นที่ระบุใน inventory เปิด `START-HERE.md` ในโฟลเดอร์ที่ export แล้วรัน smoke check ก่อนเริ่ม [พรอมต์ Kiro วันแข่ง](event-day-ai-brief.md) ชุดเอกสารเดิมยัง export ได้ด้วยคำสั่งด้านบน
+
 ## รัน baseline สำหรับซ้อม
 
 ใช้ checkout ของ repo เตรียมงานที่มีชุดเอกสารนี้และตรวจ commit ด้วย `git log -1 --oneline` หากเทียบพฤติกรรมที่บันทึกไว้ ให้เปิด worktree เพิ่มที่ [commit ฐานของคะแนนเริ่มต้น](https://github.com/otonzgd2/Money-Anywhere/tree/8efb63bb57e88fcb8cfd489d155ffe9cba025401) ส่วนพฤติกรรมแชตและ AI ที่ปิดช่องว่างแล้วใช้ [`8e2c8d6`](https://github.com/otonzgd2/Money-Anywhere/tree/8e2c8d6) ใช้ Node 24.22.1, Flutter 3.50.1, Dart 3.14.0 และ Android SDK/NDK ตาม Gradle ของแอป
