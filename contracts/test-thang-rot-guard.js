@@ -655,6 +655,52 @@ async function openCatalogueChat(options = {}) {
   return { api, searched, districtsOf, calls, jobDbFile };
 }
 
+test('soft fallback keeps the requested district and kitchen filter', async () => {
+  const { api } = await openCatalogueChat({ timeout: true, server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' } });
+  await person(api, { profile: { district: 'บางนา' } });
+  const convo = await chat(api);
+  const first = await convo.send('แม่ทำครัวได้ อยากได้งานใกล้บ้านมีนบุรี ช่วยหาที');
+  assert.equal(first.aiStatus, 'fallback_rules');
+  assert.equal(first.jobSearch.district, 'มีนบุรี');
+  assert.equal(first.jobSearch.skill, 'ช่วยงานครัว');
+  assert.ok(first.opportunityLinks.length);
+  assert.ok(first.opportunityLinks.every(link => link.district === 'มีนบุรี'));
+  const follow = await convo.send('ทำครัวได้อย่างเดียว');
+  assert.equal(follow.jobSearch.district, 'มีนบุรี');
+  assert.equal(follow.jobSearch.skill, 'ช่วยงานครัว');
+  assert.ok(follow.opportunityLinks.every(link => link.district === 'มีนบุรี'));
+  assert.ok(follow.opportunityLinks.every(link => !link.title.includes('เสิร์ฟ')));
+});
+
+test('model money guard checks actual amounts, not arbitrary numbers in tool results', () => {
+  const { guardMoney } = require('./adapters/agent');
+  const results = [JSON.stringify({ rulesVersion: '2026-5000', items: [{ amount: { basis: 'none' }, reasons: [{ text: 'รหัส 9000' }] }, { money: { min: 14000, max: 17500 } }] })];
+  assert.doesNotMatch(guardMoney('ครัวเรือนละ 5,000 - 9,000 บาท', results), /5,000|9,000/);
+  assert.match(guardMoney('ค่าจ้าง 14,000 - 17,500 บาท', results), /14,000 - 17,500 บาท/);
+  assert.doesNotMatch(guardMoney('เงินช่วย 5,000 บาท', results), /5,000/);
+  assert.doesNotMatch(guardMoney('ได้เงินร้อยละ 50 หรือ 50%', results), /50/);
+});
+
+test('soft job request searches when the model only claims to search', async () => {
+  const { api } = await openCatalogueChat({ noSearch: true, server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' } });
+  await person(api, { profile: { district: 'มีนบุรี' } });
+  const turn = await (await chat(api)).send('ช่วยหางานทำอาหารแถวมีนบุรี');
+  assert.equal(turn.aiStatus, 'fallback_rules');
+  assert.ok(turn.opportunityLinks.length);
+  assert.ok(turn.opportunityLinks.every(link => link.district === 'มีนบุรี'));
+});
+
+test('soft chat supplies Bangkok service references without writing personal data', async () => {
+  const { api, calls } = await openCatalogueChat({ noSearch: true, server: { guardMode: 'soft' } });
+  await person(api);
+  const before = await api('GET', '/v1/me/facts');
+  const turn = await (await chat(api)).send('แม่เสียแล้ว มีเงินช่วยค่าจัดการศพผู้สูงอายุไหม ต้องติดต่อที่ไหน');
+  assert.equal(usedTool(turn, 'search_bangkok_services'), true);
+  assert.match(calls.at(-1).systemPrompt, /เงินสงเคราะห์ค่าจัดการศพผู้สูงอายุ/);
+  assert.deepEqual(await api('GET', '/v1/me/facts'), before);
+  assert.equal((await api('GET', '/v1/tasks')).items.length, 0);
+});
+
 test('D3-01 หางานใกล้บ้านใช้เขตในโปรไฟล์ ไม่ได้งานเขตอื่น', async () => {
   const { api, searched, districtsOf } = await openCatalogueChat();
   await person(api, { profile: { district: 'บางนา' } });

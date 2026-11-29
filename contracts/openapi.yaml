@@ -275,6 +275,52 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '422': { $ref: '#/components/responses/Error' }
 
+  /v1/bangkok-services:
+    get:
+      operationId: listBangkokServices
+      tags: [Money]
+      summary: "ข้อมูลอ้างอิงสิทธิและบริการในกรุงเทพฯ ไม่ใช่การยืนยันสิทธิรายบุคคล"
+      parameters:
+        - { $ref: '#/components/parameters/DeviceId' }
+        - { name: id, in: query, schema: { type: string } }
+        - { name: query, in: query, schema: { type: string }, description: "ค้นด้วยคำสั้นที่อยู่ในชื่อ กลุ่ม หรือเงื่อนไข" }
+      responses:
+        '200':
+          description: "รายการอ้างอิงพร้อมวันค้นและแหล่งข้อมูล"
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [available, items, notice]
+                properties:
+                  available: { type: boolean }
+                  notice: { type: string }
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, title, groups, scope, amountDescription, criteria, contact, documents, sources, researchedAt, dataStatus]
+                      properties:
+                        id: { type: string }
+                        title: { type: string }
+                        groups: { type: string }
+                        scope: { type: string }
+                        amountDescription: { type: string }
+                        criteria: { type: string }
+                        contact: { type: string }
+                        documents: { type: string }
+                        researchedAt: { type: string, format: date }
+                        dataStatus: { type: string, enum: [curated_reference] }
+                        sources:
+                          type: array
+                          items:
+                            type: object
+                            required: [title, url]
+                            properties:
+                              title: { type: string }
+                              url: { type: string }
+        '400': { $ref: '#/components/responses/Error' }
+
   /v1/money:
     get:
       operationId: getMoneyOverview

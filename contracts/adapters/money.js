@@ -64,7 +64,7 @@ function createMoney(ref) {
     return { status: p.resultIfMet || 'likely', reasons, amount, nextQuestion: amount.needsFact ? question(amount.needsFact) : undefined, dataStatus: 'curated' };
   }
 
-  const item = (p, e) => ({ id: p.id, title: p.title, icon: p.icon, kind: p.kind, payer: p.payer, status: e.status, amount: strip(e.amount), reasons: e.reasons, nextQuestion: e.nextQuestion, rulesVersion: p.version, dataStatus: e.dataStatus, alreadyReceiving: e.alreadyReceiving || undefined });
+  const item = (p, e) => ({ id: p.id, title: p.title, icon: p.icon, kind: p.kind, payer: p.payer, status: e.status, amount: strip(e.amount), reasons: e.reasons, nextQuestion: e.nextQuestion, rulesVersion: p.version, dataStatus: p.dataStatus === 'mock' ? 'mock' : e.dataStatus, alreadyReceiving: e.alreadyReceiving || undefined });
   const strip = a => { const { needsFact, ...rest } = a; return rest; };
 
   return {

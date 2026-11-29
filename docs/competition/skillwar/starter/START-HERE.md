@@ -16,4 +16,10 @@ API ตั้งต้นรองรับ health, app-config, taxonomies, priv
 
 ในการส่งงาน ให้ใช้ `STARTER-INVENTORY.json` ระบุไฟล์เริ่มต้น ไฟล์ SQLite, demo personas และ fixtures ในกลุ่ม `mock-inputs` เป็นข้อมูลที่ทีมเตรียมไว้ แสดง `DEMO / MOCK` กับผลที่อิงข้อมูลนั้นและแจ้งกรรมการ เก็บ `api-examples.json` ไว้ตรวจรูปร่าง response คำนวณผล AI จากอินพุตและ tool ในการรันจริง
 
+เคสพิชแม่มีนบุรีอยู่ใน `contracts/fixtures/minburi-pitch-demo.json` เป็นข้อมูลสมมติ รายการช่วยเหลือสองรายการแสดงยอดรอตรวจและไม่ยืนยันสิทธิ Starter แสดงได้ผ่าน money preview แต่ยังไม่ได้เชื่อมตัวละครกับ ThaID จำลอง แชต การ์ดสิทธิ หรือการกรองงานตามพิช ให้ P1–P3 ทำและทดสอบเส้นนี้ใน Kiro ตาม [พรอมต์วันแข่ง](Money-Anywhere-Event-Prompts.md) อย่าใช้ข้อความตอบสำเร็จรูปเป็นผล AI
+
+ดูสถานะและงานที่ยังต้องทดสอบใน [เคสพิชแม่มีนบุรี](docs/competition/skillwar/pitch-minburi-status.md)
+
+ฐาน `docs/entities/database-script/demo/bangkok-services.db` มี 25 รายการอ้างอิงสิทธิและบริการในกรุงเทพฯ จากการค้นวันที่ 27 พ.ย. 2569 เรียก `GET /v1/bangkok-services` พร้อม `X-Device-Id` เพื่อดูรายการหรือใส่ `query` ค้นคำสั้น ๆ ข้อมูลนี้ไม่ใช่สิทธิรายบุคคล เงินกู้เป็นหนี้ และต้องตรวจเงื่อนไขปัจจุบันกับหน่วยงาน
+
 จดผลจริงใน [เช็กลิสต์พร้อมขึ้นเวที](docs/competition/skillwar/stage-checklist.md) และใช้ [คู่มือวันแข่ง](docs/competition/skillwar/event-runbook.md) สำหรับเวลาส่ง, บทสาธิต, Android, เด็ค และวิดีโอสำรอง

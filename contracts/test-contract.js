@@ -147,6 +147,12 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
   await call('patchFacts', { body: { work: 'ถูกเลิกจ้าง', wage: 12000 }, expect: 200 });
 
   // Money: where is my money
+  const services = await call('listBangkokServices', { expect: 200 });
+  check('Bangkok public service catalogue has 25 dated references, not confirmed payments', services.data.available === true
+    && services.data.items.length === 25 && services.data.items.every(item => item.dataStatus === 'curated_reference'
+      && item.researchedAt === '2026-11-27' && item.sources.length > 0));
+  const searchedServices = await call('listBangkokServices', { query: { query: 'ค่าจัดการศพ' }, expect: 200 });
+  check('Bangkok service catalogue searches a known public service', searchedServices.data.items.some(item => item.id === 'bkk-service-15'));
   const mo = await call('getMoneyOverview', { expect: 200 });
   const byId = Object.fromEntries(mo.data.items.map(i => [i.id, i]));
   check('dismissed: unemployment likely at 60% of the wage, from curated rules', byId.unemployment.status === 'likely' && byId.unemployment.amount.value === 7200 && byId.unemployment.amount.basis === 'calc' && byId.unemployment.dataStatus === 'curated');

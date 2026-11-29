@@ -4,12 +4,17 @@ const { createServer } = require('node:http');
 const { join } = require('node:path');
 const { BANGKOK_INFO_PATH, BANGKOK_DEMO_PROVIDER, normalizeJobText, openJobCatalogue } = require('./adapters/job-catalogue');
 const { createMoney } = require('./adapters/money');
+const { loadBangkokServices, searchBangkokServices } = require('./adapters/bangkok-services');
 const ref = require('./fixtures/reference.json');
+const pitch = require('./fixtures/minburi-pitch-demo.json');
+Object.assign(ref.facts, pitch.facts);
+ref.moneyPrograms.push(...pitch.moneyPrograms);
 const config = require('./app-config.sample.json');
 
 const port = Number(process.env.PORT ?? 8080);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be 1–65535');
 const root = join(__dirname, '..');
+const bangkokServices = loadBangkokServices(join(root, 'docs/entities/database-script/demo/bangkok-services.db'));
 const data = join(__dirname, '.data');
 const dbFile = process.env.JOB_DB_FILE || join(data, `starter-${port}.db`);
 if (!process.env.JOB_DB_FILE) {
@@ -105,6 +110,7 @@ const server = createServer(async (req, res) => {
       featureFlags: { ...config.featureFlags, govConnected: false, demo: true } });
     if (method === 'GET' && path === '/v1/taxonomies') return send(200, { ...ref.taxonomies, facts: ref.facts });
     if (method === 'GET' && path === '/v1/privacy/notice') return send(200, notice);
+    if (method === 'GET' && path === '/v1/bangkok-services') return send(200, searchBangkokServices(bangkokServices, { id: url.searchParams.get('id'), query: url.searchParams.get('query') }));
     if (path === '/v1/me/consents') {
       if (method === 'GET') {
         const items = consents.get(device) || [];

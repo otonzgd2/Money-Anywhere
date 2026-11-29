@@ -4,11 +4,27 @@
 // Money figures in replies must come from tool results; others are removed.
 const { createResponsesClient } = require('./responses');
 
-const MONEY_RE = /(฿\s?\d[\d,.]*|\d[\d,.]*\s?(บาท|baht|THB))/gi;
+const MONEY_RE = /(?:฿\s*\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:[-–]\s*\d[\d,]*(?:\.\d+)?\s*)?(?:บาท|baht|THB))/gi;
 
-function guardMoney(reply, toolJson) {
-  const known = new Set((toolJson.match(/\d+(\.\d+)?/g) || []));
-  return String(reply || '').replace(MONEY_RE, m => (known.has(m.replace(/[^\d.]/g, '')) ? m : '(ดูยอดในแอป)'));
+function guardMoney(reply, toolResults) {
+  const known = new Set();
+  const walk = (value, inAmount = false, inSummary = false) => {
+    if (!value || typeof value !== 'object') return;
+    if (Array.isArray(value)) return value.forEach(item => walk(item, inAmount, inSummary));
+    for (const [key, child] of Object.entries(value)) {
+      if (typeof child === 'number' && Number.isFinite(child)
+          && (inAmount && ['value', 'min', 'max'].includes(key) || inSummary && ['monthly', 'once'].includes(key))) known.add(String(child));
+      else if (typeof child === 'object') walk(child, inAmount || key === 'money' || key === 'amount', key === 'summary');
+    }
+  };
+  for (const result of Array.isArray(toolResults) ? toolResults : []) {
+    try { walk(JSON.parse(result)); } catch { /* Ignore malformed tool output. */ }
+  }
+  return String(reply || '').replace(/(?:ร้อยละ\s*\d[\d,.]*|\d[\d,.]*\s*(?:%|เปอร์เซ็นต์))/gi, '(ตรวจอัตรากับหน่วยงาน)')
+    .replace(MONEY_RE, match => {
+    const amounts = match.match(/\d[\d,]*(?:\.\d+)?/g) || [];
+    return amounts.length && amounts.every(value => known.has(value.replace(/,/g, ''))) ? match : '(ดูยอดในแอป)';
+  });
 }
 
 function guardReferences(reply, results) {
@@ -23,6 +39,8 @@ function guardReferences(reply, results) {
 // The chat bubble renders plain text, so Markdown from the model would show as raw symbols.
 function plainText(reply) {
   return String(reply || '')
+    .replace(/<tools\b[^>]*>[\s\S]*?<\/tools\s*>/gi, '')
+    .replace(/<call:[^>]*\/?\s*>/gi, '')
     .replace(/^#{1,6}\s+/gm, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/__(.+?)__/g, '$1')
@@ -33,6 +51,7 @@ function plainText(reply) {
 function guardPromises(reply, pending) {
   const has = tool => pending.some(action => action.tool === tool);
   return String(reply || '').split(/(?<=[.!?。！？\n])|(?=เดี๋ยว|ฉันจะ|เราจะ)/).filter(sentence => {
+    if (/(?:กด|คลิก).{0,12}(?:ยืนยัน|บันทึก)/.test(sentence) && !pending.length) return false;
     if (/(?:จะ|เดี๋ยว|กำลัง|ได้|แล้ว|ระบบส่ง).{0,24}(?:แจ้งเตือน|ตั้งเตือน)|(?:แจ้งเตือน|ตั้งเตือน).{0,20}(?:ให้|แล้ว|เมื่อ)/.test(sentence)) return has('snooze_task');
     if (/สมัคร(?:งาน|รายการ)?(?:นี้)?.{0,15}ให้/.test(sentence)) return false;
     if (/บันทึก.{0,24}(?:ให้.*แล้ว|เรียบร้อยแล้ว|แล้ว)/.test(sentence)) return has('create_task');
@@ -212,7 +231,7 @@ function createAgent(opts = {}) {
     provider: configured ? 'openai_compatible' : 'rules',
     async respond({ text, history = [], memory = [], profile = {}, tools, systemPrompt, signal, fallback }) {
       if (!configured) return fallback ? fallback() : rulesAgent({ text, tools });
-      const calls = [], pending = [], mem = [], savedMoneyIds = [], results = []; let toolJson = '';
+      const calls = [], pending = [], mem = [], savedMoneyIds = [], results = [];
       const specs = Object.entries(tools).map(([name, t]) => ({ type: 'function', function: { name, description: t.description, parameters: t.parameters } }));
       const responseTools = responses && specs.map(({ type, function: spec }) => ({ type, ...spec, strict: false }));
       // systemPrompt comes from fixtures/assistant-policy.json (scope + checklist + current step).
@@ -233,7 +252,7 @@ function createAgent(opts = {}) {
           signal?.throwIfAborted();
           if (!msg.tool_calls || !msg.tool_calls.length) {
             if (typeof msg.content !== 'string' || !msg.content.trim()) throw new Error('Empty model reply');
-            const reply = plainText(guardReferences(guardMoney(msg.content, toolJson), results));
+            const reply = plainText(guardReferences(guardMoney(msg.content, results), results));
             return { aiStatus: 'ok', reply, toolCalls: calls, pending, memory: mem, quickReplies: [], savedMoneyIds };
           }
           if (response) {
@@ -258,7 +277,7 @@ function createAgent(opts = {}) {
               if (task) { savedMoneyIds.push(task.moneyId); out = { status: 'already_saved', task }; }
               else { pending.push({ tool: name, args, label: tool.label(args) }); out = { status: 'waiting_for_user_confirmation' }; }
             }
-            const s = JSON.stringify(out); toolJson += s;
+            const s = JSON.stringify(out);
             messages.push(response
               ? { type: 'function_call_output', call_id: tc.id, output: s }
               : { role: 'tool', tool_call_id: tc.id, content: s });

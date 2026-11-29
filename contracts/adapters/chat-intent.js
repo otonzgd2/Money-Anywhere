@@ -15,7 +15,7 @@ const benefitTopics = {
 const followPayment = /เบี้ย.*(?:ไม่เข้า|ค้าง)|สถานะ(?:การ)?รับเบี้ย|ยังไม่ได้รับเบี้ย|ติดตาม(?:เงิน|เบี้ย)/;
 const eligibility = /เช็[กค]สิทธิ|ตรวจสิทธิ|มีสิทธิ[์]?ไหม|ควรได้เงินอะไร|สิทธิที่อาจช่วย|อยากรู้.*สิทธิ/;
 const programRequest = /(?:เงินช่วยเหลือ|โครงการ|ประกาศ).*(?:สิทธิ|รับ(?:ได้|เงิน)|เช็[กค])|(?:เช็[กค]|สิทธิ).*(?:เงินช่วยเหลือ|โครงการ)/;
-const jobRequest = /หางาน|(?:หา|ขอ|มี|แนะนำ|อยาก|ช่วย).{0,24}(?:ทำ|งาน)(?:ที่|จาก)บ้าน|อยากทำงาน|ทำงาน(?:อะไร|ที่บ้าน|จากบ้าน)|(?:งาน|รายได้)(?:เสริม|เพิ่ม)|ฝึกอาชีพ/;
+const jobRequest = /หางาน|อยากได้งาน|(?:หา|ขอ|มี|แนะนำ|อยาก|ช่วย).{0,24}(?:ทำ|งาน)(?:ที่|จาก)บ้าน|อยากทำงาน|ทำงาน(?:อะไร|ที่บ้าน|จากบ้าน)|(?:งาน|รายได้)(?:เสริม|เพิ่ม)|ฝึกอาชีพ/;
 const targetRequest = /อยาก(?:ได้|มี)(?:เงิน|ตัง|รายได้|เพิ่ม)|อยากได้(?=\s*\d)|อยากให้ถึง|(?:ขอ|ช่วย|วางแผน)?หาเงิน|เป้าหมายรายได้|ได้เงินเพิ่ม|ต้องการ(?:เงิน|รายได้|\s*\d)|อยากได้เดือนละ/;
 const expense = /ค่าเช่า(?:ห้อง|บ้าน)?|ค่าไฟ|ค่าน้ำ|ค่าเดินทาง|ค่าเทอม|ค่ากิน|ค่าใช้จ่าย/;
 const monthly = /รายเดือน|เดือนละ|ต่อเดือน|\/เดือน/;
@@ -36,7 +36,8 @@ function topicRequests(raw) {
   if (!topics.some(topic => topic.id === 'old_age') && followPayment.test(text) && /เบี้ย/.test(text)) {
     topics.push({ id: 'old_age', index: text.indexOf('เบี้ย'), mode: 'payment' });
   }
-  const income = jobRequest.exec(text) || targetRequest.exec(text);
+  const relief = /น้ำท่วม|อุทกภัย|ภัยพิบัติ/.test(text) && /ช่วย|เยียวยา|สิทธิ/.test(text);
+  const income = jobRequest.exec(text) || (!relief && targetRequest.exec(text));
   if (!topics.length && programRequest.test(text)) {
     topics.push({ id: 'program', index: 0, amount: parseGoal(text).amount });
   }
