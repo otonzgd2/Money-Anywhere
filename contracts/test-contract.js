@@ -26,6 +26,42 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
   const called = new Set(), results = [];
   const check = (name, ok, extra) => results.push((ok ? 'PASS ' : 'FAIL ') + name + (ok || !extra ? '' : ' -> ' + extra));
 
+  const { spawnSync } = require('node:child_process');
+  const { DatabaseSync: StartupDatabase } = require('node:sqlite');
+  const startupDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ma-catalogue-startup-'));
+  try {
+    const invalidDb = path.join(startupDir, 'invalid.db');
+    const incompatibleDb = path.join(startupDir, 'incompatible.db');
+    fs.writeFileSync(invalidDb, 'not a database');
+    const incompatible = new StartupDatabase(incompatibleDb);
+    incompatible.exec('CREATE TABLE job_posting (id TEXT PRIMARY KEY)');
+    incompatible.close();
+    for (const [name, jobDbFile, message] of [
+      ['missing configuration', '', /JOB_DB_FILE is required/],
+      ['missing file', path.join(startupDir, 'missing.db'), /JOB_DB_FILE: .* does not exist/],
+      ['invalid file', invalidDb, /JOB_DB_FILE: invalid SQLite job catalogue/],
+      ['incompatible schema', incompatibleDb, /JOB_DB_FILE: incompatible SQLite job catalogue/]
+    ]) {
+      const startup = spawnSync(process.execPath, [path.join(__dirname, 'mock-server.js')], {
+        cwd: startupDir, encoding: 'utf8', timeout: 5000,
+        env: { ...process.env, JOB_DB_FILE: jobDbFile, PORT: '0', DATA_FILE: '', AI_LOG_FILE: '', APP_MODE: 'demo',
+          LIVE: '0', JOB_AUTO_SYNC: '0', JOBICY_SYNC: '0', JOB_FEEDS_FILE: '' }
+      });
+      check(`SQLite CLI refuses ${name} before listening`, !startup.error && startup.status === 1
+        && message.test(startup.stderr) && !startup.stdout.includes('API on'), startup.error?.message || startup.stderr);
+    }
+    const rejectedDb = new StartupDatabase(incompatibleDb, { readOnly: true });
+    try {
+      const columns = rejectedDb.prepare('PRAGMA table_info(job_posting)').all();
+      check('SQLite startup does not commit the legacy migration for an incompatible database',
+        columns.length === 1 && columns[0].name === 'id');
+    } finally {
+      rejectedDb.close();
+    }
+  } finally {
+    fs.rmSync(startupDir, { recursive: true, force: true });
+  }
+
   function client(base, defaults = {}) {
     return async function call(opId, { params = {}, query = {}, body, headers = {}, expect } = {}) {
       const o = ops[opId]; if (!o) throw new Error('unknown op ' + opId); called.add(opId);
@@ -1003,6 +1039,11 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
     await jobClient('getOpportunity', { params: { id: 'fixture_b_b1' }, expect: 404 });
     const archived = (await jobClient('getOpportunity', { params: { id: 'fixture_b_b1' }, query: { includeClosed: true } })).data;
     await jobClient('getOpportunity', { params: { id: 'fixture_review_a1' }, query: { includeClosed: true }, expect: 404 });
+    const retry = (await jobClient('createTask', { body: { opportunityId: archived.id }, expect: 201 })).data;
+    const newDevice = client(jobBase, { 'X-Device-Id': 'device-new-after-close' });
+    await newDevice('createConsent', { body: consentBody(), expect: 201 });
+    const newSave = await newDevice('createTask', { body: { opportunityId: archived.id }, expect: 404 });
+    check('closing a job prevents a fresh save and preserves the response to a retry', newSave.status === 404 && retry.id === savedJob.id);
     check('a saved plan can read a closed SQLite source without exposing unreviewed jobs',
       archived.status === 'closed' && archived.id === 'fixture_b_b1' && archived.provenance.sourceUrl.endsWith('#apply'));
     const listedJob = (await jobClient('listTasks')).data.items.find(t => t.id === savedJob.id);
@@ -1068,6 +1109,12 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
       bangNaDb.close();
     }
     jobServer = createServer({ jobDbFile, jobs: false, demo: true, opportunitySearchCatalogue: 'sqlite' });
+    const defaultSources = client(await listen(jobServer), { 'X-Device-Id': 'device-bangkok-mock' });
+    const geoFilter = { area: 'bangkok', districtCode: '1047', category: 'grant', dataMode: 'real', includeDistrictPins: true };
+    const noBangNa = await defaultSources('searchOpportunities', { query: geoFilter, expect: 200 });
+    check('a job database with Bang Na tables still requires a separate source opt-in', noBangNa.data.totalCount === 0);
+    await new Promise(resolve => jobServer.close(resolve));
+    jobServer = createServer({ jobDbFile, bangNaDbFile: jobDbFile, jobs: false, demo: true, opportunitySearchCatalogue: 'sqlite' });
     const mockBase = await listen(jobServer);
     const bangkokClient = client(mockBase, { 'X-Device-Id': 'device-bangkok-mock' });
     const bangNaGrants = (await bangkokClient('searchOpportunities', {
@@ -1102,7 +1149,7 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
       && sample.location.precision === 'city' && Number.isFinite(sample.location.lat) && Number.isFinite(sample.location.lng)
       && info.ok && info.headers.get('content-type').startsWith('text/html') && (await info.text()).includes('DEMO / MOCK'));
     const realData = (await bangkokClient('searchOpportunities', {
-      query: { area: 'bangkok', districtCode: '1047', category: 'grant', dataMode: 'real', includeDistrictPins: true }, expect: 200
+      query: geoFilter, expect: 200
     })).data;
     check('Bangkok demo records and district markers are excluded from real data searches',
       realData.districtPins.length === 0 && realData.items.every(item => item.provenance.provider !== BANGKOK_DEMO_PROVIDER));
@@ -1126,6 +1173,12 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
     })).data;
     check('Explicit all-catalogue search still returns the original JSON fixtures',
       allJobs.items.some(item => item.id === 'mock_j3') && allJobs.items.some(item => item.id === 'official_doe_smartjob'));
+    await bangkokClient('createConsent', { body: consentBody(), expect: 201 });
+    await bangkokClient('getOpportunity', { params: { id: 'mock_j3' }, expect: 200 });
+    await bangkokClient('reportOpportunity', { params: { id: 'mock_j3' }, body: { reason: 'other' }, expect: 202 });
+    const legacyTask = await bangkokClient('createTask', { body: { opportunityId: 'mock_j3' }, expect: 201 });
+    check('an explicit all-catalogue ID remains valid for detail, reporting and saving on a SQLite-default server',
+      legacyTask.data.opportunityId === 'mock_j3');
     const clearBangNa = new DatabaseSync(jobDbFile);
     try {
       clearBangNa.exec('PRAGMA foreign_keys = ON; DELETE FROM bang_na_opportunity');

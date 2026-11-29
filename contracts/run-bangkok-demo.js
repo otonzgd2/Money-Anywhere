@@ -1,38 +1,47 @@
 const { join } = require('node:path');
-const { copyFileSync, mkdirSync, rmSync, statSync } = require('node:fs');
+const { tmpdir } = require('node:os');
+const { copyFileSync, mkdtempSync, rmSync } = require('node:fs');
 const { createServer } = require('./mock-server');
 
 // Port 8082 is forwarded as port 8080 on the Android demo emulator.
 const port = Number(process.env.PORT ?? 8082);
 const fixture = join(__dirname, '..', 'docs', 'entities', 'database-script', 'demo', 'catalogue.db');
-const input = process.env.JOB_DB_FILE || fixture;
-if (!statSync(input, { throwIfNoEntry: false })?.isFile()) {
-  console.error('ไม่พบไฟล์ฐานข้อมูลประกาศงาน: ' + input);
+let jobDbFile = process.env.JOB_DB_FILE;
+let workingDirectory;
+const cleanUp = () => {
+  if (workingDirectory) rmSync(workingDirectory, { recursive: true, force: true });
+};
+let server;
+try {
+  if (!jobDbFile) {
+    workingDirectory = mkdtempSync(join(tmpdir(), 'money-bangkok-demo-'));
+    jobDbFile = join(workingDirectory, 'catalogue.db');
+    copyFileSync(fixture, jobDbFile);
+  }
+  server = createServer({
+    jobDbFile,
+    opportunitySearchCatalogue: 'sqlite',
+    appMode: 'demo',
+    demo: true,
+    live: false,
+    dataFile: '',
+    aiLogFile: '',
+    moreMock: false,
+    demoJobRefresh: false,
+    autoJobSync: false,
+    aiOptions: { baseUrl: '', apiKey: '' }
+  });
+} catch (error) {
+  cleanUp();
+  console.error(error.message);
   process.exit(1);
 }
-
-let jobDbFile = input;
-let workingDirectory;
-if (!process.env.JOB_DB_FILE) {
-  // One copy per port, replaced on every start, so a killed run cannot leave copies piling up.
-  workingDirectory = join(__dirname, '.data', 'bangkok-' + port);
-  rmSync(workingDirectory, { recursive: true, force: true });
-  mkdirSync(workingDirectory, { recursive: true });
-  jobDbFile = join(workingDirectory, 'catalogue.db');
-  copyFileSync(fixture, jobDbFile);
-}
-
-const server = createServer({
-  jobDbFile,
-  demo: true,
-  live: false,
-  autoJobSync: false,
-  aiOptions: { baseUrl: '', apiKey: '' }
+server.once('close', cleanUp);
+server.once('error', error => {
+  console.error(error.message);
+  process.exitCode = 1;
+  server.close();
 });
-
-if (workingDirectory) {
-  server.once('close', () => rmSync(workingDirectory, { recursive: true, force: true }));
-}
 process.once('SIGINT', () => server.close());
 process.once('SIGTERM', () => server.close());
 

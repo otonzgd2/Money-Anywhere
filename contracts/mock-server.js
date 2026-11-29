@@ -5,7 +5,7 @@
 //   AI_DAILY_LIMIT    AI calls per device per day before falling back to rules (0 = no limit)
 //   AI_LOG_FILE       JSON lines log of AI calls (no prompt text)
 //   DATA_FILE         JSON file that keeps device data across restarts (contract tests use memory)
-//   JOB_DB_FILE       optional SQLite catalogue for scheduled job feeds
+//   JOB_DB_FILE       required SQLite catalogue for this CLI and scheduled job feeds
 //   JOBICY_SYNC=1     register Jobicy for SQLite refreshes (requires JOB_DB_FILE)
 //   JOB_AUTO_SYNC=1   enable startup and timed job refreshes (default: manual refresh only)
 //   MOCK_JOB_FEED_FILE optional JSON snapshot for mock_doe (defaults to fixtures/opportunities-mock.json)
@@ -41,7 +41,7 @@ const { intentQuestion, intentOptions, benefitOptions, expense, jobRequest, mont
 const { resolveProfileFacts } = require('./adapters/profile-facts');
 const { openJobCatalogue, collapseJobListings, normalizeJobText, jobDedupKey, reviewScamSignals, redactJobText, REPORT_HIDE_REASON,
   BANGKOK_DEMO_PROVIDER, BANGKOK_INFO_PATH } = require('./adapters/job-catalogue');
-const { localCatalogueFile, loadBangNaOpportunities } = require('./adapters/bang-na-catalogue');
+const { loadBangNaOpportunities } = require('./adapters/bang-na-catalogue');
 const { createJobSync, createDemoJobSync, createJobPush, JobFeedError, DEMO_JOB_PROVIDER, JOB_REFRESH_MINUTES, WORK_MODES } = require('./adapters/job-sync');
 const { readJobFileFeeds } = require('./adapters/job-file-feed');
 const { JOBICY_SOURCE, createJobicyFeed } = require('./adapters/jobicy');
@@ -69,6 +69,12 @@ function advertisedShiftHours(opportunity) {
   }
 }
 const OPPORTUNITY_DATA_MODES = new Map([['real', new Set(['live', 'curated', 'open_data'])], ['mock', new Set(['mock'])]]);
+const CATALOGUES = new Set(['all', 'sqlite']);
+const inactiveOpportunityStates = new Set(['closed', 'expired']);
+const isOpenOpportunity = (opportunity, now) => opportunity.provenance.linkStatus !== 'broken'
+  && !inactiveOpportunityStates.has(opportunity.status) && !inactiveOpportunityStates.has(opportunity.availability)
+  && (!opportunity.provenance.expiresAt || Date.parse(opportunity.provenance.expiresAt) > now);
+const isActionableOpportunity = (opportunity, now) => opportunity && !opportunity.suspicious && isOpenOpportunity(opportunity, now);
 let COMMIT = process.env.GIT_COMMIT;
 if (!COMMIT) { try { COMMIT = execSync('git rev-parse --short HEAD', { cwd: DIR, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { COMMIT = 'unknown'; } }
 
@@ -93,6 +99,11 @@ function bangkokDistrictPins(items) {
 }
 
 function createServer(opts = {}) {
+  const defaultCatalogue = opts.opportunitySearchCatalogue ?? 'all';
+  if (!CATALOGUES.has(defaultCatalogue)) throw new Error('Opportunity catalogue must be all or sqlite');
+  if (defaultCatalogue === 'sqlite' && !opts.jobDbFile) {
+    throw new Error('JOB_DB_FILE is required for the SQLite catalogue. To use the tracked demo data, run npm run mock:bangkok.');
+  }
   const ref = readJson('fixtures/reference.json');
   const fx = readJson('fixtures/opportunities.json');
   const NOTICE = ref.privacyNotice;
@@ -134,7 +145,8 @@ function createServer(opts = {}) {
 
   // ---- shared catalogue ----
   const opps = new Map();
-  const bangNaFile = opts.bangNaDbFile || opts.jobDbFile;
+  // The separate Bang Na adapter is opt-in. A regular job database does not enable this source.
+  const bangNaFile = opts.bangNaDbFile;
   const fileFeeds = readJobFileFeeds(opts.jobFeedsFile, opts.fetch);
   if (opts.jobicySync && !opts.jobDbFile) throw new Error('JOBICY_SYNC requires JOB_DB_FILE');
   if (fileFeeds.length && !opts.jobDbFile) throw new Error('JOB_FEEDS_FILE requires JOB_DB_FILE');
@@ -180,18 +192,20 @@ function createServer(opts = {}) {
   const bangNaValues = () => loadBangNaOpportunities(bangNaFile, ref.taxonomies.categories)
     .map(item => opportunityFromInput(BANG_NA_PROVIDER, 'curated', 'เว็บไซต์กรุงเทพมหานคร', item));
   const sqliteOpportunityValues = () => (jobCatalogue?.all() || []).concat(bangNaValues());
-  const opportunityValues = () => {
+  const opportunityValues = (catalogue = defaultCatalogue) => {
+    if (catalogue === 'sqlite') return sqliteOpportunityValues();
     const legacy = [...opps.values()].filter(isLegacy);
     const combined = legacy.concat(sqliteOpportunityValues());
     if (!jobCatalogue) return combined;
     const rank = opportunity => fixtureOrder.get(opportunity.id) ?? fixtureOrder.size;
     return combined.sort((a, b) => rank(a) - rank(b));
   };
-  const findOpportunity = id => {
+  // An explicit ID may come from catalogue=all or an older saved plan. Resolve it across sources.
+  const findOpportunity = (id, { includeClosed = false } = {}) => {
     if (typeof id === 'string' && id.startsWith(BANG_NA_PROVIDER + '_')) return bangNaValues().find(o => o.id === id);
     const legacy = opps.get(id);
     if (legacy && isLegacy(legacy)) return legacy;
-    return jobCatalogue?.get(id);
+    return jobCatalogue?.get(id) ?? (includeClosed ? jobCatalogue?.getClosed(id) : undefined);
   };
   const fresh = o => ({ ...o, provenance: { ...o.provenance, ageDays: daysAgo(o.provenance.updatedAt) } });
   function opportunityResponse(opportunity, req) {
@@ -448,7 +462,7 @@ function createServer(opts = {}) {
   }
 
   // ---- shared services (used by HTTP routes and by the AI agent) ----
-  function search(d, q, catalogue = 'all') {
+  function search(d, q) {
     const c = searchPoint(d, q), r = q.has('radiusKm') ? +q.get('radiusKm') : 5, group = q.get('group') || 'all', cat = q.get('category'), text = (q.get('q') || '').trim();
     const onlyMoney = q.get('onlyMoney') === 'true', showSus = q.get('showSuspicious') === 'true', sort = q.get('sort') || 'near';
     const key = { near: o => o.location.distanceKm ?? 1e9, money: o => -(o.money.max ?? -1), fresh: o => o.provenance.ageDays ?? 1e9 }[sort];
@@ -457,7 +471,8 @@ function createServer(opts = {}) {
     const bangkok = q.get('area') === 'bangkok';
     const province = normalizeJobText(q.get('province')), district = districtName(q.get('district')), districtCode = q.get('districtCode');
     const skill = normalizeJobText(q.get('skill')), workMode = q.get('workMode');
-    const entries = catalogue === 'sqlite' ? sqliteOpportunityValues() : opportunityValues();
+    const now = Date.now();
+    const entries = opportunityValues(q.get('catalogue') ?? undefined);
     let xs = entries.filter(o => !dataStatuses || dataStatuses.has(o.provenance.dataStatus)).map(fresh).map(o => o.location.precision === 'exact' ? { ...o, location: { ...o.location, distanceKm: +km(c, o.location).toFixed(2) } } : o)
       .filter(o => group === 'all' || o.mapGroup === group).filter(o => !cat || o.category === cat)
       .filter(o => !text || (o.title + ' ' + (o.organization || '')).includes(text))
@@ -472,8 +487,7 @@ function createServer(opts = {}) {
       .filter(o => !workMode || (o.location.workMode ?? (o.location.isRemote ? 'remote' : undefined)) === workMode)
       .filter(o => !skill || o.skills?.some(value => normalizeJobText(value) === skill))
       .filter(o => bangkok || o.location.precision !== 'exact' || o.location.distanceKm <= r)
-      .filter(o => o.provenance.linkStatus !== 'broken' && !['closed', 'expired'].includes(o.status) && !['closed', 'expired'].includes(o.availability))
-      .filter(o => !o.provenance.expiresAt || new Date(o.provenance.expiresAt) > new Date());
+      .filter(o => isOpenOpportunity(o, now));
     const hidden = showSus ? 0 : xs.filter(o => o.suspicious).length;
     if (!showSus) xs = xs.filter(o => !o.suspicious);
     if (jobCatalogue) xs = collapseJobListings(xs);
@@ -507,8 +521,10 @@ function createServer(opts = {}) {
         const t = { id: 't' + d.seq++, moneyId: body.moneyId, districtCode, title: p.title, steps, doneCount: ready.length === p.docs.length ? 1 : 0, status: 'active' };
         d.tasks.push(t); return [201, taskOut(t)];
       }
-      const o = body && findOpportunity(body.opportunityId); if (!o) return E(404, 'NOT_FOUND', 'ไม่พบโอกาสที่จะบันทึก');
-      const ex = d.tasks.find(t => t.opportunityId === o.id); if (ex) return [201, taskOut(ex)];
+      const id = body?.opportunityId;
+      const ex = id && d.tasks.find(t => t.opportunityId === id); if (ex) return [201, taskOut(ex)];
+      const o = findOpportunity(id);
+      if (!isActionableOpportunity(o, Date.now())) return E(404, 'NOT_FOUND', 'ไม่พบโอกาสที่จะบันทึก');
       const steps = ref.checklists[o.checklistTemplateId] || ['ติดต่อผู้ประกาศ', 'ดำเนินการตามขั้นตอนที่ต้นทาง'];
       const t = { id: 't' + d.seq++, opportunityId: o.id, districtCode, title: o.title, steps, doneCount: 0, status: 'active' };
       d.tasks.push(t); return [201, taskOut(t)];
@@ -755,11 +771,11 @@ function createServer(opts = {}) {
   // Opportunities
   on('GET', '/v1/opportunities', ({ d, q, req }) => {
     const dataMode = q.get('dataMode') ?? 'all';
-    const catalogue = q.get('catalogue') ?? opts.opportunitySearchCatalogue ?? 'all';
+    const catalogue = q.get('catalogue');
     if (dataMode !== 'all' && !OPPORTUNITY_DATA_MODES.has(dataMode)) return E(400, 'VALIDATION', 'dataMode ไม่ถูกต้อง');
-    if (catalogue !== 'all' && catalogue !== 'sqlite') return E(400, 'VALIDATION', 'catalogue ไม่ถูกต้อง');
+    if (catalogue !== null && !CATALOGUES.has(catalogue)) return E(400, 'VALIDATION', 'catalogue ไม่ถูกต้อง');
     if (q.has('workMode') && !WORK_MODES.has(q.get('workMode'))) return E(400, 'VALIDATION', 'workMode ไม่ถูกต้อง');
-    const res = search(d, q, catalogue); if (!res) return E(400, 'VALIDATION', 'sort ไม่ถูกต้อง');
+    const res = search(d, q); if (!res) return E(400, 'VALIDATION', 'sort ไม่ถูกต้อง');
     const limit = Math.min(100, Math.max(1, +(q.get('limit') || 30)));
     const start = q.get('cursor') ? +Buffer.from(q.get('cursor'), 'base64url').toString() || 0 : 0;
     const warn = allSourceStates().filter(s => s.state === 'failed').map(s => s.provider);
@@ -771,7 +787,7 @@ function createServer(opts = {}) {
       suggestions: res.suggestions.length ? res.suggestions : undefined, sourceWarnings: warn.length ? warn : undefined }, { 'X-Total-Count': String(res.xs.length) }];
   });
   on('GET', '/v1/opportunities/{id}', ({ p, q, req }) => {
-    const o = findOpportunity(p.id) ?? (q.get('includeClosed') === 'true' ? jobCatalogue?.getClosed(p.id) : undefined);
+    const o = findOpportunity(p.id, { includeClosed: q.get('includeClosed') === 'true' });
     return o ? [200, opportunityResponse(fresh(o), req)] : E(404, 'NOT_FOUND', 'ไม่พบรายการนี้');
   }, { public: true });
   on('POST', '/v1/opportunities/{id}/reports', ({ device, p, body }) => {
@@ -814,7 +830,8 @@ function createServer(opts = {}) {
   on('POST', '/v1/ai/rankings', async ({ d, device, body }) => {
     const ids = body && Array.isArray(body.opportunityIds) ? body.opportunityIds : [];
     if (!ids.length) return E(400, 'VALIDATION', 'ต้องมี opportunityIds อย่างน้อย 1 รายการ');
-    const candidates = [...new Set(ids)].slice(0, 50).map(findOpportunity).filter(o => o && !o.suspicious);
+    const now = Date.now();
+    const candidates = [...new Set(ids)].slice(0, 50).map(id => findOpportunity(id)).filter(o => isActionableOpportunity(o, now));
     if (!has(d, 'ai')) { const r = require('./adapters/ai').rulesRank(d.profile, candidates); return [200, { aiStatus: 'skipped_no_consent', ranked: r }]; }
     const out = await aiFor(d).ai.rank(d.profile, candidates); logAi(device, 'rank', out);
     return [200, { aiStatus: out.aiStatus, aiInvocationId: out.aiInvocationId, ranked: out.ranked }];
@@ -968,7 +985,7 @@ function createServer(opts = {}) {
       const candidateReply = String(out.reply || '');
       const ordered = turnIds.map((id, index) => {
         const o = findOpportunity(id);
-        if (!o) return null;
+        if (!isActionableOpportunity(o, Date.now())) return null;
         const mention = [id, o.title].map(value => candidateReply.indexOf(value)).filter(pos => pos >= 0);
         return { o, index, mention: mention.length ? Math.min(...mention) : Infinity };
       }).filter(Boolean).sort((a, b) => a.mention - b.mention || a.index - b.index).slice(0, 3);
@@ -1502,11 +1519,13 @@ function createServer(opts = {}) {
     if (body.decision === 'confirm') {
       if (action.tool === 'create_task' && action.args?.opportunityId) {
         const id = action.args.opportunityId;
-        const o = findOpportunity(id) || jobCatalogue?.getClosed(id);
+        const o = findOpportunity(id, { includeClosed: true });
         if (!o) { logAi(device, 'agent', { aiStatus: 'guarded' }, { turnNumber: action.turnNumber, actionId: p.actionId, decision: 'confirm', result: 'not_found' }); return E(404, 'NOT_FOUND', 'ไม่พบโอกาสที่จะบันทึก'); }
-        if (['closed', 'expired'].includes(o.status) || ['closed', 'expired'].includes(o.availability)
-          || o.provenance.linkStatus === 'broken' || (o.provenance.expiresAt && new Date(o.provenance.expiresAt) <= new Date()))
-          { logAi(device, 'agent', { aiStatus: 'guarded' }, { turnNumber: action.turnNumber, actionId: p.actionId, decision: 'confirm', result: 'closed' }); return E(409, 'CONFLICT', 'ประกาศนี้ปิดรับแล้ว ไม่ได้บันทึก'); }
+        if (!isActionableOpportunity(o, Date.now())) {
+          const result = o.suspicious ? 'suspicious' : 'closed';
+          logAi(device, 'agent', { aiStatus: 'guarded' }, { turnNumber: action.turnNumber, actionId: p.actionId, decision: 'confirm', result });
+          return E(409, 'CONFLICT', o.suspicious ? 'ประกาศนี้ถูกระงับ ไม่ได้บันทึก' : 'ประกาศนี้ปิดรับแล้ว ไม่ได้บันทึก');
+        }
       }
       const [status, result] = agentTools(d, device)[action.tool].exec(action.args);
       if (status >= 300) return [status, result];
@@ -1568,8 +1587,9 @@ function createServer(opts = {}) {
   function jobOptions(d, { remote, regular, hours }) {
     const hw = hours ?? 20, skills = d.profile?.skills || [];
     const best = new Map();
+    const now = Date.now();
     for (const o of opportunityValues()) {
-      if (o.mapGroup !== 'job' || o.suspicious || o.provenance.linkStatus === 'broken' || o.money.basis !== 'listing' || typeof o.money.min !== 'number') continue;
+      if (o.mapGroup !== 'job' || !isActionableOpportunity(o, now) || o.money.basis !== 'listing' || typeof o.money.min !== 'number') continue;
       if (regular && !sideJob(o)) continue;
       if (remote && o.location.workMode !== 'remote' && !o.location.isRemote) continue;
       const shift = regular ? advertisedShiftHours(o) : undefined;
@@ -1633,7 +1653,7 @@ function createServer(opts = {}) {
     const status = q.get('status');
     const items = d.tasks.filter(t => !status || t.status === status).map(t => {
       const id = t.opportunityId;
-      const opportunity = id ? (findOpportunity(id) ?? jobCatalogue?.getClosed(id)) : undefined;
+      const opportunity = id ? findOpportunity(id, { includeClosed: true }) : undefined;
       return { ...taskOut(t), category: t.ideaId ? 'skill' : opportunity?.category };
     });
     return [200, { items }];
@@ -1903,17 +1923,22 @@ if (require.main === module) {
   const port = +(process.env.PORT || 8080);
   // `npm run mock` keeps data in contracts/.data/ (git-ignored) so a restart does not wipe the demo.
   const dataDir = process.env.APP_MODE === 'user' ? path.join(DIR, '.data', 'user') : path.join(DIR, '.data');
-  const configuredJobDb = process.env.JOB_DB_FILE;
-  const jobDbFile = configuredJobDb || (fs.existsSync(localCatalogueFile) ? localCatalogueFile : undefined);
-  const s = createServer({ live: process.env.LIVE === '1', debug: true, jobDbFile,
-    opportunitySearchCatalogue: 'sqlite', demoJobRefresh: Boolean(configuredJobDb),
-    mockJobFeedFile: process.env.MOCK_JOB_FEED_FILE, jobicySync: process.env.JOBICY_SYNC === '1', jobFeedsFile: process.env.JOB_FEEDS_FILE,
-    dataFile: process.env.DATA_FILE !== undefined ? process.env.DATA_FILE : path.join(dataDir, 'state.json'),
-    aiLogFile: process.env.AI_LOG_FILE !== undefined ? process.env.AI_LOG_FILE : path.join(dataDir, 'ai-calls.jsonl') });
+  let s;
+  try {
+    s = createServer({ live: process.env.LIVE === '1', debug: true, jobDbFile: process.env.JOB_DB_FILE,
+      opportunitySearchCatalogue: 'sqlite',
+      mockJobFeedFile: process.env.MOCK_JOB_FEED_FILE, jobicySync: process.env.JOBICY_SYNC === '1', jobFeedsFile: process.env.JOB_FEEDS_FILE,
+      dataFile: process.env.DATA_FILE !== undefined ? process.env.DATA_FILE : path.join(dataDir, 'state.json'),
+      aiLogFile: process.env.AI_LOG_FILE !== undefined ? process.env.AI_LOG_FILE : path.join(dataDir, 'ai-calls.jsonl') });
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
   s.listen(port, () => {
+    const listeningPort = s.address().port;
     // B2: phones on the same Wi-Fi can call the LAN address; for other networks use a tunnel (see docs/guide/run-demo-server.md).
     const lan = Object.values(require('os').networkInterfaces()).flat().filter(i => i && i.family === 'IPv4' && !i.internal).map(i => 'http://' + i.address + ':' + port);
-    console.log('API on http://localhost:' + port + '  docs: /docs  AI: ' + s.ports.ai.provider + '  store: ' + s.ports.store.kind + '  commit: ' + COMMIT);
-    console.log('Android emulator: http://10.0.2.2:' + port + (lan.length ? '  same Wi-Fi: ' + lan.join(', ') : ''));
+    console.log('API on http://localhost:' + listeningPort + '  docs: /docs  AI: ' + s.ports.ai.provider + '  store: ' + s.ports.store.kind + '  commit: ' + COMMIT);
+    console.log('Android emulator: http://10.0.2.2:' + listeningPort + (lan.length ? '  same Wi-Fi: ' + lan.join(', ') : ''));
   });
 }

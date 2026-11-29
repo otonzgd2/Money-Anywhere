@@ -803,6 +803,39 @@ test('JOB-04 empty results disclose filters and offer explicit widening', async 
   assert.deepEqual(turn.quickReplies, ['ค้นทั้งกรุงเทพฯ', 'ไม่จำกัดทักษะ', 'ดูงานทำจากบ้าน']);
 });
 
+for (const [mode, timeout] of [['live tool', false], ['rules fallback', true]]) {
+  test(`SQLite default stays empty across list, map, ${mode} and income goal when only legacy jobs are open`, async () => {
+    const { api, jobDbFile, searched } = await openCatalogueChat({ timeout, server: { opportunitySearchCatalogue: 'sqlite' } });
+    const { DatabaseSync } = require('node:sqlite');
+    const db = new DatabaseSync(jobDbFile);
+    try {
+      db.exec("UPDATE job_posting SET expires_at = '2000-01-01T00:00:00Z' WHERE map_group = 'job'");
+    } finally {
+      db.close();
+    }
+    await person(api, { profile: { district: 'บางรัก' } });
+    const list = '/v1/opportunities?group=job&area=bangkok';
+    const empty = await api('GET', list + '&includeDistrictPins=true');
+    assert.equal(empty.totalCount, 0);
+    assert.deepEqual(empty.districtPins, []);
+    assert.ok(empty.suggestions?.length);
+    assert.ok((await api('GET', list + '&catalogue=all')).totalCount > 0);
+
+    const turn = await (await chat(api)).send('หางานในกรุงเทพฯ');
+    assert.equal(turn.aiStatus, timeout ? 'fallback_rules' : 'ok');
+    assert.equal(usedTool(turn, 'search_opportunities'), true);
+    if (!timeout) assert.deepEqual(searched[0], []);
+    assert.equal(turn.opportunityLinks?.length ?? 0, 0);
+    assert.match(turn.reply, /ยังไม่พบงาน/);
+
+    const goal = await api('GET', '/v1/plans/goal?target=900000');
+    assert.ok(goal.parts.every(part => part.kind !== 'job'));
+    const inChat = await (await chat(api)).send('อยากได้เงินเดือนละ 900,000 บาท');
+    assert.equal(usedTool(inChat, 'plan_income_goal'), true, inChat.reply);
+    assert.doesNotMatch(inChat.reply, /งานแพ็คของ|ผู้ช่วยร้านอาหาร|ค่าจ้างตามประกาศ/);
+  });
+}
+
 test('JOB-05 and JOB-06 ambiguous and missing districts ask without searching', async () => {
   const { api, searched } = await openCatalogueChat();
   await person(api);
@@ -873,6 +906,26 @@ test('LINK-05 closed listing cannot be confirmed', async () => {
   const result = await api('POST', '/v1/ai/conversations/' + convo.conversationId + '/actions/' + link.actionId, { decision: 'confirm' }, 409);
   assert.equal(result.message, 'ประกาศนี้ปิดรับแล้ว ไม่ได้บันทึก');
   assert.deepEqual(await api('GET', '/v1/tasks'), before);
+});
+
+test('A listing flagged after the chat turn cannot be saved by either entry point', async () => {
+  const { api, jobDbFile } = await openCatalogueChat({ server: { opportunitySearchCatalogue: 'sqlite' } });
+  await person(api);
+  const convo = await chat(api);
+  const { opportunityLinks: [link] } = await convo.send('หางานแถวบางนา');
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(jobDbFile);
+  try {
+    db.prepare('UPDATE job_posting SET suspicious = 1, hidden_by_reports = 1 WHERE id = ?').run(link.opportunityId);
+  } finally {
+    db.close();
+  }
+  const detail = await api('GET', '/v1/opportunities/' + link.opportunityId);
+  assert.equal(detail.suspicious, true);
+  await api('POST', '/v1/tasks', { opportunityId: link.opportunityId }, 404);
+  const confirm = await api('POST', '/v1/ai/conversations/' + convo.conversationId + '/actions/' + link.actionId, { decision: 'confirm' }, 409);
+  assert.match(confirm.message, /ถูกระงับ/);
+  assert.deepEqual((await api('GET', '/v1/tasks')).items, []);
 });
 
 test('LINK-06 unsupported promises are removed without deleting normal sentences', () => {

@@ -1,8 +1,5 @@
 const { createHash } = require('node:crypto');
 const { statSync } = require('node:fs');
-const { join } = require('node:path');
-
-const localCatalogueFile = join(__dirname, '../../docs/entities/database-script/catalogue.db');
 
 function loadBangNaOpportunities(file, categories) {
   if (!file || !statSync(file, { throwIfNoEntry: false })?.isFile()) return [];
@@ -38,4 +35,4 @@ function loadBangNaOpportunities(file, categories) {
   }
 }
 
-module.exports = { localCatalogueFile, loadBangNaOpportunities };
+module.exports = { loadBangNaOpportunities };

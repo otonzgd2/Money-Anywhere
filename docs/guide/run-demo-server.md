@@ -1,12 +1,25 @@
 # รัน server สำหรับ Demo และให้มือถือเรียกได้
 
-## เริ่ม server
+## เริ่ม Demo จากฐานจำลองใน Git
+
+```powershell
+cd contracts
+Remove-Item Env:JOB_DB_FILE -ErrorAction SilentlyContinue
+npm.cmd run mock:bangkok
+```
+
+เปิด `http://127.0.0.1:8082/v1/health` ตัว launcher ใช้สำเนาชั่วคราวของ `docs/entities/database-script/demo/catalogue.db` ใช้ AI rules และเก็บแผนในหน่วยความจำ Android emulator ใช้ `adb reverse tcp:8080 tcp:8082` แล้วชี้แอปไปที่ `http://127.0.0.1:8080`
+
+## เริ่ม server ด้วยฐาน SQLite ที่ระบุ
 
 ```powershell
 cd contracts
 npm.cmd install      # ครั้งแรกครั้งเดียว
-npm.cmd run mock     # สั่งดึงงานเอง หรือกำหนด LIVE=1 และ JOB_AUTO_SYNC=1 เพื่อเปิดรอบ Greenhouse/Lever
+$env:JOB_DB_FILE = 'D:\path\to\existing\catalogue.db'
+npm.cmd run mock
 ```
+
+คำสั่งนี้และ Windows service ต้องตั้ง `JOB_DB_FILE` ให้ชี้ไปยังไฟล์แคตตาล็อกที่มีอยู่ ถ้าไฟล์หาย อ่านเป็น SQLite ไม่ได้ หรือ schema ไม่รองรับ โปรแกรมจะแจ้งสาเหตุและจบก่อนเปิดพอร์ต เมื่อฐานพร้อมแต่ไม่พบงาน API จะตอบ HTTP 200 พร้อมรายการว่างและคำแนะนำตามตัวกรอง
 
 ตอนเริ่ม server พิมพ์ที่อยู่ให้ 3 แบบ:
 

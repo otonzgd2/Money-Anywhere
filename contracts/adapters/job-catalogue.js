@@ -45,31 +45,37 @@ function collapseJobListings(items) {
   return items.map(item => grouped.has(item.id) ? grouped.get(item.id) : item).filter(Boolean);
 }
 
-function openJobDatabase(file) {
-  if (!statSync(file, { throwIfNoEntry: false })?.isFile()) {
-    throw new Error('SQLite job catalogue does not exist: ' + file);
-  }
+function openJobDatabase(file, prepare = db => db) {
+  const entry = statSync(file, { throwIfNoEntry: false });
+  if (!entry) throw new Error('JOB_DB_FILE: SQLite job catalogue does not exist: ' + file);
+  if (!entry.isFile()) throw new Error('JOB_DB_FILE: invalid SQLite job catalogue path (expected a file): ' + file);
   const { DatabaseSync } = require('node:sqlite');
   const db = new DatabaseSync(file);
   try {
     db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 3000');
     const hasWorkMode = () => db.prepare("SELECT name FROM pragma_table_info('job_posting') WHERE name = 'work_mode'").get();
-    if (!hasWorkMode()) {
-      db.exec('BEGIN IMMEDIATE');
-      try {
-        if (!hasWorkMode()) {
-          db.exec(readFileSync(join(__dirname, '../../docs/entities/database-script/002_job_location_filters.sql'), 'utf8'));
-        }
-        db.exec('COMMIT');
-      } catch (error) {
-        db.exec('ROLLBACK');
-        throw error;
+    if (hasWorkMode()) return prepare(db);
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      if (!hasWorkMode()) {
+        db.exec(readFileSync(join(__dirname, '../../docs/entities/database-script/002_job_location_filters.sql'), 'utf8'));
       }
+      // Preparing the catalogue checks the schema before committing the existing migration.
+      const result = prepare(db);
+      db.exec('COMMIT');
+      return result;
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
     }
-    return db;
   } catch (error) {
     db.close();
-    throw error;
+    if (error.code !== 'ERR_SQLITE_ERROR') throw error;
+    const sqliteCode = error.errcode & 0xff;
+    let reason = 'cannot open';
+    if (sqliteCode === 11 || sqliteCode === 26) reason = 'invalid'; // SQLITE_CORRUPT, SQLITE_NOTADB
+    else if (/no such (?:table|column)/i.test(error.message)) reason = 'incompatible';
+    throw new Error(`JOB_DB_FILE: ${reason} SQLite job catalogue (${file}): ${error.message}`, { cause: error });
   }
 }
 
@@ -145,8 +151,7 @@ function toOpportunity(row) {
 }
 
 function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
-  const db = openJobDatabase(file);
-  try {
+  return openJobDatabase(file, db => {
     const isBangkokDemo = "(s.provider = '" + BANGKOK_DEMO_PROVIDER + "' AND s.data_status = 'mock')";
     const visibleSources = enabledSource + (includeBangkokDemo ? '' : ' AND NOT ' + isBangkokDemo);
     const visibleGroup = "(p.map_group = 'job'" + (includeBangkokDemo ? ' OR ' + isBangkokDemo : '') + ')';
@@ -156,7 +161,13 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
     const pending = "s.data_status = 'curated' AND p.status = 'needs_review' AND p.review_reason = 'changed'"
       + ' AND p.prev_snapshot IS NOT NULL AND p.hidden_by_reports = 0';
     const published = visibleListings + ' AND (p.status = \'active\' OR (' + pending + '))';
-    const selectJobs = 'SELECT p.*, s.data_status, s.attribution ' + published;
+    const postingFields = `p.id, p.provider, p.title, p.organization, p.status, p.category, p.map_group,
+      p.loc_precision, p.loc_text, p.province, p.district, p.work_mode, p.lat, p.lng,
+      p.money_basis, p.money_min, p.money_max, p.money_unit, p.money_known_text, p.conditions,
+      p.source_url, p.posted_at, p.updated_at, p.expires_at, p.fetched_at, p.link_status, p.link_checked_at,
+      p.suspicious, p.suspicious_reasons, p.skills, p.for_older, p.review_reason, p.prev_snapshot, p.hidden_by_reports`;
+    const selectPosting = `SELECT ${postingFields}, s.data_status, s.attribution `;
+    const selectJobs = selectPosting + published;
     const list = db.prepare(selectJobs + ' ORDER BY p.rowid');
     const get = db.prepare(selectJobs + ' AND p.id = ?');
     const activeLinkCandidates = db.prepare('SELECT p.id, p.source_url AS url, p.link_checked_at AS checkedAt ' + visibleListings + active
@@ -168,7 +179,7 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
       + ' link_status = CASE WHEN source_url = ? THEN ? ELSE link_status END,'
       + ' link_checked_at = CASE WHEN source_url = ? THEN ? ELSE link_checked_at END'
       + " WHERE id = ? AND status = 'needs_review' AND review_reason = 'changed' AND prev_snapshot = ?");
-    const getClosed = db.prepare("SELECT p.*, s.data_status, s.attribution FROM job_posting p JOIN job_source s ON s.provider = p.provider"
+    const getClosed = db.prepare(selectPosting + "FROM job_posting p JOIN job_source s ON s.provider = p.provider"
       + " WHERE " + visibleSources + " AND " + visibleGroup + " AND p.status IN ('closed', 'expired') AND p.id = ?");
     const duplicate = db.prepare('SELECT p.id ' + visibleListings + active
       + " AND NOT " + isBangkokDemo + " AND p.dedup_key = ? AND p.provider <> ? ORDER BY p.rowid LIMIT 1");
@@ -237,10 +248,7 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
       },
       close: () => db.close()
     };
-  } catch (error) {
-    db.close();
-    throw error;
-  }
+  });
 }
 
 function readJobSource(db, provider) {
