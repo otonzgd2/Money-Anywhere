@@ -1,0 +1,251 @@
+00:00 +0: loading D:/ma-dev1129-32684/app/test/api_settings_test.dart
+00:00 +0: D:/ma-dev1129-32684/app/test/api_settings_test.dart: uses the LAN server and Wi-Fi shortcut by default
+00:00 +1: D:/ma-dev1129-32684/app/test/api_settings_test.dart: keeps a manually selected URL and device identity across starts
+00:00 +2: D:/ma-dev1129-32684/app/test/api_settings_test.dart: cleared onboarding choices stay empty when a write was interrupted
+00:00 +3: D:/ma-dev1129-32684/app/test/api_settings_test.dart: uses the last Wi-Fi default when a later build supplies no default
+00:00 +4: D:/ma-dev1129-32684/app/test/api_settings_test.dart: maps a stalled response body to a retryable network failure
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+00:03 +5 -1: loading D:/ma-dev1129-32684/app/test/chat_opportunity_links_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/chat_opportunity_links_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/chat_opportunity_links_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  .
+lib/income_plan_screen.dart:5:8: Error: Error when reading 'lib/income_idea_screen.dart': The system cannot find the file specified
+import 'income_idea_screen.dart';
+       ^
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+lib/income_plan_screen.dart:120:20: Error: The method 'IncomeIdeaScreen' isn't defined for the type '_IncomePlanScreenState'.
+ - '_IncomePlanScreenState' is from 'package:money_anywhere/income_plan_screen.dart' ('lib/income_plan_screen.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'IncomeIdeaScreen'.
+      return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
+                   ^^^^^^^^^^^^^^^^
+00:07 +5 -2: loading D:/ma-dev1129-32684/app/test/home_demo_chat_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/home_demo_chat_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/home_demo_chat_test.dart: lib/income_plan_screen.dart:5:8: Error: Error when reading 'lib/income_idea_screen.dart': The system cannot find the file specified
+  import 'income_idea_screen.dart';
+         ^
+  lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  lib/income_plan_screen.dart:120:20: Error: The method 'IncomeIdeaScreen' isn't defined for the type '_IncomePlanScreenState'.
+   - '_IncomePlanScreenState' is from 'package:money_anywhere/income_plan_screen.dart' ('lib/income_plan_screen.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'IncomeIdeaScreen'.
+        return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
+                     ^^^^^^^^^^^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+00:11 +5 -3: loading D:/ma-dev1129-32684/app/test/plans_tab_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/plans_tab_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/plans_tab_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+00:15 +5 -4: loading D:/ma-dev1129-32684/app/test/plan_info_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/plan_info_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/plan_info_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  .
+lib/income_plan_screen.dart:5:8: Error: Error when reading 'lib/income_idea_screen.dart': The system cannot find the file specified
+import 'income_idea_screen.dart';
+       ^
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+lib/income_plan_screen.dart:120:20: Error: The method 'IncomeIdeaScreen' isn't defined for the type '_IncomePlanScreenState'.
+ - '_IncomePlanScreenState' is from 'package:money_anywhere/income_plan_screen.dart' ('lib/income_plan_screen.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'IncomeIdeaScreen'.
+      return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
+                   ^^^^^^^^^^^^^^^^
+00:19 +5 -5: loading D:/ma-dev1129-32684/app/test/profile_overview_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/profile_overview_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/profile_overview_test.dart: lib/income_plan_screen.dart:5:8: Error: Error when reading 'lib/income_idea_screen.dart': The system cannot find the file specified
+  import 'income_idea_screen.dart';
+         ^
+  lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  lib/income_plan_screen.dart:120:20: Error: The method 'IncomeIdeaScreen' isn't defined for the type '_IncomePlanScreenState'.
+   - '_IncomePlanScreenState' is from 'package:money_anywhere/income_plan_screen.dart' ('lib/income_plan_screen.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'IncomeIdeaScreen'.
+        return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
+                     ^^^^^^^^^^^^^^^^
+  .
+lib/income_plan_screen.dart:5:8: Error: Error when reading 'lib/income_idea_screen.dart': The system cannot find the file specified
+import 'income_idea_screen.dart';
+       ^
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+lib/income_plan_screen.dart:120:20: Error: The method 'IncomeIdeaScreen' isn't defined for the type '_IncomePlanScreenState'.
+ - '_IncomePlanScreenState' is from 'package:money_anywhere/income_plan_screen.dart' ('lib/income_plan_screen.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'IncomeIdeaScreen'.
+      return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
+                   ^^^^^^^^^^^^^^^^
+00:24 +5 -6: loading D:/ma-dev1129-32684/app/test/shell_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/shell_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/shell_test.dart: lib/income_plan_screen.dart:5:8: Error: Error when reading 'lib/income_idea_screen.dart': The system cannot find the file specified
+  import 'income_idea_screen.dart';
+         ^
+  lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  lib/income_plan_screen.dart:120:20: Error: The method 'IncomeIdeaScreen' isn't defined for the type '_IncomePlanScreenState'.
+   - '_IncomePlanScreenState' is from 'package:money_anywhere/income_plan_screen.dart' ('lib/income_plan_screen.dart').
+  Try correcting the name to the name of an existing method, or defining a method named 'IncomeIdeaScreen'.
+        return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
+                     ^^^^^^^^^^^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+00:28 +5 -7: loading D:/ma-dev1129-32684/app/test/task_contact_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/task_contact_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/task_contact_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+lib/income_idea_screen.dart:71:49: Error: No named parameter with the name 'ideaId'.
+      if (await saveToPlan(context, widget.app, ideaId: widget.ideaId)) {
+                                                ^^^^^^
+lib/common.dart:354:14: Context: Found this candidate, but the arguments don't match.
+Future<bool> saveToPlan(
+             ^^^^^^^^^^
+00:33 +5 -8: loading D:/ma-dev1129-32684/app/test/thang_rot_flow_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/thang_rot_flow_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/thang_rot_flow_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  lib/income_idea_screen.dart:71:49: Error: No named parameter with the name 'ideaId'.
+        if (await saveToPlan(context, widget.app, ideaId: widget.ideaId)) {
+                                                  ^^^^^^
+  lib/common.dart:354:14: Context: Found this candidate, but the arguments don't match.
+  Future<bool> saveToPlan(
+               ^^^^^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+00:37 +5 -9: loading D:/ma-dev1129-32684/app/test/thang_rot_guard_handoff_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/thang_rot_guard_handoff_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/thang_rot_guard_handoff_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+00:41 +5 -10: loading D:/ma-dev1129-32684/app/test/thang_rot_profile_handoff_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/thang_rot_profile_handoff_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/thang_rot_profile_handoff_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  .
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+lib/income_idea_screen.dart:71:49: Error: No named parameter with the name 'ideaId'.
+      if (await saveToPlan(context, widget.app, ideaId: widget.ideaId)) {
+                                                ^^^^^^
+lib/common.dart:354:14: Context: Found this candidate, but the arguments don't match.
+Future<bool> saveToPlan(
+             ^^^^^^^^^^
+00:45 +5 -11: loading D:/ma-dev1129-32684/app/test/widget_test.dart [E]
+  Failed to load "D:/ma-dev1129-32684/app/test/widget_test.dart":
+  Compilation failed for testPath=D:/ma-dev1129-32684/app/test/widget_test.dart: lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+            : ideaId != null
+              ^^^^^^
+  lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+            ? {'ideaId': ideaId}
+                         ^^^^^^
+  lib/income_idea_screen.dart:71:49: Error: No named parameter with the name 'ideaId'.
+        if (await saveToPlan(context, widget.app, ideaId: widget.ideaId)) {
+                                                  ^^^^^^
+  lib/common.dart:354:14: Context: Found this candidate, but the arguments don't match.
+  Future<bool> saveToPlan(
+               ^^^^^^^^^^
+  .
+00:45 +5 -11: Some tests failed.
+
+Failing tests:
+  D:/ma-dev1129-32684/app/test/chat_opportunity_links_test.dart: loading D:/ma-dev1129-32684/app/test/chat_opportunity_links_test.dart
+  D:/ma-dev1129-32684/app/test/home_demo_chat_test.dart: loading D:/ma-dev1129-32684/app/test/home_demo_chat_test.dart
+  D:/ma-dev1129-32684/app/test/plan_info_test.dart: loading D:/ma-dev1129-32684/app/test/plan_info_test.dart
+  D:/ma-dev1129-32684/app/test/plans_tab_test.dart: loading D:/ma-dev1129-32684/app/test/plans_tab_test.dart
+  ... and 7 more

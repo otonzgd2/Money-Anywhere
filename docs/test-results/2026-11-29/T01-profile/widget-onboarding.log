@@ -1,0 +1,14 @@
+> C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe C:\src\flutter\bin\cache\flutter_tools.snapshot --no-version-check --suppress-analytics test --no-pub --reporter expanded --concurrency=1 --name T01-|AC-0[234]|connection error|synthetic previews render|unavailable preview test/thang_rot_flow_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T01-profile/widget-temp-oKZUFK/test/thang_rot_flow_test.dart
+00:00 +0: T01-12 P01 selects exactly ThaID and SSO+ and reopens with the same choices
+00:01 +1: T01-13 P02 all skipped retries an actual 8-second assessment timeout
+00:02 +2: AC-02 connects four bundled sources in order and does not show them again
+00:03 +3: AC-03 resumes the undecided source and skip remaining keeps selections
+00:03 +4: AC-03 skipping everything loads only the primary assessment
+00:03 +5: connection error can be retried, and back preserves choices
+00:04 +6: four synthetic previews render before connecting on a small screen
+00:04 +7: unavailable preview can be retried without filling a missing value
+00:04 +8: AC-04 unavailable config leaves onboarding pending and user mode can retry assessment
+00:04 +9: All tests passed!
+
+exit=0

@@ -1,0 +1,268 @@
+
+> money-anywhere-contracts@0.17.0 test
+> node validate-config.js && node validate-contracts.js && node test-contract.js
+
+config: app-config.sample.json v2026-11-28.5
+tabs 5, routes 22, actions 52, api operations 51, filters 5
+RESULT: PASS
+PASS openapi.yaml is valid OpenAPI 3.0.3 (51 operations)
+PASS app-config.sample.json matches app-config.schema.json
+RESULT: PASS
+PASS an interrupted request body does not reject the HTTP handler
+PASS missing X-Device-Id is rejected with MISSING_DEVICE
+PASS health reports commit and version (AC-05)
+PASS config carries noticeVersion and gov flag off
+PASS taxonomies include fact questions
+PASS notice hides the gov purpose when the mode is off
+PASS no consent yet means renewal needed
+PASS saving data without consent is refused
+PASS gov purpose is ignored while the mode is off
+PASS consent recorded and current
+PASS district is geocoded to a search point
+PASS settings only holds display settings (reminders live in consent)
+PASS fact validation lists every problem
+PASS resigned: 30% of the wage capped at 15,000
+PASS dismissed: unemployment likely at 60% of the wage, from curated rules
+PASS unpaid wages computed from days x daily wage
+PASS old-age allowance unlikely with a reason
+PASS tax refund asks exactly the missing question
+PASS summary sums likely money only
+PASS gov link reported as disabled
+PASS preview: works without a device and stores nothing
+PASS already receiving: check-the-amount, not counted as new money
+PASS child support grant: 600 a month when both conditions are met
+PASS disability allowance: 800, asks about the welfare card, 1,000 with it
+PASS answer re-evaluates: tax refund needs a real-amount check, no invented number
+PASS documents ticked
+PASS every money route lists dated sources
+PASS contact HTML and its Markdown link serve the original report files
+PASS the Bangkok report and its Markdown link serve the published project files
+PASS job contact fallback serves the original application demo HTML without a device ID
+PASS old_age opens the contact report row that links to the official guide
+PASS disability opens the contact report row that links to the official guide
+PASS unemployment contact opens the matching Bangkok report row
+PASS unpaid_wages contact opens the matching Bangkok report row
+PASS starting a claim creates steps and skips the ready documents step
+PASS letter to employer is pre-filled with the amount
+PASS intake maps free text to options and geocodes
+PASS suspicious hidden by default and counted
+PASS every item has a source URL and a data status
+PASS pins only for exact precision with coordinates
+PASS legacy fixtures never claim database coordinate evidence
+PASS X-Total-Count header
+PASS radius filter narrows located items
+PASS group + onlyMoney
+PASS showSuspicious reveals flagged items with reasons
+PASS no results come with suggestions (FR-08)
+PASS cursor pagination returns the next page
+PASS ranking only returns requested, non-suspicious ids
+PASS ranking without a provider says fallback_rules
+PASS money explanation returns text
+PASS assistant answers from the money tool with real totals
+PASS a write is proposed, not done
+PASS confirming runs the action through the normal service
+PASS assistant remembers a preference visibly
+PASS rejecting leaves data unchanged
+PASS guided: greeting offers intent choices and choosing an allowance asks its first missing fact
+PASS guided: a typed answer ("อายุ 65 ปีค่ะ") is mapped to its option without AI and the next question follows
+PASS guard: prompt injection refused and the user is brought back to the question
+PASS guard: national ID number is not accepted or remembered
+PASS guard: off-topic (lottery) is declined
+PASS guard: asking for a guarantee gets the no-guarantee answer
+PASS guard: loans are flagged as debt, not income
+PASS guard: anything outside the scope is redirected to the current step
+PASS guided: an off-topic sentence is never stored as an answer
+PASS guided: "what do I do" before enough answers repeats the relevant question without the model
+PASS guided: asks "already receiving?" before counting the allowance
+PASS guided: "I do not understand" explains the current question instead of refusing
+PASS guided: after the last answer only the selected allowance is summarized
+PASS guided: asking for a contact link is in scope and answered from published channels
+PASS guided: "what do I do next" is in scope and points to the claim route
+PASS guided: a new conversation does not ask again what was already answered
+PASS guided: after "has a child under 6" the income question of the same benefit comes next
+PASS guided: child support shows as likely once both answers are in
+PASS guided: unpaid wages starts with a yes/no question, not a number
+PASS guided: "ไม่มี" to a number question is stored as 0, not refused
+PASS guided: every question offers "not sure, skip"
+PASS guided: "not sure" skips to a different question and stores nothing
+PASS memory lists what the assistant saved
+PASS plan uses the posted daily wage and my free hours
+PASS net = gross - cost for every plan with numbers
+PASS plans without numbers say why
+PASS a skill idea saves once with the same checklist shown in its details
+PASS ideas match my skills and are labelled estimates
+PASS goal plan: total is the sum of its parts and the gap is target minus the low end
+PASS goal plan: benefits use official rates, earning options are labelled listing/estimate, never "verified" money from AI
+PASS goal plan: options that match my skills come first
+PASS goal plan: reach is likely / maybe / short from the ranges
+PASS goal plan: says what is still unknown (skills, free time)
+PASS chat: "อยากได้เดือนละ 12,000" gets the goal plan from the planner tool, not a refusal
+PASS goal plan: with no skills known, only options that need no special skill (no tutoring jobs or skill ideas)
+PASS saving the same opportunity from another district reuses the task and its original context
+PASS task list reads the category from the legacy catalogue without SQLite
+PASS double tap with the same Idempotency-Key applies once
+PASS undo reverts the last step
+PASS block sets status and reason
+PASS step explanation mentions the current step
+PASS snooze schedules a reminder when reminders are consented
+PASS reminder job sends due reminders and wakes the task (B3)
+PASS resume clears the reminder
+PASS outcome is recorded as user-reported and finishes the task
+PASS history keeps every event and marks undone ones
+PASS devices are isolated
+PASS withdrawing AI deletes what the AI remembered
+PASS no AI consent: rules are used and said so
+PASS withdrawing reminders cancels scheduled reminders
+PASS ideas without AI consent say so
+PASS gov endpoints are hidden when the mode is off
+PASS sources say pull, push or static
+PASS batch accepts valid rows and rejects rows without link or coordinates
+PASS ingested item is searchable with curated status
+PASS detail preserves source-backed plan sections, typed contact and district context
+PASS same title from another source is merged, not duplicated (A10)
+PASS link check marks 404 as broken and search leaves it out (A9)
+PASS three suspicious reports hide the item until reviewed (A13)
+PASS webhook closed removes the item
+PASS demo persona loads with consent and shows old-age allowance at the sample rate
+PASS automatic profile preview returns four mock sources
+PASS onboarding shows the selected synthetic fields as separate values
+PASS profile preview supplies synthetic identity without a raw national ID or hash
+PASS viewing mock sources keeps the saved profile
+PASS partial demo preview supports sources independent of ThaID
+PASS explicit empty source selection returns an empty synthetic profile
+PASS a rejected selection leaves the current profile alone
+PASS switching demo sources refreshes imported facts and keeps saved plan progress
+PASS D-MyTax demo: switching to the baseline keeps the saved plan and progress with a fresh set of facts
+PASS D-MyTax demo: loading the imported scenario again keeps the same plan
+PASS export includes facts, consents history and says what is not stored
+PASS delete clears tasks and consent
+PASS retention archives devices not seen for the set days (default mode archive, off unless RETENTION_DAYS)
+PASS archive keeps profile + activity only, never identity or runtime
+PASS retention mode delete removes without archiving
+PASS health shows store, layout, retention, notifier, AI limit and job states
+PASS user config reports provider access required and overrides demo flags
+PASS user mode does not request consent for an unavailable provider
+PASS user mode blocks every mock ThaID endpoint
+PASS personal profile remains empty after demo load is blocked
+PASS file store: profile, consent and tasks survive a restart
+PASS file store: idempotency keys survive a restart
+PASS file store layout 2: device split into identity / profile / activity / runtime
+PASS user mode does not open a legacy demo store
+PASS file store reads layout 1 files
+PASS notice includes the gov purpose when the mode is on
+PASS gov link starts not connected and is marked mock
+PASS start returns an auth URL
+PASS callback connects
+PASS ThaID identity uses ThaID claim names, labelled mock, claims not yet verified
+PASS raw national ID never leaves the adapter (masked + hash only)
+PASS ThaID fills empty profile fields and age (fromGov lists them)
+PASS gov-link GET returns the same identity
+PASS connected ThaID provides read-only fallbacks without storing them as manual fields
+PASS export includes the ThaID identity
+PASS connected: government data shows as verified and labelled mock
+PASS withdrawing gov consent disconnects
+PASS disconnect takes back what ThaID filled (name, district, age)
+PASS ThaID mock: records follow the person (child grant verified, no mc_old-age record under 60)
+PASS disconnect restores the manual name, district and age while keeping work edits
+PASS mock catalogue: many items from several mock adapters, all labelled mock
+PASS mock catalogue: listings carry the skills they need
+PASS goal plan (78-year-old, 10 h/week): does not count the allowance she already gets as new money, suggests part-time work for her skills
+PASS goal plan (laid off, full time): unemployment benefit plus jobs that match driving / repair skills
+PASS AI normalises a free-text answer to a valid option
+PASS AI provider: ok status when the provider answers
+PASS AI provider: invented id dropped
+PASS AI provider: money figures stripped from reasons
+PASS AI provider: invalid fit coerced, skipped candidates kept
+PASS AI provider: money stripped from explanation
+PASS agent (LLM): used the read tool
+PASS agent (LLM): write tool became a pending action, forbidden tool ignored
+PASS agent (LLM): tasks unchanged until confirmed
+PASS agent (LLM): money from tools kept, invented money removed
+PASS agent (LLM): memory note saved visibly
+PASS agent (LLM): system prompt carries the policy scope, checklist and current step
+PASS guard: a refused message never reaches the AI provider
+PASS guide: prefills skip screening and the summary gives documents and routes as next actions
+PASS guide: missing documents lead to the matching route without asking which item in free text
+PASS guide: unemployment route gives the agency and monthly reporting before proposing a save
+PASS guide: confirmed save returns the exact plan the chat can open
+PASS assistant: summary links only to a saved unpaid plan even when all its steps are checked
+PASS assistant: repeating a saved route links the original plan instead of offering a second save
+PASS assistant: a short program name can retrieve its saved plan and self-reported outcome
+PASS assistant: can list saved unpaid plans directly
+PASS assistant: AI replies also link the matching plan and reject duplicate proposals for already saved plans
+PASS assistant: the next reply drops the link once the user records payment
+PASS assistant: a short reply to the current AI question goes forward without relaxing the scope for the same text alone
+PASS assistant: a new guide turn clears the context of an older AI question
+PASS AI provider down: falls back to rules
+PASS agent provider down: falls back to the rules agent
+PASS AI daily limit: after the limit the device gets rules, not an error
+PASS AI call log keeps status and a hashed device id, no prompt text
+PASS Responses API: explanation uses JSON mode and returns model text
+PASS Responses API: chat tool result is used in the final reply
+PASS Responses API: stateless replay sends reasoning, function call and its matching output
+PASS Responses API: provider error falls back to the rules agent
+PASS SQLite job seed: 3 demo sources, 56 demo jobs, repeat inserts nothing
+PASS SQLite catalogue preserves fixture order and cursors for near, money and fresh
+PASS SQLite search and detail use the row from disk and keep the mock label
+PASS SQLite search keeps mobile pagination
+PASS SQLite jobs do not fall back to closed legacy copies and other sources remain visible
+PASS SQLite sources report persisted item counts
+PASS surveyed job sources have links and do not inflate posting counts
+PASS SQLite reports from one device do not hide a job
+PASS SQLite reports from three devices hide a job
+PASS SQLite reports persist only hashed device identifiers
+PASS SQLite push accepts valid jobs and rejects invalid rows without rolling back the accepted ones
+PASS SQLite push keeps duplicate provider rows and reports the matching original without merging similar jobs
+PASS general filters use source fields and one result retains both source links
+PASS jobs with the same title and employer in two branches remain distinct
+PASS curated jobs enter the review queue
+PASS SQLite push rejects unregistered and unapproved job sources without writing any rows
+PASS push updates are idempotent, partial batches keep omitted jobs and curated rows retain their review reason
+PASS a saved plan can read a closed SQLite source without exposing unreviewed jobs
+PASS task list keeps the category for a job closed in SQLite
+PASS SQLite source state tracks partner pushes and batches do not remove other sources
+PASS Bangkok district results retain database jobs with and without coordinates and only exact onsite rows get evidence
+PASS SQLite report hiding survives seed and restart
+PASS jobs from both push sources survive a restart with their URL, pay and location
+PASS Bangkok seed adds 5,100 entries over 50 districts and 10 categories without duplicating on repeat
+PASS Bangkok mock grants are visible from SQLite with the required 20 and 10 district quotas
+PASS Bangkok demo records remain pageable in list mode, with district markers available on request
+PASS Bangkok job map counts every matching district before pagination
+PASS Bangkok Info link uses the current origin and serves the district-level demo record
+PASS Bangkok demo records and district markers are excluded from real data searches
+PASS Bang Na curated SQLite data is available to the app with district and category filters
+PASS Bang Na detail retains the seeded summary and original link
+PASS SQLite opportunity search excludes both mock and curated JSON fixtures
+PASS Explicit all-catalogue search still returns the original JSON fixtures
+PASS Clearing SQLite removes Bang Na results without a server restart
+PASS SQLite mock feed runs at startup and registers a one-hour timer
+PASS SQLite mock feed repeat preserves IDs and versions
+PASS SQLite mock feed updates pay once, preserving the previous version and report hide
+PASS SQLite mock feed marks missing, closed and expired without deleting rows
+PASS SQLite mock feed changes flow through the mobile search API
+PASS SQLite mock feed rejects a snapshot missing exactly half of the active rows
+PASS SQLite mock feed rejects an unexpectedly empty snapshot
+PASS SQLite mock feed rejects invalid pay without writing a partial snapshot
+PASS SQLite mock feed failure exposes a warning and retains the last successful catalogue
+PASS SQLite mock feed recovers via the existing refresh endpoint without extra versions
+PASS scheduled CSV and JSON load at startup, default to an hour and allow a per-source interval
+PASS the hourly timer updates changed CSV and sends conditional HTTP requests for unchanged feeds
+PASS a broken CSV preserves its last successful cursor and an empty partial JSON does not close jobs
+PASS manual mode waits for a refresh request before inserting a new job
+PASS scheduled feed content and revision cursor survive a restart without duplicate updates
+PASS all five feeds can be registered in manual mode and disabled config remains dormant
+PASS manual partner refresh stores a listing before timers are enabled
+PASS partner jobs register five-minute timers and a source can use a longer interval
+PASS startup respects the interval across restarts and partner credentials stay source-specific
+PASS the five-minute timer updates an existing posting and keeps its link without creating duplicates
+PASS Jobicy consumes the complete paginated feed, filters eligibility, records reuse and registers one hour
+PASS Jobicy skips an early refresh without updating the completed run
+PASS Jobicy preserves attribution and apply links without storing descriptions or treating foreign salary as baht
+PASS source filters run before pagination and remote Jobicy listings keep their designation
+PASS Jobicy keeps older open jobs and hides closed, unconfirmed and ineligible jobs
+PASS Jobicy leaves the last good dataset intact if a later page fails
+PASS Jobicy remembers the minimum interval across a restart after a failed attempt
+PASS Jobicy remains readable from SQLite after restart with online refresh disabled
+PASS every OpenAPI operation exercised (51/51)
+256/256 checks passed (schema, status and header checks run on every call and only report failures)
+RESULT: PASS

@@ -1,0 +1,10 @@
+Performing Incremental Install
+Performing Streamed Install
+Success
+install exit=0
+enable exit=255
+set exit=255
+Input method local.maqat05.ime/.InputService: now enabled for user #12
+retry enable exit=0
+Input method local.maqat05.ime/.InputService selected for user #12
+retry set exit=0

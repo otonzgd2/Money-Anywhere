@@ -1,0 +1,13 @@
+
+  mWakefulness=Asleep
+  mWakefulnessChanging=false
+mWakefulness=0
+Unknown command: is-user-unlocked
+  mCurrentFocus=Window{c4e0ae u0 NotificationShade}
+Physical size: 1080x2400
+Override size: 900x2000
+		total        used        free      shared     buffers
+Mem:             3912        3787         125          47          25
+-/+ buffers/cache:           3762         150
+Swap:            2934        1487        1446
+21057

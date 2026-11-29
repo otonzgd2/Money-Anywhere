@@ -1,0 +1,81 @@
+{
+  "count": 3,
+  "progress": [
+    {
+      "id": "t2",
+      "ideaId": "idea_snack",
+      "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+      "steps": [
+        "เลือกขนมหนึ่งเมนูและคำนวณต้นทุนต่อชิ้น รวมบรรจุภัณฑ์",
+        "ตรวจข้อกำหนดด้านอาหารและฉลากของช่องทางที่จะขาย",
+        "เปิดรับสั่งล่วงหน้าหรือคุยกับร้านฝากขายเพื่อลองล็อตเล็ก",
+        "จดรายรับ ต้นทุน และของเหลือก่อนวางแผนรอบถัดไป"
+      ],
+      "doneCount": 1,
+      "status": "active",
+      "reportedBy": "user",
+      "category": "skill"
+    },
+    {
+      "id": "t10",
+      "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+      "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+      "steps": [
+        "เตรียมเอกสาร",
+        "ติดต่อผู้ประกาศ",
+        "ไปสัมภาษณ์",
+        "เริ่มงาน"
+      ],
+      "doneCount": 1,
+      "status": "active",
+      "reportedBy": "user",
+      "category": "job_full"
+    },
+    {
+      "id": "t21",
+      "moneyId": "old_age",
+      "title": "เบี้ยยังชีพผู้สูงอายุ",
+      "steps": [
+        "เตรียมเอกสาร",
+        "ลงทะเบียนที่เทศบาลหรือ อบต. ตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+        "ติดตามผล",
+        "ได้รับเงิน (ผู้ใช้แจ้ง)"
+      ],
+      "doneCount": 1,
+      "status": "active",
+      "reportedBy": "user"
+    }
+  ],
+  "ideaEvents": [
+    {
+      "id": "ev3",
+      "type": "complete_step",
+      "at": "2026-11-29T08:04:49.982Z",
+      "undone": false
+    },
+    {
+      "id": "ev4",
+      "type": "complete_step",
+      "at": "2026-11-29T08:05:01.302Z",
+      "undone": true
+    },
+    {
+      "id": "ev5",
+      "type": "undo",
+      "at": "2026-11-29T08:05:02.993Z",
+      "undone": false
+    },
+    {
+      "id": "ev24",
+      "type": "complete_step",
+      "at": "2026-11-29T08:12:34.218Z",
+      "undone": true
+    },
+    {
+      "id": "ev25",
+      "type": "undo",
+      "at": "2026-11-29T08:12:35.889Z",
+      "undone": false
+    }
+  ]
+}

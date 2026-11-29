@@ -1,0 +1,27 @@
+﻿Command: flutter --no-version-check test --no-pub --reporter expanded test/chat_opportunity_links_test.dart test/task_contact_test.dart test/plan_info_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/chat_opportunity_links_test.dart
+00:00 +0: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/chat_opportunity_links_test.dart: opens the source and detail from the matching result
+00:01 +1: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/task_contact_test.dart: job details opens the DEMO form for a missing URL
+00:01 +2: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/task_contact_test.dart: job details opens the DEMO form for a missing URL
+00:01 +3: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/task_contact_test.dart: job details opens the DEMO form for a missing URL
+00:02 +4: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/task_contact_test.dart: job details opens the DEMO form for a missing URL
+00:02 +5: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/task_contact_test.dart: job details opens the DEMO form for a missing URL
+00:02 +6: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +7: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +8: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +9: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +10: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +11: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +12: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +13: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +14: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +15: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +16: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:04 +17: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:04 +18: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:04 +19: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/task_contact_test.dart: a benefit plan keeps documents, contact guide and the original claim route
+00:04 +20: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-12 expired application is disabled, source failures can retry, and progress stays intact
+00:04 +21: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: AC-13 keyboard navigation opens contact in a small viewport at large text
+00:05 +22: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/plan_info_test.dart: contact actions use complete typed destinations and reject unsafe or placeholder URI values
+00:05 +23: All tests passed!
+Exit code: 0

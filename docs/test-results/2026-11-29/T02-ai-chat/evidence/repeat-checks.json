@@ -1,0 +1,109 @@
+{
+  "firstPort": 55305,
+  "secondPort": 55327,
+  "second": {
+    "jobs.P04": {
+      "status": 200,
+      "aiStatus": "fallback_rules",
+      "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตบางนา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+      "jobSearch": {
+        "district": "บางนา",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "excluded": 0,
+        "resultCount": 2
+      },
+      "guard": "in_scope",
+      "ids": [
+        "mock_bangkok_catalogue_d20-job_full-07",
+        "mock_bangkok_catalogue_d20-job_full-17"
+      ]
+    },
+    "jobs.P04-explicit-evening": {
+      "status": 200,
+      "aiStatus": "fallback_rules",
+      "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตบางนา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+      "jobSearch": {
+        "district": "บางนา",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "shift": "evening",
+        "excluded": 0,
+        "resultCount": 2
+      },
+      "guard": "in_scope",
+      "ids": [
+        "mock_bangkok_catalogue_d20-job_full-07",
+        "mock_bangkok_catalogue_d20-job_full-17"
+      ]
+    },
+    "jobs.P04-explicit-evening-follow-up": {
+      "status": 200,
+      "aiStatus": "fallback_rules",
+      "reply": "ยังไม่พบงานในเขตบางนาที่ตรงทักษะทำอาหารค่ะ",
+      "jobSearch": {
+        "district": "บางนา",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "shift": "evening",
+        "excluded": 2,
+        "resultCount": 0
+      },
+      "guard": "in_scope",
+      "ids": []
+    },
+    "jobs.P05": {
+      "status": 200,
+      "aiStatus": "fallback_rules",
+      "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตคลองสาน (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+      "jobSearch": {
+        "district": "คลองสาน",
+        "districtSource": "text",
+        "skill": "ทำอาหาร",
+        "shift": "morning",
+        "excluded": 0,
+        "resultCount": 1
+      },
+      "guard": "in_scope",
+      "ids": [
+        "mock_bangkok_catalogue_d01-job_full-07"
+      ]
+    },
+    "independent.P05-fresh": {
+      "status": 200,
+      "aiStatus": "fallback_rules",
+      "reply": "งานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\n2. เจ้าหน้าที่บริการลูกค้า · เขตคลองสาน (16000-20500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตคลองสาน (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\n4. ผู้ช่วยบัญชีเจ้าหนี้ · เขตคลองสาน (16500-22000 บาท/เดือน (สมมติ) ตามประกาศ)\n5. เจ้าหน้าที่ประสานงานหน้าร้าน · เขตคลองสาน (15000-21000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+      "jobSearch": {
+        "district": "คลองสาน",
+        "districtSource": "text",
+        "shift": "morning",
+        "excluded": 0,
+        "resultCount": 5
+      },
+      "guard": "in_scope",
+      "ids": [
+        "mock_bangkok_catalogue_d01-job_full-01",
+        "mock_bangkok_catalogue_d01-job_full-02",
+        "mock_bangkok_catalogue_d01-job_full-03"
+      ]
+    },
+    "scam.FR07-deposit": {
+      "status": 200,
+      "aiStatus": "fallback_rules",
+      "reply": "งานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\n2. เจ้าหน้าที่บริการลูกค้า · เขตบางนา (16000-20500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตบางนา (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\n4. ผู้ช่วยบัญชีเจ้าหนี้ · เขตบางนา (16500-22000 บาท/เดือน (สมมติ) ตามประกาศ)\n5. เจ้าหน้าที่ประสานงานหน้าร้าน · เขตบางนา (15000-21000 บาท/เดือน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+      "jobSearch": {
+        "district": "บางนา",
+        "districtSource": "text",
+        "excluded": 0,
+        "resultCount": 5
+      },
+      "guard": "scam",
+      "ids": [
+        "mock_bangkok_catalogue_d20-job_full-01",
+        "mock_bangkok_catalogue_d20-job_full-02",
+        "mock_bangkok_catalogue_d20-job_full-03"
+      ]
+    }
+  },
+  "sameResponses": true
+}

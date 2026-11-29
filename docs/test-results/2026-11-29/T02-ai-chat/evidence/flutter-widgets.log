@@ -1,0 +1,18 @@
+command: flutter test --no-pub --reporter expanded test/chat_opportunity_links_test.dart test/thang_rot_guard_handoff_test.dart
+exit code: 0
+Flutter 3.50.1 • channel [user-branch] • https://github.com/flutter/flutter.git
+Framework • revision ae9b586f34 (10 days ago) • 2026-11-18 17:01:07 -0800
+Engine • hash 51379e6df48ea8ee7205623b90fe66491cad8df3 (revision 4d35714800) (10 days ago) • 2026-11-18 01:50:07.000Z
+Tools • Dart 3.14.0 • DevTools 2.61.0
+
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/chat_opportunity_links_test.dart
+00:00 +0: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/chat_opportunity_links_test.dart: opens the source and detail from the matching result
+00:01 +1: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:01 +2: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/thang_rot_guard_handoff_test.dart: UI-01 quick reply identifies the question shown to the person
+00:01 +3: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/chat_opportunity_links_test.dart: confirms the row action and opens that plan
+00:01 +4: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/chat_opportunity_links_test.dart: confirms the row action and opens that plan
+00:01 +5: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/thang_rot_guard_handoff_test.dart: UI-03 secret stays hidden while pending, after response and on reopen
+00:01 +6: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/thang_rot_guard_handoff_test.dart: UI-03 secret stays hidden while pending, after response and on reopen
+00:01 +7: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/chat_opportunity_links_test.dart: fallback row retries the same action after a lost response
+00:01 +8: D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T02-ai-chat/widget-tmp-71dbfcc982f642a6946efc58c1a169eb/test/chat_opportunity_links_test.dart: a closed listing disables just its save action
+00:02 +9: All tests passed!

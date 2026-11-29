@@ -1,0 +1,4 @@
+11-29 14:18:21.676 22195 22195 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: setState() called after dispose(): _TaskScreenState#e1009(lifecycle state: defunct, not mounted)
+11-29 14:18:21.676 22195 22195 E flutter : #2      _TaskScreenState._event (package:money_anywhere/task_screen.dart:172:5)
+11-29 14:18:21.676 22195 22195 E flutter : #3      _TaskScreenState._event.<anonymous closure> (package:money_anywhere/task_screen.dart:186:21)
+11-29 14:18:21.676 22195 22195 E flutter : #4      _SnackBarActionState._handlePressed (package:material_ui/src/snack_bar.dart:155:21)

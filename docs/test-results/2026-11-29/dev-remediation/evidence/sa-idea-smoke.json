@@ -1,0 +1,23 @@
+{
+  "ideaDetail": {
+    "status": 200,
+    "id": "idea_snack",
+    "steps": 4
+  },
+  "consentRequired": 403,
+  "grantedConsent": 201,
+  "duplicateSave": {
+    "status": [
+      201,
+      201
+    ],
+    "taskId": "t2",
+    "taskCount": 1
+  },
+  "progression": {
+    "completeStatus": 201,
+    "completeCount": 1,
+    "undoStatus": 201,
+    "restoredCount": 0
+  }
+}

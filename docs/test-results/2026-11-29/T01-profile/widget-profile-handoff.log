@@ -1,0 +1,6 @@
+> C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe C:\src\flutter\bin\cache\flutter_tools.snapshot --no-version-check --suppress-analytics test --no-pub --reporter expanded --concurrency=1 test/thang_rot_profile_handoff_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T01-profile/widget-temp-oKZUFK/test/thang_rot_profile_handoff_test.dart
+00:00 +0: MAN-21 profile shows dated sources and distinguishes unknown from no
+00:01 +1: All tests passed!
+
+exit=0

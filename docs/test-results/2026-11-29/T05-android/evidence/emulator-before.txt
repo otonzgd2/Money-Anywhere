@@ -1,0 +1,31 @@
+adb devices -l
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+adb version
+Android Debug Bridge version 1.0.41
+Version 37.0.3-16887417
+Installed as D:\Android\Sdk\platform-tools\adb.exe
+Running on Windows 10.0.26300
+adb shell am get-current-user
+0
+adb shell pm list users
+Users:
+	UserInfo{0:Owner:4c13} running
+owner package and timestamps
+package:com.moneyanywhere.money_anywhere
+    codePath=/data/app/~~MzJbBU1xWAZYjI49ZVAv6g==/com.moneyanywhere.money_anywhere-u_80xBhpNAu5Si-QSMQrLA==
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.0.0
+    lastUpdateTime=2026-11-29 13:25:36
+reverse --list
+host-15 tcp:8080 tcp:8082
+
+emulator properties
+sdk_gphone64_x86_64
+17
+37
+x86_64
+Physical size: 1080x2400
+Physical density: 420
+1.0

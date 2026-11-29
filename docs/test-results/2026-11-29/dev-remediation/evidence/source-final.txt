@@ -1,0 +1,31 @@
+HEAD=4ed0b4e911b447cd44074a4d466d87953590e6cb
+Active intent cursor exists: False
+Codex onboarding exists: False
+aidlc-runtime summary: no runtime-graph.json found - run a workflow first
+AI-DLC runtime summary exit=1
+## main...origin/main
+ M app/android/app/src/main/kotlin/com/moneyanywhere/money_anywhere/MainActivity.kt
+ M app/lib/api.dart
+ M app/lib/common.dart
+ M app/lib/income_plan_screen.dart
+ M app/lib/task_screen.dart
+ M app/test/api_settings_test.dart
+ M contracts/CHANGELOG.md
+ M contracts/adapters/agent.js
+ M contracts/adapters/job-catalogue.js
+ M contracts/adapters/job-sync.js
+ M contracts/fixtures/reference.json
+ M contracts/mock-server.js
+ M contracts/openapi.yaml
+ M contracts/package-lock.json
+ M contracts/package.json
+ M contracts/test-contract.js
+ M docs/backend/job-acceptance-tests.md
+ M docs/backend/job-data-scope-lock.md
+?? app/lib/income_idea_screen.dart
+?? docs/test-results/
+E3B5AA1D2E61425E2B79625D417A849B976F407BBD416ECA4046097BCCFD5036 D:\LPS\AWS\Money-Anywhere\app\lib\api.dart
+6E88486392347EC2084B56FF72DCAD393FF892E198DD9ECE67B9FA86F978D76C D:\LPS\AWS\Money-Anywhere\app\test\api_settings_test.dart
+warning: in the working copy of 'docs/backend/job-acceptance-tests.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/backend/job-data-scope-lock.md', LF will be replaced by CRLF the next time Git touches it
+git diff --check exit=0

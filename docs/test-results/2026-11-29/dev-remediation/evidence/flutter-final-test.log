@@ -1,0 +1,129 @@
+00:00 +0: loading D:/ma-dev1129-32680/app/test/api_settings_test.dart
+00:00 +0: D:/ma-dev1129-32680/app/test/api_settings_test.dart: uses the LAN server and Wi-Fi shortcut by default
+00:00 +1: D:/ma-dev1129-32680/app/test/api_settings_test.dart: keeps a manually selected URL and device identity across starts
+00:00 +2: D:/ma-dev1129-32680/app/test/api_settings_test.dart: cleared onboarding choices stay empty when a write was interrupted
+00:00 +3: D:/ma-dev1129-32680/app/test/api_settings_test.dart: uses the last Wi-Fi default when a later build supplies no default
+00:00 +4: D:/ma-dev1129-32680/app/test/api_settings_test.dart: maps a stalled response body to a retryable network failure
+00:00 +5: D:/ma-dev1129-32680/app/test/chat_opportunity_links_test.dart: opens the source and detail from the matching result
+00:01 +6: D:/ma-dev1129-32680/app/test/chat_opportunity_links_test.dart: opens the source and detail from the matching result
+00:01 +7: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:01 +8: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:01 +9: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:02 +10: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:02 +11: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:02 +12: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +13: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +14: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:02 +15: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +16: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +17: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +18: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:03 +19: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:04 +20: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:04 +21: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:04 +22: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:04 +23: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:04 +24: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:05 +25: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:05 +26: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:05 +27: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:06 +28: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:06 +29: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:06 +30: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:06 +31: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:06 +32: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:06 +33: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:06 +34: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:06 +35: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:06 +36: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:06 +37: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:06 +38: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:06 +39: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:07 +40: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:07 +41: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:07 +42: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:07 +43: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:07 +44: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:08 +45: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:08 +46: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:08 +47: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:09 +48: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:09 +49: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:09 +50: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:09 +51: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:10 +52: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +53: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +54: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +55: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +56: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +57: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +58: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +59: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +60: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +61: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +62: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +63: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +64: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +65: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +66: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +67: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +68: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +69: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:10 +70: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:10 +71: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:10 +72: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:10 +73: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +74: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +75: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +76: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +77: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +78: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +79: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +80: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +81: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +82: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:11 +83: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: renders selected demo sources only: ทางรัฐ, D-MyTax (10)
+00:11 +84: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:11 +85: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:11 +86: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:11 +87: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:11 +88: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:11 +89: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:11 +90: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: omits unavailable identity fields on an empty profile
+00:11 +91: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: omits unavailable identity fields on an empty profile
+00:11 +92: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-04 unavailable config leaves onboarding pending and user mode can retry assessment
+00:11 +93: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: keeps an unsaved profile until the user confirms leaving
+00:12 +94: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-06 unions category pages and retains filters after detail
+00:12 +95: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-06 unions category pages and retains filters after detail
+00:13 +96: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: profile district and skills are applied to the initial jobs view
+00:14 +97: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: empty profile starts with all districts and skill sort off
+00:14 +98: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: unknown district profile starts with all districts and skill sort off
+00:14 +99: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: missing profile starts with all districts and skill sort off
+00:14 +100: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: unavailable profile starts with all districts and skill sort off
+00:15 +101: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: the first query uses the verified ThaID district from the profile overview
+00:15 +102: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: a delayed profile respects explicit all districts and skill sort off
+00:15 +103: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: the newest profile and search win when earlier responses finish last
+00:15 +104: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: saving a profile updates only filters still following the profile
+00:17 +105: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-07 only in-range exact database coordinates qualify and legacy district names resolve
+00:17 +106: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-07 the list and a database pin open the same opportunity ID
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:17 +107: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: map skips later pages without pins and list can still load them
+00:18 +108: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: map combines demo district counts and opens the scoped list
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:18 +109: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-08 opens an ID with district context and handles missing IDs
+00:19 +110: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-09 saves once, reflects backend on reopen and permits retry after failure
+00:19 +111: All tests passed!

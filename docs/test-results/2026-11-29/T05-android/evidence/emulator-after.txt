@@ -1,0 +1,32 @@
+Current user before cleanup
+11
+Force-stop only the QA package in user 11
+exit=0
+Restore display size
+exit=0
+Switch back to Owner user 0
+exit=0
+Remove the disposable QA user 11
+Success: removed user
+exit=0
+Remove only T05 reverse port
+exit=0
+Remove only temporary T05 UI dump paths
+Final current user and users list
+0
+Users:
+	UserInfo{0:Owner:4c13} running
+Final reverse mappings and display
+host-15 tcp:8080 tcp:8082
+
+Physical size: 1080x2400
+Physical density: 420
+Owner font scale
+1.0
+Owner package and timestamps
+package:com.moneyanywhere.money_anywhere
+    codePath=/data/app/~~MzJbBU1xWAZYjI49ZVAv6g==/com.moneyanywhere.money_anywhere-u_80xBhpNAu5Si-QSMQrLA==
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.0.0
+    lastUpdateTime=2026-11-29 13:25:36
+QA package / keyboard for owner

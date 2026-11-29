@@ -1,0 +1,31 @@
+Running Gradle task 'assembleDebug'...
+lib/common.dart:374:13: Error: Undefined name 'ideaId'.
+          : ideaId != null
+            ^^^^^^
+lib/common.dart:375:24: Error: Undefined name 'ideaId'.
+          ? {'ideaId': ideaId}
+                       ^^^^^^
+lib/income_idea_screen.dart:71:49: Error: No named parameter with the name 'ideaId'.
+      if (await saveToPlan(context, widget.app, ideaId: widget.ideaId)) {
+                                                ^^^^^^
+lib/common.dart:354:14: Context: Found this candidate, but the arguments don't match.
+Future<bool> saveToPlan(
+             ^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildDebug' (registered by plugin 'com.android.internal.application').
+> Process 'command 'C:\src\flutter\bin\flutter.bat'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 20s
+Running Gradle task 'assembleDebug'...                             20.8s
+Gradle task assembleDebug failed with exit code 1

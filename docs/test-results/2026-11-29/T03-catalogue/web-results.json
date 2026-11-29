@@ -1,0 +1,47 @@
+{
+  "command": "node docs/test-results/2026-11-29/T03-catalogue/run-web.cjs",
+  "checks": [
+    {
+      "id": "T03-20",
+      "result": "PASS",
+      "observed": {
+        "records": [
+          {
+            "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา",
+            "area": "เขตบางนา กรุงเทพมหานคร",
+            "mock": "DEMO / MOCK",
+            "itemId": "mock_bangkok_catalogue_d20-job_full-01",
+            "back": "?district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&category=job_full",
+            "conditions": 3
+          },
+          {
+            "title": "เจ้าหน้าที่บริการลูกค้า · เขตบางนา",
+            "area": "เขตบางนา กรุงเทพมหานคร",
+            "mock": "DEMO / MOCK",
+            "itemId": "mock_bangkok_catalogue_d20-job_full-02",
+            "back": "?district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&category=job_full",
+            "conditions": 3
+          }
+        ],
+        "back": {
+          "district": "บางนา",
+          "category": "job_full",
+          "entries": 20
+        }
+      }
+    },
+    {
+      "id": "T03-21",
+      "result": "PASS",
+      "observed": {
+        "pin": "เขตบางนา 60 รายการ",
+        "district": "บางนา",
+        "category": "job",
+        "listCount": 60,
+        "firstId": "mock_bangkok_catalogue_d20-job_full-01"
+      }
+    }
+  ],
+  "browser": "Chrome/158.0.8127.37",
+  "exit": 0
+}

@@ -1,0 +1,32 @@
+> C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe C:\src\flutter\bin\cache\flutter_tools.snapshot --no-version-check --suppress-analytics test --no-pub --reporter expanded --concurrency=1 test/profile_overview_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T01-profile/widget-temp-oKZUFK/test/profile_overview_test.dart
+00:00 +0: connected accounts opens the demo previews and a fresh chat per selection
+00:02 +1: the Me tab shows live provider availability and hides demo connections in user mode
+00:03 +2: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:04 +3: AC-19 uses the confirmed ThaID result for both screens
+00:05 +4: AC-20 shows SSO+ and the tax year and amount without locking the profile
+00:05 +5: AC-21 shows missing claims and restores the manual fields after disconnect
+00:06 +6: AC-22 retries a missing row and discards responses that predate deletion
+00:06 +7: marks the demo profile and leaves source labels to connected accounts
+00:06 +8: renders selected demo sources only:  (0)
+00:07 +9: renders selected demo sources only: ThaID (1)
+00:07 +10: renders selected demo sources only: ทางรัฐ (2)
+00:07 +11: renders selected demo sources only: ThaID, ทางรัฐ (3)
+00:07 +12: renders selected demo sources only: ประกันสังคม (4)
+00:07 +13: renders selected demo sources only: ThaID, ประกันสังคม (5)
+00:07 +14: renders selected demo sources only: ทางรัฐ, ประกันสังคม (6)
+00:07 +15: renders selected demo sources only: ThaID, ทางรัฐ, ประกันสังคม (7)
+00:07 +16: renders selected demo sources only: D-MyTax (8)
+00:07 +17: renders selected demo sources only: ThaID, D-MyTax (9)
+00:07 +18: renders selected demo sources only: ทางรัฐ, D-MyTax (10)
+00:07 +19: renders selected demo sources only: ThaID, ทางรัฐ, D-MyTax (11)
+00:07 +20: renders selected demo sources only: ประกันสังคม, D-MyTax (12)
+00:07 +21: renders selected demo sources only: ThaID, ประกันสังคม, D-MyTax (13)
+00:07 +22: renders selected demo sources only: ทางรัฐ, ประกันสังคม, D-MyTax (14)
+00:07 +23: renders selected demo sources only: ThaID, ทางรัฐ, ประกันสังคม, D-MyTax (15)
+00:07 +24: omits unavailable identity fields on an empty profile
+00:07 +25: keeps an unsaved profile until the user confirms leaving
+00:08 +26: shows a retry button when the backend is unavailable
+00:08 +27: All tests passed!
+
+exit=0

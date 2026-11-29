@@ -1,0 +1,18 @@
+Scratch: D:\ma-t05-25816
+Started: 2026-11-29T13:57:07.5925307+07:00
+HEAD: 4ed0b4e911b447cd44074a4d466d87953590e6cb
+ M app/lib/api.dart
+ M app/test/api_settings_test.dart
+flutter --version
+exit=0
+flutter doctor -v
+exit=0
+flutter pub get --offline
+exit=0
+flutter test --no-pub --reporter expanded
+exit=0
+flutter analyze --no-pub
+exit=0
+QA-only staged delta: debug { applicationIdSuffix = ".qa_t05" }
+flutter build apk --debug --no-pub --dart-define=API_BASE_URL=http://127.0.0.1:18755 --dart-define=WIFI_API_BASE_URL=http://127.0.0.1:18755
+exit=0

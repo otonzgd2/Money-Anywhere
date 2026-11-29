@@ -1,0 +1,115 @@
+--------- beginning of main
+I/libprocessgroup(30948): Created cgroup /sys/fs/cgroup/apps/uid_1210239/pid_30948
+I/Zygote  (30948): Process 30948 created for com.moneyanywhere.money_anywhere.qa_dev1129
+I/here.qa_dev1129(30948): Late-enabling -Xcheck:jni
+I/here.qa_dev1129(30948): Using generational CollectorTypeCMC GC.
+W/here.qa_dev1129(30948): Unexpected CPU variant for x86: x86_64.
+W/here.qa_dev1129(30948): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+D/nativeloader(30948): Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+D/ApplicationLoaders(30948): Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+D/ApplicationLoaders(30948): Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+D/nativeloader(30948): Configuring clns-9 for other apk /data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/lib/x86_64:/data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/12/com.moneyanywhere.money_anywhere.qa_dev1129
+V/GraphicsEnvironment(30948): Currently set values for:
+V/GraphicsEnvironment(30948):   angle_gl_driver_selection_pkgs=[]
+V/GraphicsEnvironment(30948):   angle_gl_driver_selection_values=[]
+V/GraphicsEnvironment(30948): com.moneyanywhere.money_anywhere.qa_dev1129 is not listed in per-application setting
+V/GraphicsEnvironment(30948): No special selections for ANGLE, returning default driver choice
+V/GraphicsEnvironment(30948): Neither updatable production driver nor prerelease driver is supported.
+--------- beginning of system
+I/DisplayManager(30948): Choreographer implicitly registered for the refresh rate.
+I/GFXSTREAM(30948): [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+I/GFXSTREAM(30948): [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+W/libc    (30948): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+W/HWUI    (30948): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+W/HWUI    (30948): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+I/ResourceExtractor(30948): Found extracted resources res_timestamp-1-1795939293334
+I/ResourceExtractor(30948): Resource version mismatch res_timestamp-1-1795939773011
+D/nativeloader(30948): Load /data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/base.apk): ok
+D/skia    (30948): [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+I/ResourceExtractor(30948): Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+I/ResourceExtractor(30948): Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+I/ResourceExtractor(30948): Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+W/IntentUtils(30948): Intent verification failed: The intent Intent { flg=0x10008000 xflg=0x5 cmp=com.moneyanywhere.money_anywhere.qa_dev1129/com.moneyanywhere.money_anywhere.MainActivity } (with extras: []) sent to com.moneyanywhere.money_anywhere.qa_dev1129/com.moneyanywhere.money_anywhere.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+W/here.qa_dev1129(30948): type=1400 audit(0.0:156): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=94975 scontext=u:r:untrusted_app_34:s0:c239,c256,c524,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0
+W/libc    (30948): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+I/flutter (30948): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+W/libc    (30948): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+I/flutter (30948): The Dart VM service is listening on http://127.0.0.1:45687/[redacted]/
+D/nativeloader(30948): Load /data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/base.apk!/lib/x86_64/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~KEr8bsqQyYDGFt016sQwkw==/com.moneyanywhere.money_anywhere.qa_dev1129-ea9sJpqczxFoDDj_tx7ikg==/base.apk!classes3.dex): ok
+I/here.qa_dev1129(30948): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/here.qa_dev1129(30948): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/here.qa_dev1129(30948): hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/here.qa_dev1129(30948): hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+D/AccessibilityBridge(30948): Setting not found: accessibility_display_inversion_enabled, using default: 0
+D/FlutterRenderer(30948): Width is zero. 0,0
+D/CompatChangeReporter(30948): Compat change id reported: 377864165; UID 1210239; state: ENABLED
+W/HWUI    (30948): Unknown dataspace 0
+W/libc    (30948): Access denied finding property "vendor.mesa.virtgpu.kumquat"
+I/Choreographer(30948): Skipped 84 frames!  The application may be doing too much work on its main thread.
+D/WindowOnBackDispatcher(30948): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@1a4031e
+I/here.qa_dev1129(30948): Compiler allocated 5250KB to compile void android.view.ViewRootImpl.performTraversals(long)
+I/WindowExtensionsImpl(30948): Initializing Window Extensions, vendor API level=10, activity embedding enabled=true
+W/UiContextUtils(30948): Requested context is a non-UI Context. Creating a UI-Context with display: 0. Context: Context=android.app.Application@ac878dc, of which baseContext=android.app.ContextImpl@497cb32
+D/VRI[MainActivity](30948): WindowInsets changed: 1080x2400 statusBars:[0,63,0,0] navigationBars:[0,0,0,126] mandatorySystemGestures:[0,63,0,84]
+D/FlutterRenderer(30948): Width is zero. 0,0
+I/Surface (30948): Creating surface for consumer unnamed-30948-0 with slotExpansion=1 for 64 slots
+I/Surface (30948): Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+I/Surface (30948): Creating surface for consumer unnamed-30948-1 with slotExpansion=1 for 64 slots
+I/Surface (30948): Creating surface for consumer 4c9be2c SurfaceView[com.moneyanywhere.money_anywhere.qa_dev1129/com.moneyanywhere.money_anywhere.MainActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/WindowLayoutComponentImpl(30948): Register WindowLayoutInfoListener on Context=com.moneyanywhere.money_anywhere.MainActivity@ccbecfb, of which baseContext=android.app.ContextImpl@988ed2e
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/InsetsController(30948): hide(ime())
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:b72d537d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/DesktopExperienceFlags(30948): Toggle override initialized to: false
+D/ProfileInstaller(30948): Installing profile for com.moneyanywhere.money_anywhere.qa_dev1129
+D/WindowOnBackDispatcher(30948): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@719ebbf
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/InsetsController(30948): hide(ime())
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:2eedd50e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/InsetsController(30948): hide(ime())
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:153608d4: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/here.qa_dev1129(30948): Background young concurrent mark compact GC freed 2555KB AllocSpace bytes, 0(0B) LOS objects, 47% free, 2602KB/4987KB, paused 7.341ms,2.893ms total 46.589ms
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/WindowOnBackDispatcher(30948): setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@1a4031e
+D/WindowOnBackDispatcher(30948): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@719ebbf
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/InsetsController(30948): hide(ime())
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:61bc4aa6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:cec622ee: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 12 displayId 0
+I/HWUI    (30948): Using FreeType backend (prop=Auto)
+D/InsetsController(30948): show(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:bab6496b: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): hide(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 503 (was 511)
+D/CompatChangeReporter(30948): Compat change id reported: 395521150; UID 1210239; state: ENABLED
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:a1c450c3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): show(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:f4613efe: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): hide(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 503 (was 511)
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:cd46306f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): show(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:9a2e30af: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): hide(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 503 (was 511)
+D/FlutterJNI(30948): Sending viewport metrics to the engine.
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:1ee214b0: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): show(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker(30948): com.moneyanywhere.money_anywhere.qa_dev1129:532f58e3: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 12 displayId 0
+D/InsetsController(30948): hide(ime())
+D/InsetsController(30948): Setting requestedVisibleTypes to 503 (was 511)

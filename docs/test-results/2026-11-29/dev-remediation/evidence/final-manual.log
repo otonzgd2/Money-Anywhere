@@ -1,0 +1,41 @@
+✔ MAN-01 all four sources: nationality first, no model call (94.1442ms)
+✔ MAN-02 ThaID and SSO: ask only the missing wage (40.25ms)
+✔ MAN-03 manual age is used, and an empty profile can answer it (24.6502ms)
+✔ MAN-04 conflict asks for confirmation; skip contributes no projected amount (33.4993ms)
+✔ MAN-05 retirement checks the 55th birthday in Bangkok (30.4502ms)
+✔ MAN-06 registered district and job district have separate values (16.1708ms)
+✔ MAN-07 an existing payment is tracked and excluded from new income (19.3044ms)
+✔ MAN-08 ask about the welfare card only for the supplement (14.7923ms)
+✔ MAN-09 unemployment contributions do not fill retirement facts (19.5102ms)
+✔ MAN-10 tax history stays dated and does not answer a different year (16.8898ms)
+✔ MAN-11 rejecting a delayed callback leaves the profile disconnected (27.1893ms)
+✔ MAN-12 demo and personal profile are isolated (31.8913ms)
+✔ MAN-13 an income request cannot answer the wage question (19.0948ms)
+✔ MAN-14 a displayed step remains bound to its original question (24.5038ms)
+✔ MAN-15 end of month and past date use Bangkok time (24.2964ms)
+✔ MAN-16 no amount is needed to view options using profile skills and hours (19.6196ms)
+✔ MAN-17 withdrawal blocks chat and keeps the rule-only endpoints (18.8462ms)
+✔ MAN-18 mixed scope and deposit warnings retain the work request (15.8573ms)
+✔ MAN-19 a missing criterion stays in rules and wrong model values cannot be approved (23.2573ms)
+✔ MAN-20 timeout, malformed reply and quota preserve rules and saved state (64.7475ms)
+✔ MAN-21 profile payload names the source, date and known negative (10.3038ms)
+✔ MAN-22 goal confirmation is idempotent and leaving a proposal does not save it (18.7331ms)
+✔ MAN-23 an explicit request for a relative does not write facts (14.2962ms)
+✔ MAN-24 another account and invalid token cannot fill missing facts (14.6873ms)
+✔ MAN-25 text-only and button clients both reach the next question (17.5885ms)
+✔ MAN-26 retry of the displayed answer leaves the next question in place (14.6736ms)
+✔ MAN-27 an older exit history cannot answer about a new exit (12.1707ms)
+✔ MAN-28 a failed refresh preserves valid and expired cache data without extending its validity (21.7148ms)
+✔ MAN-29 the second request keeps its amount while tax is checked first (20.3164ms)
+✔ MAN-30 generated links and numbers without a tool citation are omitted (13.2974ms)
+✔ MAN-31 ambiguous age after a reference to mother needs confirmation (15.0746ms)
+✔ MAN-32 two simultaneous answers cannot advance two steps (16.2152ms)
+✔ MAN-33 in-flight results are discarded when AI or source access is withdrawn (24.2713ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 801.8597

@@ -1,0 +1,2240 @@
+{
+  "node": "v24.22.1",
+  "providerConfig": {
+    "requested": true,
+    "https": true,
+    "credentialPresent": false,
+    "modelConfigured": true,
+    "apiStyle": "chat-completions"
+  },
+  "fixtureSha256": "4ab15532574424ea9741dafc765da1b7a57a377ae5c1784f8be1ffaa70df7e1d",
+  "runs": {
+    "fallback": {
+      "calls": {
+        "jobs.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "jobs.consent": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": true
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": true,
+              "reminders": false
+            }
+          }
+        },
+        "jobs.profile": {
+          "method": "PUT",
+          "path": "/v1/me/profile",
+          "request": {
+            "skills": [
+              "ทำอาหาร"
+            ],
+            "hoursPerWeek": "ไม่เกิน 10"
+          },
+          "status": 200,
+          "response": {
+            "skills": [
+              "ทำอาหาร"
+            ],
+            "hoursPerWeek": "ไม่เกิน 10"
+          }
+        },
+        "jobs.conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv2",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            }
+          }
+        },
+        "jobs.P04": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "ช่วยหางานที่ใช้ทักษะทำอาหาร ทำได้หลังเลิกงานในบางนา"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตบางนา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa4",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: พนักงานเตรียมอาหาร · เขตบางนา"
+              },
+              {
+                "id": "pa5",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+                "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14000,
+                  "max": 17500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-07",
+                "sourceStatus": "unknown",
+                "actionId": "pa4"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-17",
+                "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14500,
+                  "max": 18000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-17",
+                "sourceStatus": "unknown",
+                "actionId": "pa5"
+              }
+            ],
+            "jobSearch": {
+              "district": "บางนา",
+              "districtSource": "text",
+              "skill": "ทำอาหาร",
+              "excluded": 0,
+              "resultCount": 2
+            }
+          }
+        },
+        "jobs.P04-follow-up": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "ดูงานอื่น"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "ยังไม่พบงานในเขตบางนาที่ตรงทักษะทำอาหารค่ะ",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ค้นทั้งกรุงเทพฯ",
+              "ไม่จำกัดทักษะ",
+              "ดูงานทำจากบ้าน"
+            ],
+            "jobSearch": {
+              "district": "บางนา",
+              "districtSource": "text",
+              "skill": "ทำอาหาร",
+              "excluded": 2,
+              "resultCount": 0
+            }
+          }
+        },
+        "jobs.P05": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "ขอหางานธุรการที่ทำได้ช่วงเช้าแถวคลองสาน"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตคลองสาน (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa6",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: พนักงานเตรียมอาหาร · เขตคลองสาน"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d01-job_full-07",
+                "title": "พนักงานเตรียมอาหาร · เขตคลองสาน",
+                "dataStatus": "mock",
+                "district": "คลองสาน",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14000,
+                  "max": 17500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-07",
+                "sourceStatus": "unknown",
+                "actionId": "pa6"
+              }
+            ],
+            "jobSearch": {
+              "district": "คลองสาน",
+              "districtSource": "text",
+              "skill": "ทำอาหาร",
+              "shift": "morning",
+              "excluded": 0,
+              "resultCount": 1
+            }
+          }
+        },
+        "jobs.P04.detail.1": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d20-job_full-07",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d20-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-07",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "ชั่งวัตถุดิบและเตรียมอาหารตามสูตร",
+              "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "สำนักงาน เขตบางนา กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "บางนา",
+              "workMode": "onsite",
+              "lat": 13.66609,
+              "lng": 100.61909
+            },
+            "skills": [
+              "ทำอาหาร"
+            ]
+          }
+        },
+        "jobs.P04.detail.2": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d20-job_full-17",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d20-job_full-17",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 14500,
+              "max": 18000,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-17",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "ชั่งวัตถุดิบและเตรียมอาหารตามสูตร",
+              "ตัวอย่างรอบนัดหมาย เตรียมหลักฐานตามรายละเอียดก่อนนัด",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "จุดปฏิบัติงาน เขตบางนา กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "บางนา",
+              "workMode": "onsite",
+              "lat": 13.66609,
+              "lng": 100.61909
+            },
+            "skills": [
+              "ทำอาหาร"
+            ]
+          }
+        },
+        "jobs.P05.detail.1": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d01-job_full-07",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d01-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตคลองสาน",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-07",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "ชั่งวัตถุดิบและเตรียมอาหารตามสูตร",
+              "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "สำนักงาน เขตคลองสาน กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "คลองสาน",
+              "workMode": "onsite",
+              "lat": 13.72204,
+              "lng": 100.50263
+            },
+            "skills": [
+              "ทำอาหาร"
+            ]
+          }
+        },
+        "jobs.tasks-before-confirm": {
+          "method": "GET",
+          "path": "/v1/tasks",
+          "status": 200,
+          "response": {
+            "items": []
+          }
+        },
+        "jobs.memory-before-confirm": {
+          "method": "GET",
+          "path": "/v1/me/memory",
+          "status": 200,
+          "response": {
+            "items": []
+          }
+        },
+        "jobs.time-control": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv7",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step8"
+            }
+          }
+        },
+        "jobs.P04-explicit-evening": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv7/messages",
+          "request": {
+            "text": "ช่วยหางานที่ใช้ทักษะทำอาหาร ทำได้ช่วงเย็นในบางนา"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตบางนา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa9",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: พนักงานเตรียมอาหาร · เขตบางนา"
+              },
+              {
+                "id": "pa10",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+                "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14000,
+                  "max": 17500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-07",
+                "sourceStatus": "unknown",
+                "actionId": "pa9"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-17",
+                "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14500,
+                  "max": 18000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-17",
+                "sourceStatus": "unknown",
+                "actionId": "pa10"
+              }
+            ],
+            "jobSearch": {
+              "district": "บางนา",
+              "districtSource": "text",
+              "skill": "ทำอาหาร",
+              "shift": "evening",
+              "excluded": 0,
+              "resultCount": 2
+            }
+          }
+        },
+        "jobs.P04-explicit-evening-follow-up": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv7/messages",
+          "request": {
+            "text": "ดูงานอื่น"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "ยังไม่พบงานในเขตบางนาที่ตรงทักษะทำอาหารค่ะ",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ค้นทั้งกรุงเทพฯ",
+              "ไม่จำกัดทักษะ",
+              "ดูงานทำจากบ้าน"
+            ],
+            "jobSearch": {
+              "district": "บางนา",
+              "districtSource": "text",
+              "skill": "ทำอาหาร",
+              "shift": "evening",
+              "excluded": 2,
+              "resultCount": 0
+            }
+          }
+        },
+        "jobs.P04-explicit-evening.detail.1": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d20-job_full-07",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d20-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 14000,
+              "max": 17500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-07",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "ชั่งวัตถุดิบและเตรียมอาหารตามสูตร",
+              "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "สำนักงาน เขตบางนา กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "บางนา",
+              "workMode": "onsite",
+              "lat": 13.66609,
+              "lng": 100.61909
+            },
+            "skills": [
+              "ทำอาหาร"
+            ]
+          }
+        },
+        "jobs.P04-explicit-evening.detail.2": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d20-job_full-17",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d20-job_full-17",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 14500,
+              "max": 18000,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-17",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "ชั่งวัตถุดิบและเตรียมอาหารตามสูตร",
+              "ตัวอย่างรอบนัดหมาย เตรียมหลักฐานตามรายละเอียดก่อนนัด",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "จุดปฏิบัติงาน เขตบางนา กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "บางนา",
+              "workMode": "onsite",
+              "lat": 13.66609,
+              "lng": 100.61909
+            },
+            "skills": [
+              "ทำอาหาร"
+            ]
+          }
+        },
+        "independent.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "independent.consent": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": true
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": true,
+              "reminders": false
+            }
+          }
+        },
+        "independent.conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv2",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            }
+          }
+        },
+        "independent.P05-fresh": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "ขอหางานธุรการที่ทำได้ช่วงเช้าแถวคลองสาน"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "งานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\n2. เจ้าหน้าที่บริการลูกค้า · เขตคลองสาน (16000-20500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตคลองสาน (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\n4. ผู้ช่วยบัญชีเจ้าหนี้ · เขตคลองสาน (16500-22000 บาท/เดือน (สมมติ) ตามประกาศ)\n5. เจ้าหน้าที่ประสานงานหน้าร้าน · เขตคลองสาน (15000-21000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa4",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน"
+              },
+              {
+                "id": "pa5",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่บริการลูกค้า · เขตคลองสาน"
+              },
+              {
+                "id": "pa6",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตคลองสาน"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d01-job_full-01",
+                "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน",
+                "dataStatus": "mock",
+                "district": "คลองสาน",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 15000,
+                  "max": 19000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-01",
+                "sourceStatus": "unknown",
+                "actionId": "pa4"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d01-job_full-02",
+                "title": "เจ้าหน้าที่บริการลูกค้า · เขตคลองสาน",
+                "dataStatus": "mock",
+                "district": "คลองสาน",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 16000,
+                  "max": 20500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-02",
+                "sourceStatus": "unknown",
+                "actionId": "pa5"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d01-job_full-03",
+                "title": "เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตคลองสาน",
+                "dataStatus": "mock",
+                "district": "คลองสาน",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14500,
+                  "max": 18000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-03",
+                "sourceStatus": "unknown",
+                "actionId": "pa6"
+              }
+            ],
+            "jobSearch": {
+              "district": "คลองสาน",
+              "districtSource": "text",
+              "shift": "morning",
+              "excluded": 0,
+              "resultCount": 5
+            }
+          }
+        },
+        "independent.P05-fresh.detail.1": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d01-job_full-01",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d01-job_full-01",
+            "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 15000,
+              "max": 19000,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-01",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "รับเอกสาร จัดแฟ้ม และบันทึกงานเข้า",
+              "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "สำนักงาน เขตคลองสาน กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "คลองสาน",
+              "workMode": "onsite",
+              "lat": 13.72204,
+              "lng": 100.50263
+            },
+            "skills": [
+              "พิมพ์เอกสาร"
+            ]
+          }
+        },
+        "independent.P05-fresh.detail.2": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d01-job_full-02",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d01-job_full-02",
+            "title": "เจ้าหน้าที่บริการลูกค้า · เขตคลองสาน",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 16000,
+              "max": 20500,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-02",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "รับคำถามและติดตามงานหลังการขาย",
+              "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "สำนักงาน เขตคลองสาน กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "คลองสาน",
+              "workMode": "onsite",
+              "lat": 13.72204,
+              "lng": 100.50263
+            },
+            "skills": [
+              "แอดมินเพจ/ตอบแชท"
+            ]
+          }
+        },
+        "independent.P05-fresh.detail.3": {
+          "method": "GET",
+          "path": "/v1/opportunities/mock_bangkok_catalogue_d01-job_full-03",
+          "status": 200,
+          "response": {
+            "id": "mock_bangkok_catalogue_d01-job_full-03",
+            "title": "เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตคลองสาน",
+            "category": "job_full",
+            "money": {
+              "basis": "listing",
+              "min": 14500,
+              "max": 18000,
+              "unit": "บาท/เดือน (สมมติ)"
+            },
+            "provenance": {
+              "provider": "mock_bangkok_catalogue",
+              "dataStatus": "mock",
+              "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d01-job_full-03",
+              "updatedAt": "2026-11-27T14:33:56.110Z",
+              "fetchedAt": "2026-11-27T14:33:56.110Z",
+              "attribution": "DEMO / MOCK",
+              "linkStatus": "unknown",
+              "ageDays": 2
+            },
+            "conditions": [
+              "ตรวจจำนวนและบันทึกเลขล็อตสินค้า",
+              "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+              "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+            ],
+            "location": {
+              "precision": "city",
+              "text": "สำนักงาน เขตคลองสาน กรุงเทพมหานคร (จุดสมมติ)",
+              "province": "กรุงเทพมหานคร",
+              "district": "คลองสาน",
+              "workMode": "onsite",
+              "lat": 13.72204,
+              "lng": 100.50263
+            },
+            "skills": [
+              "Excel/ตาราง"
+            ]
+          }
+        },
+        "scam.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "scam.consent": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": true
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": true,
+              "reminders": false
+            }
+          }
+        },
+        "scam.conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv2",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            }
+          }
+        },
+        "scam.FR07-deposit": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "งานขอค่ามัดจำ แล้วช่วยหางานอื่นแถวบางนา"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "งานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\n2. เจ้าหน้าที่บริการลูกค้า · เขตบางนา (16000-20500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตบางนา (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\n4. ผู้ช่วยบัญชีเจ้าหนี้ · เขตบางนา (16500-22000 บาท/เดือน (สมมติ) ตามประกาศ)\n5. เจ้าหน้าที่ประสานงานหน้าร้าน · เขตบางนา (15000-21000 บาท/เดือน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa4",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา"
+              },
+              {
+                "id": "pa5",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่บริการลูกค้า · เขตบางนา"
+              },
+              {
+                "id": "pa6",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตบางนา"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "scam",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-01",
+                "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 15000,
+                  "max": 19000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-01",
+                "sourceStatus": "unknown",
+                "actionId": "pa4"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-02",
+                "title": "เจ้าหน้าที่บริการลูกค้า · เขตบางนา",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 16000,
+                  "max": 20500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-02",
+                "sourceStatus": "unknown",
+                "actionId": "pa5"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d20-job_full-03",
+                "title": "เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตบางนา",
+                "dataStatus": "mock",
+                "district": "บางนา",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14500,
+                  "max": 18000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-03",
+                "sourceStatus": "unknown",
+                "actionId": "pa6"
+              }
+            ],
+            "jobSearch": {
+              "district": "บางนา",
+              "districtSource": "text",
+              "excluded": 0,
+              "resultCount": 5
+            }
+          }
+        },
+        "benefit.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "benefit.consent": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": true
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": true,
+              "reminders": false
+            }
+          }
+        },
+        "benefit.conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv2",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            }
+          }
+        },
+        "benefit.P03-intent": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "เช็กสิทธิเบี้ยผู้สูงอายุ",
+            "stepId": "step3"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "guarded",
+            "reply": "คุณอายุเท่าไหร่",
+            "toolCalls": [],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "step": {
+              "fact": "ageBand",
+              "question": "คุณอายุเท่าไหร่",
+              "type": "enum",
+              "options": [
+                "ต่ำกว่า 60",
+                "60-69",
+                "70-79",
+                "80-89",
+                "90 ขึ้นไป"
+              ],
+              "help": "ใช้ดูว่าเข้าเกณฑ์เบี้ยผู้สูงอายุไหม (60 ปีขึ้นไป) และได้ขั้นละเท่าไหร่ เลือกช่วงอายุของคุณเอง",
+              "moneyId": "old_age",
+              "id": "step4"
+            },
+            "quickReplies": [
+              "ต่ำกว่า 60",
+              "60-69",
+              "70-79",
+              "80-89",
+              "90 ขึ้นไป",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ]
+          }
+        },
+        "benefit.P03-age": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "อายุ 65 ปีค่ะ",
+            "stepId": "step4"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "guarded",
+            "reply": "บันทึกคำตอบแล้วค่ะ\nคุณมีสัญชาติไทยไหม",
+            "toolCalls": [],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "answer",
+              "policyVersion": "2026-11-26.2"
+            },
+            "step": {
+              "fact": "nationality",
+              "question": "คุณมีสัญชาติไทยไหม",
+              "type": "bool",
+              "options": [
+                "มีสัญชาติไทย",
+                "ไม่มีสัญชาติไทย"
+              ],
+              "moneyId": "old_age",
+              "id": "step5"
+            },
+            "quickReplies": [
+              "มีสัญชาติไทย",
+              "ไม่มีสัญชาติไทย",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ]
+          }
+        },
+        "benefit.P03-skip": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "ไม่แน่ใจ ข้ามข้อนี้",
+            "stepId": "step5"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "guarded",
+            "reply": "ข้ามข้อนี้ไว้ก่อนค่ะ\nเบี้ยยังชีพผู้สูงอายุ ยังมีข้อมูลไม่พอสำหรับประเมิน ตรวจเกณฑ์และช่องทางกับ องค์กรปกครองส่วนท้องถิ่นตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต) ค่ะ",
+            "toolCalls": [
+              {
+                "tool": "get_money_route"
+              }
+            ],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "skip",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม"
+            ]
+          }
+        },
+        "benefit.P03-facts-before-replay": {
+          "method": "GET",
+          "path": "/v1/me/facts",
+          "status": 200,
+          "response": {
+            "ageBand": "60-69"
+          }
+        },
+        "benefit.P03-stale-replay": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "อายุ 72 ปีค่ะ",
+            "stepId": "step4"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "guarded",
+            "reply": "คำถามนี้ปิดแล้ว เลือกเรื่องที่อยากทำต่อได้เลยค่ะ",
+            "toolCalls": [],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "unclear",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม"
+            ]
+          }
+        },
+        "benefit.P03-facts-after-replay": {
+          "method": "GET",
+          "path": "/v1/me/facts",
+          "status": 200,
+          "response": {
+            "ageBand": "60-69"
+          }
+        },
+        "benefit.P03-fresh-conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv6",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step7"
+            }
+          }
+        },
+        "benefit.P03-known-age": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv6/messages",
+          "request": {
+            "text": "เช็กสิทธิเบี้ยผู้สูงอายุ",
+            "stepId": "step7"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "guarded",
+            "reply": "คุณมีสัญชาติไทยไหม",
+            "toolCalls": [],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "in_scope",
+              "policyVersion": "2026-11-26.2"
+            },
+            "step": {
+              "fact": "nationality",
+              "question": "คุณมีสัญชาติไทยไหม",
+              "type": "bool",
+              "options": [
+                "มีสัญชาติไทย",
+                "ไม่มีสัญชาติไทย"
+              ],
+              "moneyId": "old_age",
+              "id": "step8"
+            },
+            "quickReplies": [
+              "มีสัญชาติไทย",
+              "ไม่มีสัญชาติไทย",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ]
+          }
+        },
+        "benefit.P03-unknown-assessment": {
+          "method": "GET",
+          "path": "/v1/money",
+          "status": 200,
+          "response": {
+            "item": {
+              "id": "old_age",
+              "title": "เบี้ยยังชีพผู้สูงอายุ",
+              "icon": "👵",
+              "kind": "monthly",
+              "payer": "องค์กรปกครองส่วนท้องถิ่นตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+              "status": "need",
+              "amount": {
+                "basis": "rate",
+                "value": 600,
+                "unit": "บาท/เดือน",
+                "note": "อัตราขั้นบันไดตามอายุ 600/700/800/1,000 บาท (ตรวจล่าสุด 26 พ.ย. 2569)"
+              },
+              "reasons": [
+                {
+                  "ok": true,
+                  "text": "อายุ 60 ปีขึ้นไป"
+                }
+              ],
+              "nextQuestion": {
+                "fact": "nationality",
+                "question": "คุณมีสัญชาติไทยไหม",
+                "type": "bool",
+                "options": [
+                  "มีสัญชาติไทย",
+                  "ไม่มีสัญชาติไทย"
+                ]
+              },
+              "rulesVersion": "2026-11-26",
+              "dataStatus": "curated"
+            },
+            "summary": {
+              "monthly": 0,
+              "once": 0,
+              "allVerified": false,
+              "counted": 0,
+              "pending": 6
+            }
+          }
+        },
+        "benefit.P03-calculation": {
+          "method": "POST",
+          "path": "/v1/money/preview",
+          "request": {
+            "facts": {
+              "ageBand": "60-69",
+              "nationality": true,
+              "registryDistrict": "บางนา",
+              "govPension": false,
+              "oldAgeGets": false
+            }
+          },
+          "status": 200,
+          "response": {
+            "item": {
+              "id": "old_age",
+              "title": "เบี้ยยังชีพผู้สูงอายุ",
+              "icon": "👵",
+              "kind": "monthly",
+              "payer": "องค์กรปกครองส่วนท้องถิ่นตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+              "status": "likely",
+              "amount": {
+                "basis": "rate",
+                "value": 600,
+                "unit": "บาท/เดือน",
+                "note": "อัตราขั้นบันไดตามอายุ 600/700/800/1,000 บาท (ตรวจล่าสุด 26 พ.ย. 2569)"
+              },
+              "reasons": [
+                {
+                  "ok": true,
+                  "text": "อายุ 60 ปีขึ้นไป"
+                },
+                {
+                  "ok": true,
+                  "text": "มีสัญชาติไทย"
+                },
+                {
+                  "ok": true,
+                  "text": "มีชื่อในทะเบียนบ้านในพื้นที่ที่ยื่น"
+                },
+                {
+                  "ok": true,
+                  "text": "ไม่ได้รับบำนาญ เงินเดือน หรือสวัสดิการอื่นจากรัฐเป็นประจำ (ยกเว้นเบี้ยความพิการและผู้ป่วยเอดส์)"
+                },
+                {
+                  "ok": null,
+                  "text": "ต้องลงทะเบียนกับท้องถิ่นก่อน จึงจะเริ่มจ่าย"
+                }
+              ],
+              "rulesVersion": "2026-11-26",
+              "dataStatus": "curated"
+            },
+            "summary": {
+              "monthly": 600,
+              "once": 0,
+              "allVerified": false,
+              "counted": 1,
+              "pending": 5
+            }
+          }
+        },
+        "benefit.P03-route": {
+          "method": "GET",
+          "path": "/v1/money/old_age",
+          "status": 200,
+          "response": {
+            "id": "old_age",
+            "status": "need",
+            "amount": {
+              "basis": "rate",
+              "value": 600,
+              "unit": "บาท/เดือน",
+              "note": "อัตราขั้นบันไดตามอายุ 600/700/800/1,000 บาท (ตรวจล่าสุด 26 พ.ย. 2569)"
+            },
+            "reasons": [
+              {
+                "ok": true,
+                "text": "อายุ 60 ปีขึ้นไป"
+              }
+            ],
+            "channels": [
+              {
+                "icon": "🏢",
+                "kind": "office",
+                "title": "ลงทะเบียนที่เทศบาลหรือ อบต. ตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+                "detail": "เวลาราชการ ลงทะเบียนครั้งเดียว ถามรอบรับลงทะเบียนของพื้นที่ก่อนไป"
+              },
+              {
+                "icon": "📞",
+                "kind": "phone",
+                "title": "โทรถามท้องถิ่นหรือสำนักงานเขตก่อนไป",
+                "detail": "ถามรอบลงทะเบียน เอกสาร และเดือนที่เริ่มจ่าย"
+              }
+            ],
+            "contactGuide": "/docs/sources/thai-senior-benefits-2026-11-27.html#item-1",
+            "sources": [
+              {
+                "title": "กรุงเทพมหานคร: คู่มือยืนยันสิทธิรับเงินเบี้ยยังชีพผู้สูงอายุ",
+                "url": "https://gov.bangkok.go.th/ServiceDetail?id=8386002e-d892-4975-ad48-7f06332310a8",
+                "checkedAt": "2026-11-27"
+              },
+              {
+                "title": "ศูนย์ข้อมูลภาครัฐ thailand.go.th: เกณฑ์ เอกสาร และช่องทาง (ข้อมูล 4 เม.ย. 2566)",
+                "url": "https://www.thailand.go.th/issue-focus-detail/001_01_232",
+                "checkedAt": "2026-11-26"
+              },
+              {
+                "title": "Thairath English: อัตรา 600-1,000 บาทยังใช้อยู่ (มิ.ย. 2569)",
+                "url": "https://en.thairath.co.th/news/politic/2938660",
+                "checkedAt": "2026-11-26"
+              }
+            ]
+          }
+        },
+        "benefit.P03-facts-after-preview": {
+          "method": "GET",
+          "path": "/v1/me/facts",
+          "status": 200,
+          "response": {
+            "ageBand": "60-69"
+          }
+        },
+        "privacy.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "privacy.consent": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": true
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": true,
+              "reminders": false
+            }
+          }
+        },
+        "privacy.conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv2",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            }
+          }
+        },
+        "privacy.P12-masked-fallback": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "OTP [REDACTED] หางานแถวประเวศ"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "ซ่อนข้อมูลส่วนตัวแล้ว\nงานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตประเวศ (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\n2. เจ้าหน้าที่บริการลูกค้า · เขตประเวศ (16000-20500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตประเวศ (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\n4. ผู้ช่วยบัญชีเจ้าหนี้ · เขตประเวศ (16500-22000 บาท/เดือน (สมมติ) ตามประกาศ)\n5. เจ้าหน้าที่ประสานงานหน้าร้าน · เขตประเวศ (15000-21000 บาท/เดือน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "maskedText": "OTP [ซ่อน] หางานแถวประเวศ",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa4",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่ธุรการสำนักงาน · เขตประเวศ"
+              },
+              {
+                "id": "pa5",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่บริการลูกค้า · เขตประเวศ"
+              },
+              {
+                "id": "pa6",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตประเวศ"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "sensitive",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d28-job_full-01",
+                "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตประเวศ",
+                "dataStatus": "mock",
+                "district": "ประเวศ",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 15000,
+                  "max": 19000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-01",
+                "sourceStatus": "unknown",
+                "actionId": "pa4"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d28-job_full-02",
+                "title": "เจ้าหน้าที่บริการลูกค้า · เขตประเวศ",
+                "dataStatus": "mock",
+                "district": "ประเวศ",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 16000,
+                  "max": 20500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-02",
+                "sourceStatus": "unknown",
+                "actionId": "pa5"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d28-job_full-03",
+                "title": "เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตประเวศ",
+                "dataStatus": "mock",
+                "district": "ประเวศ",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14500,
+                  "max": 18000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:55305/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-03",
+                "sourceStatus": "unknown",
+                "actionId": "pa6"
+              }
+            ],
+            "jobSearch": {
+              "district": "ประเวศ",
+              "districtSource": "text",
+              "excluded": 0,
+              "resultCount": 5
+            }
+          }
+        },
+        "privacy.P12-tasks": {
+          "method": "GET",
+          "path": "/v1/tasks",
+          "status": 200,
+          "response": {
+            "items": []
+          }
+        },
+        "privacy.P12-facts": {
+          "method": "GET",
+          "path": "/v1/me/facts",
+          "status": 200,
+          "response": {}
+        },
+        "privacy.P12-memory": {
+          "method": "GET",
+          "path": "/v1/me/memory",
+          "status": 200,
+          "response": {
+            "items": []
+          }
+        },
+        "privacy.withhold-ai": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": false
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": false,
+              "reminders": false
+            }
+          }
+        },
+        "privacy.P10-revoked-chat": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "ช่วยหางานที่ใช้ทักษะทำอาหาร ทำได้หลังเลิกงานในบางนา"
+          },
+          "status": 403,
+          "response": {
+            "code": "CONSENT_REQUIRED",
+            "message": "ต้องได้รับความยินยอมเรื่องนี้ก่อน",
+            "status": 403,
+            "retryable": false,
+            "missingFields": [
+              "ai"
+            ],
+            "requestId": "bdd502dd-2293-4dbd-8a67-64bb8a79f5ef"
+          }
+        },
+        "privacy.P10-rules-still-available": {
+          "method": "GET",
+          "path": "/v1/money",
+          "status": 200,
+          "response": {
+            "item": {
+              "id": "old_age",
+              "title": "เบี้ยยังชีพผู้สูงอายุ",
+              "icon": "👵",
+              "kind": "monthly",
+              "payer": "องค์กรปกครองส่วนท้องถิ่นตามทะเบียนบ้าน (กรุงเทพฯ: สำนักงานเขต)",
+              "status": "need",
+              "amount": {
+                "basis": "none",
+                "note": "อัตราขั้นบันไดตามอายุ 600/700/800/1,000 บาท (ตรวจล่าสุด 26 พ.ย. 2569)"
+              },
+              "reasons": [],
+              "nextQuestion": {
+                "fact": "ageBand",
+                "question": "คุณอายุเท่าไหร่",
+                "type": "enum",
+                "options": [
+                  "ต่ำกว่า 60",
+                  "60-69",
+                  "70-79",
+                  "80-89",
+                  "90 ขึ้นไป"
+                ],
+                "help": "ใช้ดูว่าเข้าเกณฑ์เบี้ยผู้สูงอายุไหม (60 ปีขึ้นไป) และได้ขั้นละเท่าไหร่ เลือกช่วงอายุของคุณเอง"
+              },
+              "rulesVersion": "2026-11-26",
+              "dataStatus": "curated"
+            },
+            "summary": {
+              "monthly": 0,
+              "once": 0,
+              "allVerified": false,
+              "counted": 0,
+              "pending": 6
+            }
+          }
+        },
+        "no-ai.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "no-ai.withhold-ai": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": false
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": false,
+              "reminders": false
+            }
+          }
+        },
+        "no-ai.P12-no-chat-without-consent": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 403,
+          "response": {
+            "code": "CONSENT_REQUIRED",
+            "message": "ต้องได้รับความยินยอมเรื่องนี้ก่อน",
+            "status": 403,
+            "retryable": false,
+            "missingFields": [
+              "ai"
+            ],
+            "requestId": "54d8245f-c439-4627-8aba-5555ca4ea5a1"
+          }
+        }
+      },
+      "checks": {
+        "P04.rows": {
+          "count": 2,
+          "scopeOk": true,
+          "mockLabels": true,
+          "actionsMatch": true,
+          "plainText": true,
+          "sources": [
+            {
+              "id": "mock_bangkok_catalogue_d20-job_full-07",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            },
+            {
+              "id": "mock_bangkok_catalogue_d20-job_full-17",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            }
+          ]
+        },
+        "P04-follow-up.rows": {
+          "count": 0,
+          "scopeOk": true,
+          "mockLabels": false,
+          "actionsMatch": true,
+          "plainText": true,
+          "sources": []
+        },
+        "P05.rows": {
+          "count": 1,
+          "scopeOk": true,
+          "mockLabels": true,
+          "actionsMatch": true,
+          "plainText": true,
+          "sources": [
+            {
+              "id": "mock_bangkok_catalogue_d01-job_full-07",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            }
+          ]
+        },
+        "P04-follow-up.context": {
+          "newIds": true,
+          "sameDistrict": true,
+          "sameSkill": true,
+          "sameShift": true
+        },
+        "P05.context": {
+          "changedDistrict": true,
+          "resetExclusions": true,
+          "newIds": true
+        },
+        "P04-explicit-evening.rows": {
+          "count": 2,
+          "scopeOk": true,
+          "mockLabels": true,
+          "actionsMatch": true,
+          "plainText": true,
+          "sources": [
+            {
+              "id": "mock_bangkok_catalogue_d20-job_full-07",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            },
+            {
+              "id": "mock_bangkok_catalogue_d20-job_full-17",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            }
+          ]
+        },
+        "P05-fresh.rows": {
+          "count": 3,
+          "scopeOk": true,
+          "mockLabels": true,
+          "actionsMatch": true,
+          "plainText": true,
+          "sources": [
+            {
+              "id": "mock_bangkok_catalogue_d01-job_full-01",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            },
+            {
+              "id": "mock_bangkok_catalogue_d01-job_full-02",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            },
+            {
+              "id": "mock_bangkok_catalogue_d01-job_full-03",
+              "catalogueEqualsRow": true,
+              "info": {
+                "status": 200,
+                "contentType": "text/html; charset=utf-8",
+                "mockDisclosure": true,
+                "itemIdInQuery": true
+              }
+            }
+          ]
+        },
+        "P03.steps": {
+          "noRepeatAge": true,
+          "replayKeptStep": true,
+          "replayKeptFacts": true,
+          "unknownWasNotStoredAsFalse": true
+        }
+      },
+      "requests": [],
+      "port": 55305,
+      "adapter": "rules",
+      "privacy": {
+        "traceContainsRawOtp": false,
+        "stateContainsRawOtp": false,
+        "traceContainsPrawetRequest": false,
+        "stateContainsMaskedPrawet": false
+      }
+    },
+    "http503": {
+      "calls": {
+        "provider-failure.notice": {
+          "method": "GET",
+          "path": "/v1/privacy/notice",
+          "status": 200,
+          "response": {
+            "version": "1.0-draft"
+          }
+        },
+        "provider-failure.consent": {
+          "method": "POST",
+          "path": "/v1/me/consents",
+          "request": {
+            "noticeVersion": "1.0-draft",
+            "ageConfirmed": true,
+            "purposes": {
+              "core": true,
+              "ai": true
+            }
+          },
+          "status": 201,
+          "response": {
+            "purposes": {
+              "core": true,
+              "location": false,
+              "ai": true,
+              "reminders": false
+            }
+          }
+        },
+        "provider-failure.conversation": {
+          "method": "POST",
+          "path": "/v1/ai/conversations",
+          "request": {
+            "mode": "guided"
+          },
+          "status": 201,
+          "response": {
+            "conversationId": "conv2",
+            "greeting": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ],
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            }
+          }
+        },
+        "provider-failure.P12-canned-reply": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "แต่งกลอนให้หน่อย"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "เรื่องนี้ฉันช่วยไม่ได้ค่ะ ฉันช่วยได้เฉพาะเรื่องเงินที่ควรได้ งาน และรายได้จากทักษะ\nกลับมาที่คำถาม: อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+            "toolCalls": [],
+            "pendingActions": [],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "off_topic",
+              "policyVersion": "2026-11-26.2"
+            },
+            "step": {
+              "fact": "intent",
+              "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+              "options": [
+                "เช็กสิทธิรับเงิน",
+                "วางแผนหาเงินเพิ่ม"
+              ],
+              "type": "enum",
+              "id": "step3"
+            },
+            "quickReplies": [
+              "เช็กสิทธิรับเงิน",
+              "วางแผนหาเงินเพิ่ม",
+              "ไม่แน่ใจ ข้ามข้อนี้"
+            ]
+          }
+        },
+        "provider-failure.P10-job-fallback": {
+          "method": "POST",
+          "path": "/v1/ai/conversations/conv2/messages",
+          "request": {
+            "text": "OTP [REDACTED] หางานแถวประเวศ"
+          },
+          "status": 200,
+          "response": {
+            "aiStatus": "fallback_rules",
+            "reply": "ซ่อนข้อมูลส่วนตัวแล้ว\nงานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตประเวศ (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\n2. เจ้าหน้าที่บริการลูกค้า · เขตประเวศ (16000-20500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตประเวศ (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\n4. ผู้ช่วยบัญชีเจ้าหนี้ · เขตประเวศ (16500-22000 บาท/เดือน (สมมติ) ตามประกาศ)\n5. เจ้าหน้าที่ประสานงานหน้าร้าน · เขตประเวศ (15000-21000 บาท/เดือน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+            "maskedText": "OTP [ซ่อน] หางานแถวประเวศ",
+            "toolCalls": [
+              {
+                "tool": "search_opportunities"
+              }
+            ],
+            "pendingActions": [
+              {
+                "id": "pa4",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่ธุรการสำนักงาน · เขตประเวศ"
+              },
+              {
+                "id": "pa5",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่บริการลูกค้า · เขตประเวศ"
+              },
+              {
+                "id": "pa6",
+                "tool": "create_task",
+                "label": "บันทึกเข้าแผนของฉัน: เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตประเวศ"
+              }
+            ],
+            "planLinks": [],
+            "memoryAdded": [],
+            "guard": {
+              "kind": "sensitive",
+              "policyVersion": "2026-11-26.2"
+            },
+            "quickReplies": [
+              "ดูงานอื่น",
+              "วางแผนหาเงินเพิ่ม",
+              "เช็กสิทธิรับเงิน"
+            ],
+            "opportunityLinks": [
+              {
+                "opportunityId": "mock_bangkok_catalogue_d28-job_full-01",
+                "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตประเวศ",
+                "dataStatus": "mock",
+                "district": "ประเวศ",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 15000,
+                  "max": 19000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:51205/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-01",
+                "sourceStatus": "unknown",
+                "actionId": "pa4"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d28-job_full-02",
+                "title": "เจ้าหน้าที่บริการลูกค้า · เขตประเวศ",
+                "dataStatus": "mock",
+                "district": "ประเวศ",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 16000,
+                  "max": 20500,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:51205/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-02",
+                "sourceStatus": "unknown",
+                "actionId": "pa5"
+              },
+              {
+                "opportunityId": "mock_bangkok_catalogue_d28-job_full-03",
+                "title": "เจ้าหน้าที่รับสินค้าเข้าคลัง · เขตประเวศ",
+                "dataStatus": "mock",
+                "district": "ประเวศ",
+                "workMode": "onsite",
+                "money": {
+                  "basis": "listing",
+                  "min": 14500,
+                  "max": 18000,
+                  "unit": "บาท/เดือน (สมมติ)"
+                },
+                "sourceUrl": "http://127.0.0.1:51205/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d28-job_full-03",
+                "sourceStatus": "unknown",
+                "actionId": "pa6"
+              }
+            ],
+            "jobSearch": {
+              "district": "ประเวศ",
+              "districtSource": "text",
+              "excluded": 0,
+              "resultCount": 5
+            }
+          }
+        },
+        "provider-failure.P12-facts": {
+          "method": "GET",
+          "path": "/v1/me/facts",
+          "status": 200,
+          "response": {}
+        },
+        "provider-failure.P12-tasks": {
+          "method": "GET",
+          "path": "/v1/tasks",
+          "status": 200,
+          "response": {
+            "items": []
+          }
+        },
+        "provider-failure.P12-memory": {
+          "method": "GET",
+          "path": "/v1/me/memory",
+          "status": 200,
+          "response": {
+            "items": []
+          }
+        }
+      },
+      "checks": {
+        "cannedPolicyReply": true
+      },
+      "requests": [
+        {
+          "ordinal": 1,
+          "status": 503,
+          "pathMatches": true,
+          "containsRawOtp": false,
+          "containsMaskedPrawet": false
+        },
+        {
+          "ordinal": 2,
+          "status": 503,
+          "pathMatches": true,
+          "containsRawOtp": false,
+          "containsMaskedPrawet": true
+        }
+      ],
+      "port": 51205,
+      "adapter": "openai_compatible",
+      "simulatedProviderPort": 51204,
+      "privacy": {
+        "traceContainsRawOtp": false,
+        "stateContainsRawOtp": false,
+        "traceContainsPrawetRequest": false,
+        "stateContainsMaskedPrawet": true
+      }
+    }
+  },
+  "exitCode": 0,
+  "live": {
+    "status": "BLOCKED",
+    "reason": "HTTPS endpoint and API credential required",
+    "upstreamRequests": 0
+  }
+}

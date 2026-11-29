@@ -1,0 +1,9 @@
+> C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe C:\src\flutter\bin\cache\flutter_tools.snapshot --no-version-check --suppress-analytics test --no-pub --reporter expanded --concurrency=1 --dart-define=T01_HTTP_URL=http://127.0.0.1:63154 test/profile_ui_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T01-profile/widget-temp-oKZUFK/test/profile_ui_test.dart
+00:00 +0: T01-15 account UI exports and deletes five scopes over HTTP
+T01-15 export dialog rendered primary counts and false/0
+T01-15 cancelled confirmation left all five scopes populated
+T01-15 confirmed in Flutter UI, five exports empty and onboarding choices cleared on a fresh API instance
+00:02 +1: All tests passed!
+
+exit=0

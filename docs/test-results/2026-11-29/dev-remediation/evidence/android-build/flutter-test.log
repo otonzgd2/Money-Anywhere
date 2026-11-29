@@ -1,0 +1,129 @@
+00:00 +0: loading D:/ma-dev1129-32680/app/test/api_settings_test.dart
+00:00 +0: D:/ma-dev1129-32680/app/test/api_settings_test.dart: uses the LAN server and Wi-Fi shortcut by default
+00:00 +1: D:/ma-dev1129-32680/app/test/api_settings_test.dart: keeps a manually selected URL and device identity across starts
+00:00 +2: D:/ma-dev1129-32680/app/test/api_settings_test.dart: cleared onboarding choices stay empty when a write was interrupted
+00:00 +3: D:/ma-dev1129-32680/app/test/api_settings_test.dart: uses the last Wi-Fi default when a later build supplies no default
+00:00 +4: D:/ma-dev1129-32680/app/test/api_settings_test.dart: maps a stalled response body to a retryable network failure
+00:03 +5: D:/ma-dev1129-32680/app/test/chat_opportunity_links_test.dart: opens the source and detail from the matching result
+00:05 +6: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +7: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +8: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +9: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +10: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +11: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +12: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:06 +13: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:06 +14: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:06 +15: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +16: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +17: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +18: D:/ma-dev1129-32680/app/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +19: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:07 +20: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +21: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +22: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +23: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +24: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:09 +25: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:09 +26: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:09 +27: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:10 +28: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:10 +29: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +30: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +31: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +32: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +33: D:/ma-dev1129-32680/app/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +34: D:/ma-dev1129-32680/app/test/shell_test.dart: 5 tabs and the new-person home (ui-states.md §1, §3)
+00:10 +35: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:10 +36: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:10 +37: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:10 +38: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:10 +39: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +40: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +41: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +42: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +43: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +44: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +45: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:12 +46: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:12 +47: D:/ma-dev1129-32680/app/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:12 +48: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:12 +49: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:13 +50: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:13 +51: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +52: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +53: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +54: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +55: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +56: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +57: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +58: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +59: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:13 +60: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +61: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +62: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +63: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +64: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +65: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +66: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +67: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +68: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +69: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +70: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: speech fills an editable draft and waits for Send
+00:14 +71: D:/ma-dev1129-32680/app/test/thang_rot_profile_handoff_test.dart: MAN-21 profile shows dated sources and distinguishes unknown from no
+00:14 +72: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-03 skipping everything loads only the primary assessment
+00:14 +73: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: omits unavailable identity fields on an empty profile
+00:14 +74: D:/ma-dev1129-32680/app/test/thang_rot_guard_handoff_test.dart: UI-01 quick reply identifies the question shown to the person
+00:14 +75: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:14 +76: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:14 +77: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: keeps an unsaved profile until the user confirms leaving
+00:14 +78: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: keeps an unsaved profile until the user confirms leaving
+00:14 +79: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:15 +80: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:15 +81: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:15 +82: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:15 +83: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: four synthetic previews render before connecting on a small screen
+00:15 +84: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +85: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +86: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +87: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +88: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +89: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +90: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +91: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +92: D:/ma-dev1129-32680/app/test/profile_overview_test.dart: shows a retry button when the backend is unavailable
+00:15 +93: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: unavailable preview can be retried without filling a missing value
+00:15 +94: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-04 unavailable config leaves onboarding pending and user mode can retry assessment
+00:15 +95: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-06 unions category pages and retains filters after detail
+00:16 +96: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: profile district and skills are applied to the initial jobs view
+00:17 +97: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: empty profile starts with all districts and skill sort off
+00:17 +98: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: unknown district profile starts with all districts and skill sort off
+00:17 +99: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: missing profile starts with all districts and skill sort off
+00:17 +100: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: unavailable profile starts with all districts and skill sort off
+00:17 +101: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: the first query uses the verified ThaID district from the profile overview
+00:18 +102: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: a delayed profile respects explicit all districts and skill sort off
+00:18 +103: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: the newest profile and search win when earlier responses finish last
+00:18 +104: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: saving a profile updates only filters still following the profile
+00:20 +105: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-07 only in-range exact database coordinates qualify and legacy district names resolve
+00:20 +106: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-07 the list and a database pin open the same opportunity ID
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:20 +107: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: map skips later pages without pins and list can still load them
+00:20 +108: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: map combines demo district counts and opens the scoped list
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:20 +109: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-08 opens an ID with district context and handles missing IDs
+00:21 +110: D:/ma-dev1129-32680/app/test/thang_rot_flow_test.dart: AC-09 saves once, reflects backend on reopen and permits retry after failure
+00:21 +111: All tests passed!

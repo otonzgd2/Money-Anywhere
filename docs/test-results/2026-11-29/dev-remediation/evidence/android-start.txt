@@ -1,0 +1,11 @@
+Starting: Intent { cmp=com.moneyanywhere.money_anywhere.qa_dev1129/com.moneyanywhere.money_anywhere.MainActivity }
+
+Status: ok
+
+LaunchState: UNKNOWN (0)
+
+Activity: com.moneyanywhere.money_anywhere.qa_dev1129/com.moneyanywhere.money_anywhere.MainActivity
+
+WaitTime: 634
+
+Complete

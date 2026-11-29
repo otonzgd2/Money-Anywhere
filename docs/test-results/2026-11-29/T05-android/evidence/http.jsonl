@@ -1,0 +1,264 @@
+{"at":"2026-11-29T06:59:10.599Z","method":"GET","url":"/v1/health","status":200,"result":{"status":"ok","version":"0.16.0","commit":"4ed0b4e","startedAt":"2026-11-29T06:58:21.676Z","ai":{"provider":"rules","agent":"rules"},"features":{"govConnected":true,"demo":true},"sources":[{"provider":"greenhouse","state":"idle"},{"provider":"lever","state":"idle"},{"provider":"bma_open","state":"static"},{"provider":"osm","state":"static"},{"provider":"curated","state":"static"},{"provider":"official","state":"static"},{"provider":"mock","state":"static"},{"provider":"mock_doe","state":"static"},{"provider":"mock_jobboard","state":"static"},{"provider":"mock_gig","state":"static"},{"provider":"mock_dsd","state":"static"},{"provider":"mock_market","state":"static"},{"provider":"mock_fund","state":"static"},{"provider":"thaid_mock","state":"static"},{"provider":"mock_bangkok_catalogue","state":"static"},{"provider":"smartjob","state":"static"},{"provider":"jobthai","state":"static"},{"provider":"jobsdb","state":"static"},{"provider":"jobbkk","state":"static"},{"provider":"jobtopgun","state":"static"},{"provider":"fastwork","state":"static"},{"provider":"jsearch","state":"static"},{"provider":"adzuna","state":"static"},{"provider":"data_go_th","state":"static"},{"provider":"thailand_open_apis","state":"static"},{"provider":"th_open_data_studio","state":"static"}],"store":"file","storeLayout":2,"retention":{"days":0,"mode":"archive"},"notifier":"mock","aiDailyLimit":50,"jobs":[{"name":"sources_refresh","everyMinutes":60,"enabled":false},{"name":"link_check","everyMinutes":1440,"enabled":true},{"name":"reminders","everyMinutes":1,"enabled":true},{"name":"retention","everyMinutes":1440,"enabled":false}]}}
+{"at":"2026-11-29T06:59:10.710Z","method":"GET","url":"/v1/opportunities?area=bangkok&districtCode=1047&group=job&dataMode=mock&limit=1","status":400,"result":{}}
+{"at":"2026-11-29T07:02:06.924Z","method":"GET","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:06.991Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:08.208Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:32.986Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:33.024Z","method":"GET","url":"/v1/plans/options","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:33.041Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:33.941Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:33.943Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":404}
+{"at":"2026-11-29T07:02:34.014Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:02:34.679Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:02:47.515Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":404}
+{"at":"2026-11-29T07:03:03.208Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:03:12.411Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:03:12.428Z","method":"GET","url":"/v1/privacy/notice","scope":"main#1","status":200}
+{"at":"2026-11-29T07:03:12.471Z","method":"POST","url":"/v1/me/consents","scope":"main#1","status":201}
+{"at":"2026-11-29T07:03:12.512Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":404}
+{"at":"2026-11-29T07:03:12.546Z","method":"POST","url":"/v1/ai/conversations","scope":"main#1","status":201,"result":{}}
+{"at":"2026-11-29T07:03:12.633Z","method":"POST","url":"/v1/ai/conversations/conv2/messages","scope":"main#1","status":200,"result":{"aiStatus":"guarded","toolCalls":[],"actions":[]}}
+{"at":"2026-11-29T07:03:19.320Z","method":"POST","url":"/v1/ai/conversations/conv2/messages","scope":"main#1","status":200,"result":{"aiStatus":"guarded","toolCalls":[],"actions":[]}}
+{"at":"2026-11-29T07:03:28.721Z","method":"POST","url":"/v1/ai/conversations/conv2/messages","scope":"main#1","status":200,"result":{"aiStatus":"guarded","toolCalls":[],"actions":[]}}
+{"at":"2026-11-29T07:03:36.023Z","method":"POST","url":"/v1/ai/conversations/conv2/messages","scope":"main#1","status":200,"result":{"aiStatus":"guarded","toolCalls":[],"actions":[]}}
+{"at":"2026-11-29T07:03:42.160Z","method":"POST","url":"/v1/ai/conversations/conv2/messages","scope":"main#1","status":200,"result":{"aiStatus":"guarded","toolCalls":[],"actions":[]}}
+{"at":"2026-11-29T07:03:49.330Z","method":"POST","url":"/v1/ai/conversations/conv2/messages","scope":"main#1","status":200,"result":{"aiStatus":"guarded","toolCalls":[{"tool":"get_money_route"}],"actions":[{"id":"pa9"}]}}
+{"at":"2026-11-29T07:03:57.252Z","method":"POST","url":"/v1/ai/conversations/conv2/actions/pa9","scope":"main#1","status":200,"result":{}}
+{"at":"2026-11-29T07:03:57.307Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:04:04.152Z","method":"GET","url":"/v1/tasks/t10","scope":"main#1","status":200,"result":{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:04:04.180Z","method":"GET","url":"/v1/money/old_age","scope":"main#1","status":200}
+{"at":"2026-11-29T07:04:11.728Z","method":"POST","url":"/v1/tasks/t10/events","scope":"main#1","status":201,"result":{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:04:11.813Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:04:59.954Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:05:00.029Z","method":"POST","url":"/v1/ai/conversations","scope":"main#1","status":201,"result":{}}
+{"at":"2026-11-29T07:05:01.089Z","method":"POST","url":"/v1/ai/conversations/conv12/messages","scope":"main#1","status":200,"result":{"aiStatus":"fallback_rules","resultCount":2,"toolCalls":[{"tool":"search_opportunities"}],"links":[{"id":"mock_bangkok_catalogue_d20-job_full-07"},{"id":"mock_bangkok_catalogue_d20-job_full-17"}],"actions":[{"id":"pa14"},{"id":"pa15"}]}}
+{"at":"2026-11-29T07:05:11.186Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d20-job_full-07","scope":"main#1","status":200,"result":{"id":"mock_bangkok_catalogue_d20-job_full-07","category":"job_full","title":"พนักงานเตรียมอาหาร · เขตบางนา","dataStatus":"mock"}}
+{"at":"2026-11-29T07:05:11.204Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:05:17.020Z","method":"POST","url":"/v1/ai/conversations/conv12/actions/pa14","scope":"main#1","status":200,"result":{}}
+{"at":"2026-11-29T07:05:17.066Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:05:27.017Z","method":"GET","url":"/v1/tasks/t16","scope":"main#1","status":200,"result":{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:05:27.055Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d20-job_full-07?includeClosed=true","scope":"main#1","status":200,"result":{"id":"mock_bangkok_catalogue_d20-job_full-07","category":"job_full","title":"พนักงานเตรียมอาหาร · เขตบางนา","dataStatus":"mock"}}
+{"at":"2026-11-29T07:06:17.225Z","method":"POST","url":"/v1/tasks/t16/events","scope":"main#1","status":201,"result":{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:06:17.238Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:20.877Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:21.131Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:21.145Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:21.216Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:21.235Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:06:21.253Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.227Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.228Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.231Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.251Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.251Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.252Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.292Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.301Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.316Z","method":"GET","url":"/v1/me/memory","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.403Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.411Z","method":"GET","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:06:58.426Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:06:58.475Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:05.293Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:05.297Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:12.161Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:12.164Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.549Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.661Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.712Z","method":"PUT","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.761Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.950Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.957Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.958Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.962Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.974Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.975Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.975Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:33.979Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:34.079Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:34.087Z","method":"GET","url":"/v1/me/memory","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:34.097Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:34.217Z","method":"GET","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:34.226Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:07:34.372Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:07:47.156Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:00.110Z","method":"GET","url":"/v1/plans/goal?target=5000","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:30.603Z","method":"PATCH","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:30.975Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.180Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.188Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.190Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.198Z","method":"GET","url":"/v1/me/facts","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.199Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.204Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:08:31.209Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#2","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:08:31.213Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#3","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:08:31.222Z","method":"GET","url":"/v1/tasks","scope":"dmytax#4","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:08:31.232Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.272Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.278Z","method":"GET","url":"/v1/me/memory","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.302Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.308Z","method":"GET","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:31.376Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:08:31.402Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:08:55.171Z","method":"GET","url":"/v1/tasks/t16","scope":"main#1","status":200,"result":{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:08:55.197Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d20-job_full-07?includeClosed=true","scope":"main#1","status":200,"result":{"id":"mock_bangkok_catalogue_d20-job_full-07","category":"job_full","title":"พนักงานเตรียมอาหาร · เขตบางนา","dataStatus":"mock"}}
+{"at":"2026-11-29T07:09:31.124Z","method":"GET","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:31.158Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:31.372Z","method":"GET","url":"/v1/plans/options","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:31.374Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:34.373Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:34.375Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:34.671Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:09:35.192Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:09:36.236Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=assets","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:09:36.592Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=grant","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:09:37.007Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=skill","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:10:01.000Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:10:01.189Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:10:01.192Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#2","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:10:01.193Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#3","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:10:01.276Z","method":"GET","url":"/v1/tasks","scope":"dmytax#4","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:10:41.904Z","method":"GET","url":"/v1/tasks/t16","scope":"main#1","status":200,"result":{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:10:41.955Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d20-job_full-07?includeClosed=true","scope":"main#1","status":200,"result":{"id":"mock_bangkok_catalogue_d20-job_full-07","category":"job_full","title":"พนักงานเตรียมอาหาร · เขตบางนา","dataStatus":"mock"}}
+{"at":"2026-11-29T07:11:32.354Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:11:32.357Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:11:32.362Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#2","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:11:32.369Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#3","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:11:32.372Z","method":"GET","url":"/v1/tasks","scope":"dmytax#4","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:11:33.266Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=job_full","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:11:33.497Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=job_part","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:11:33.727Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=freelance","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:11:54.172Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=job_full&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2","scope":"main#1","status":200,"result":{"listLength":20}}
+{"at":"2026-11-29T07:11:54.368Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=job_part&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2","scope":"main#1","status":200,"result":{"listLength":20}}
+{"at":"2026-11-29T07:11:54.578Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&category=freelance&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2","scope":"main#1","status":200,"result":{"listLength":20}}
+{"at":"2026-11-29T07:12:07.662Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d20-job_full-02","scope":"main#1","status":200,"result":{"id":"mock_bangkok_catalogue_d20-job_full-02","category":"job_full","title":"เจ้าหน้าที่บริการลูกค้า · เขตบางนา","dataStatus":"mock"}}
+{"at":"2026-11-29T07:12:07.665Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:12:12.578Z","method":"GET","url":"/v1/me/consents","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:12.653Z","method":"POST","url":"/v1/tasks","scope":"main#1","status":201,"result":{"id":"t18","title":"เจ้าหน้าที่บริการลูกค้า · เขตบางนา","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:12:12.674Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:12.677Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4},{"id":"t18","title":"เจ้าหน้าที่บริการลูกค้า · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:12:12.706Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#2","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:12:12.715Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#3","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:12:12.717Z","method":"GET","url":"/v1/tasks","scope":"dmytax#4","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:12:12.722Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4},{"id":"t18","title":"เจ้าหน้าที่บริการลูกค้า · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:12:43.503Z","method":"GET","url":"/v1/me/settings","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:43.525Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:43.613Z","method":"GET","url":"/v1/plans/options","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:43.615Z","method":"GET","url":"/v1/money","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:44.476Z","method":"GET","url":"/v1/app-config","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:44.477Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:44.649Z","method":"GET","url":"/v1/me/gov-link","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:44.884Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24","scope":"main#1","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:12:45.245Z","method":"GET","url":"/v1/me/profile","scope":"main#1","status":200}
+{"at":"2026-11-29T07:12:45.410Z","method":"GET","url":"/v1/tasks","scope":"main#1","status":200,"result":{"tasks":[{"id":"t10","title":"เบี้ยยังชีพผู้สูงอายุ","status":"active","totalSteps":4},{"id":"t16","title":"พนักงานเตรียมอาหาร · เขตบางนา","status":"active","totalSteps":4},{"id":"t18","title":"เจ้าหน้าที่บริการลูกค้า · เขตบางนา","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:12:45.437Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#2","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:12:45.439Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#3","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:12:45.448Z","method":"GET","url":"/v1/tasks","scope":"dmytax#4","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:13:29.879Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:13:29.927Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:13:31.394Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid","scope":"main#5","status":200}
+{"at":"2026-11-29T07:15:35.055Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:15:35.090Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:15:36.035Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid","scope":"main#5","status":200}
+{"at":"2026-11-29T07:15:46.648Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid","scope":"main#5","status":200}
+{"at":"2026-11-29T07:15:47.317Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=tangRat","scope":"main#5","status":200}
+{"at":"2026-11-29T07:15:52.502Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=socialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:00.041Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=socialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:00.656Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=dMyTax","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:14.465Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:14.533Z","method":"GET","url":"/v1/plans/options","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:14.590Z","method":"POST","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"thang-rot-onboarding#6","status":200}
+{"at":"2026-11-29T07:16:14.621Z","method":"POST","url":"/v1/money/preview","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:16.287Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:16.468Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:16.469Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:16:16.509Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:17.026Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&districtCode=1007&district=%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%A7%E0%B8%B1%E0%B8%99","scope":"main#5","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:16:35.878Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:35.930Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:36.641Z","method":"GET","url":"/v1/plans/options","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:36.695Z","method":"POST","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"thang-rot-onboarding#6","status":200}
+{"at":"2026-11-29T07:16:37.091Z","method":"POST","url":"/v1/money/preview","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:39.444Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:39.445Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:16:39.481Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:39.491Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:39.838Z","method":"GET","url":"/v1/opportunities?area=bangkok&limit=24&districtCode=1007&district=%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%A7%E0%B8%B1%E0%B8%99","scope":"main#5","status":200,"result":{"listLength":24}}
+{"at":"2026-11-29T07:16:43.867Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:16:44.849Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:44.853Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:16:44.895Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:44.902Z","method":"GET","url":"/v1/me/facts","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:45.057Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:45.063Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:45.092Z","method":"GET","url":"/v1/me/memory","scope":"main#5","status":200}
+{"at":"2026-11-29T07:16:45.556Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:00.582Z","method":"GET","url":"/v1/opportunities?area=bangkok&districtCode=1047&group=job&dataMode=mock&includeDistrictPins=true","scope":"main#7","status":200,"result":{"listLength":0}}
+{"at":"2026-11-29T07:17:00.782Z","method":"GET","url":"/v1/opportunities?area=bangkok&districtCode=1047&group=skill&dataMode=mock&limit=30","scope":"main#7","status":200,"result":{"listLength":0}}
+{"at":"2026-11-29T07:17:17.815Z","method":"GET","url":"/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true","scope":"main#7","status":200,"result":{"listLength":30}}
+{"at":"2026-11-29T07:17:17.981Z","method":"GET","url":"/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=skill&dataMode=mock&limit=30","scope":"main#7","status":200,"result":{"listLength":20}}
+{"at":"2026-11-29T07:17:33.674Z","method":"GET","url":"/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true","scope":"main#7","status":200,"result":{"listLength":30}}
+{"at":"2026-11-29T07:17:34.043Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:34.049Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.052Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:34.056Z","method":"GET","url":"/v1/me/facts","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.059Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.084Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.090Z","method":"GET","url":"/v1/me/memory","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.180Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.198Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:34.405Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d27-welfare-01","scope":"main#5","status":200,"result":{"id":"mock_bangkok_catalogue_d27-welfare-01","category":"welfare","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","dataStatus":"mock"}}
+{"at":"2026-11-29T07:17:34.409Z","method":"GET","url":"/v1/tasks","scope":"main#5","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:17:40.503Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:50.958Z","method":"GET","url":"/v1/privacy/notice","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:50.979Z","method":"POST","url":"/v1/me/consents","scope":"main#5","status":201}
+{"at":"2026-11-29T07:17:51.012Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:51.040Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.042Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:51.048Z","method":"GET","url":"/v1/me/facts","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.054Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.057Z","method":"GET","url":"/v1/tasks","scope":"main#5","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:17:51.065Z","method":"POST","url":"/v1/tasks","scope":"main#5","status":201,"result":{"id":"t2","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:17:51.150Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.160Z","method":"GET","url":"/v1/me/memory","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.230Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:51.234Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.234Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:51.238Z","method":"GET","url":"/v1/me/facts","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.238Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.249Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.257Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.269Z","method":"GET","url":"/v1/me/memory","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.273Z","method":"GET","url":"/v1/tasks","scope":"main#5","status":200,"result":{"tasks":[{"id":"t2","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:17:51.371Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:51.374Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.257Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:53.262Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.263Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:17:53.263Z","method":"GET","url":"/v1/me/facts","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.265Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.372Z","method":"GET","url":"/v1/tasks","scope":"main#5","status":200,"result":{"tasks":[{"id":"t2","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:17:53.395Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.407Z","method":"GET","url":"/v1/me/memory","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.420Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#8","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:17:53.428Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#9","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:17:53.431Z","method":"GET","url":"/v1/tasks","scope":"dmytax#10","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:17:53.447Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:53.535Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}
+{"at":"2026-11-29T07:17:59.764Z","method":"GET","url":"/v1/tasks/t2","scope":"main#5","status":200,"result":{"id":"t2","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:17:59.779Z","method":"GET","url":"/v1/opportunities/mock_bangkok_catalogue_d27-welfare-01?includeClosed=true","scope":"main#5","status":200,"result":{"id":"mock_bangkok_catalogue_d27-welfare-01","category":"welfare","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","dataStatus":"mock"}}
+{"at":"2026-11-29T07:18:13.323Z","method":"POST","url":"/v1/tasks/t2/events","scope":"main#5","status":201,"result":{"id":"t2","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","status":"active","totalSteps":4}}
+{"at":"2026-11-29T07:18:13.371Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:18:13.407Z","method":"GET","url":"/v1/app-config","scope":"main#5","status":200}
+{"at":"2026-11-29T07:18:13.414Z","method":"GET","url":"/v1/me/profile","scope":"main#5","status":404}
+{"at":"2026-11-29T07:18:13.418Z","method":"GET","url":"/v1/me/facts","scope":"main#5","status":200}
+{"at":"2026-11-29T07:18:13.422Z","method":"GET","url":"/v1/me/consents","scope":"main#5","status":200}
+{"at":"2026-11-29T07:18:13.426Z","method":"GET","url":"/v1/tasks","scope":"main#5","status":200,"result":{"tasks":[{"id":"t2","title":"สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน","status":"active","totalSteps":4}]}}
+{"at":"2026-11-29T07:18:13.428Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-chat#8","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:18:13.432Z","method":"GET","url":"/v1/tasks","scope":"gov-prefill-selection#9","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:18:13.435Z","method":"GET","url":"/v1/tasks","scope":"dmytax#10","status":200,"result":{"tasks":[]}}
+{"at":"2026-11-29T07:18:13.557Z","method":"GET","url":"/v1/me/gov-link","scope":"main#5","status":200}
+{"at":"2026-11-29T07:18:13.566Z","method":"GET","url":"/v1/me/memory","scope":"main#5","status":200}
+{"at":"2026-11-29T07:18:13.609Z","method":"GET","url":"/v1/demo/personas/gov-prefill?sources=thaid%2CsocialSecurity","scope":"main#5","status":200}
+{"at":"2026-11-29T07:18:13.616Z","method":"GET","url":"/v1/me/settings","scope":"main#5","status":200}

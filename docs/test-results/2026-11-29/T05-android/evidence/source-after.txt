@@ -1,0 +1,12 @@
+HEAD and tracked modifications at end
+4ed0b4e911b447cd44074a4d466d87953590e6cb
+ M app/lib/api.dart
+ M app/test/api_settings_test.dart
+
+Algorithm : SHA256
+Hash      : E3B5AA1D2E61425E2B79625D417A849B976F407BBD416ECA4046097BCCFD5036
+Path      : D:\LPS\AWS\Money-Anywhere\app\lib\api.dart
+
+Algorithm : SHA256
+Hash      : 6E88486392347EC2084B56FF72DCAD393FF892E198DD9ECE67B9FA86F978D76C
+Path      : D:\LPS\AWS\Money-Anywhere\app\test\api_settings_test.dart

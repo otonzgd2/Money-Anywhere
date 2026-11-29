@@ -1,0 +1,39 @@
+﻿Command: flutter --no-version-check test --no-pub --reporter expanded test/goal_widget_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/goal_widget_test.dart
+00:00 +0: shows the low-end gap when the high-end estimate can reach the goal
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing 2,000: []>
+   Which: means none were found but one was expected
+The captured backend response supplies a lower-end gap of 2,000 baht.
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/goal_widget_test.dart:46:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/goal_widget_test.dart line 46
+The test description was:
+  shows the low-end gap when the high-end estimate can reach the goal
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:01 +0 -1: shows the low-end gap when the high-end estimate can reach the goal [E]
+  Test failed. See exception logs above.
+  The test description was: shows the low-end gap when the high-end estimate can reach the goal
+
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:01 +0 -1: Some tests failed.
+
+Failing tests:
+  D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/goal_widget_test.dart: shows the low-end gap when the high-end estimate can reach the goal
+Exit code: 1

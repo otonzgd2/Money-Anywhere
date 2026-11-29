@@ -1,0 +1,4 @@
+{"reportIssues":12,"sqliteHttp":20,"planHttp":21,"logcatExceptions":0}
+warning: in the working copy of 'docs/backend/job-acceptance-tests.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/backend/job-data-scope-lock.md', LF will be replaced by CRLF the next time Git touches it
+git diff --check exit=0

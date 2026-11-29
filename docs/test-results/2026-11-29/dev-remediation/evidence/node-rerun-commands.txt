@@ -1,0 +1,9 @@
+Regression commands on the final backend source
+node contracts/test-contract.js
+exit=0
+node contracts/test-thang-rot-guard.js
+exit=0
+node contracts/test-thang-rot-manual.js
+exit=0
+npm --prefix contracts run validate
+exit=0

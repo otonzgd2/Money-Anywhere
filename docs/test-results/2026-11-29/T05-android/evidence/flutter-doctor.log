@@ -1,0 +1,47 @@
+[!] Flutter (Channel [user-branch], 3.50.1, on Microsoft Windows [Version 10.0.26300.9974], locale en-GB) [858ms]
+    ! Flutter version 3.50.1 on channel [user-branch] at C:\src\flutter
+      Currently on an unknown channel. Run `flutter channel` to switch to an official channel.
+      If that doesn't fix the issue, try deleting the 'bin/cache/flutter.version.json' file in your Flutter SDK directory and then reinstall Flutter by following instructions at https://flutter.dev/setup.
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision ae9b586f34 (10 days ago), 2026-11-18 17:01:07 -0800
+    • Engine revision 4d35714800
+    • Dart version 3.14.0
+    • DevTools version 2.61.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration, enable-riscv64, enable-hcpp
+    • If those were intentional, you can disregard the above warnings; however it is recommended to use "git" directly to perform update checks and upgrades.
+
+[√] Windows Version (Windows 11 or higher, 26H2, 2009) [4.4s]
+
+[√] Android toolchain - develop for Android devices (Android SDK version 36.0.0) [4.1s]
+    • Android SDK at D:\Android\Sdk
+    • Emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+    • Platform android-36, build-tools 36.0.0
+    • ANDROID_HOME = D:\Android\Sdk
+    • Java binary at: C:\Program Files\Android\Android Studio\jbr\bin\java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 25.0.4.1+-16960414-b635.79)
+    • All Android licenses accepted.
+
+[√] Chrome - develop for the web [495ms]
+    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[!] Visual Studio - develop Windows apps (SQL Server Management Studio 21 21.6.17) [493ms]
+    • Visual Studio at C:\Program Files\Microsoft SQL Server Management Studio 21\Release
+    • SQL Server Management Studio 21 version 21.6.36603.0
+    X Visual Studio is missing necessary components. Please re-run the Visual Studio installer for the "Desktop development with C++" workload, and include these components:
+        MSVC v142 - VS 2019 C++ x64/x86 build tools
+         - If there are multiple build tool versions available, install the latest
+        C++ CMake tools for Windows
+        Windows 10 SDK
+
+[√] Connected device (4 available) [1,171ms]
+    • sdk gphone64 x86 64 (mobile) • emulator-5554 • android-x64    • Android 17 (API 37) (emulator)
+    • Windows (desktop)            • windows       • windows-x64    • Microsoft Windows [Version 10.0.26300.9974]
+    • Chrome (web)                 • chrome        • web-javascript • Google Chrome 158.0.8127.37
+    • Edge (web)                   • edge          • web-javascript • Microsoft Edge 158.0.4370.45
+
+[√] Network resources [1,024ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 2 categories.

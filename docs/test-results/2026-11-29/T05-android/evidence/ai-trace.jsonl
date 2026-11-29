@@ -1,0 +1,9 @@
+{"at":"2026-11-29T07:03:12.630Z","aiStatus":"guarded","provider":"rules","tools":[],"turnNumber":1}
+{"at":"2026-11-29T07:03:19.318Z","aiStatus":"guarded","provider":"rules","tools":[],"turnNumber":2}
+{"at":"2026-11-29T07:03:28.720Z","aiStatus":"guarded","provider":"rules","tools":[],"turnNumber":3}
+{"at":"2026-11-29T07:03:36.022Z","aiStatus":"guarded","provider":"rules","tools":[],"turnNumber":4}
+{"at":"2026-11-29T07:03:42.156Z","aiStatus":"guarded","provider":"rules","tools":[],"turnNumber":5}
+{"at":"2026-11-29T07:03:49.328Z","aiStatus":"guarded","provider":"rules","tools":["get_money_route"],"turnNumber":6}
+{"at":"2026-11-29T07:03:57.250Z","aiStatus":"guarded","provider":"rules","turnNumber":6}
+{"at":"2026-11-29T07:05:01.086Z","aiStatus":"fallback_rules","provider":"rules","tools":["search_opportunities"],"turnNumber":1,"jobSearch":{"district":"บางนา","districtSource":"text","skill":"ทำอาหาร","excluded":0,"resultCount":2},"turnIds":["mock_bangkok_catalogue_d20-job_full-07","mock_bangkok_catalogue_d20-job_full-17"]}
+{"at":"2026-11-29T07:05:17.019Z","aiStatus":"guarded","provider":"rules","turnNumber":1}

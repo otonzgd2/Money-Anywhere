@@ -1,0 +1,6 @@
+Node read only provider configuration presence during isolated project startup.
+Configuration result: project AI base URL present; AI_API_KEY absent.
+No provider credentials were printed. No upstream provider request was made.
+node --env-file-if-exists=.env (presence check only)
+{"apiKeyPresent":false,"baseUrlPresent":true}
+exit=0

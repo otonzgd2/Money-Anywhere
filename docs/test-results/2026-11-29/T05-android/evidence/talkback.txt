@@ -1,0 +1,19 @@
+TalkBack prior
+null
+TalkBack version
+    versionName=17.0.0.889642762
+Enable TalkBack for user 10 only
+exit=0
+exit=0
+com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService
+     Enabled services:{{com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService}}
+Actions documented with screenshot names
+Show green TalkBack focus on plan list via adb shell input swipe 200 720 760 720 380
+Open the job plan at x450 y1130
+Tap the contact area near x266 y1006 and send two immediate taps
+Return with adb shell input keyevent 4
+With service active, repeat contact then Android Back
+Disable TalkBack for user 10
+Deleted 1 rows
+Deleted 1 rows
+null

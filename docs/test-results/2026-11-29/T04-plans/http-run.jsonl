@@ -1,0 +1,28 @@
+{"command":"node docs/test-results/2026-11-29/T04-plans/run-http.cjs","commit":"4ed0b4e911b447cd44074a4d466d87953590e6cb","node":"v24.22.1","utc":"2026-11-29T07:02:59.226Z"}
+{"fixtureSource":"http://127.0.0.1:51277","seededRows":["mock_bangkok_catalogue_d20-job_full-01","qa_t04_close","qa_t04_reject","qa_t04_retry"]}
+{"generation":1,"processId":9356,"base":"http://127.0.0.1:51278"}
+{"case":"health","generation":1,"device":"qa-t04-health","method":"GET","path":"/v1/health","status":200,"body":{"status":"ok","version":"0.16.0","commit":"4ed0b4e911b447cd44074a4d466d87953590e6cb","startedAt":"2026-11-29T07:02:59.530Z","ai":{"provider":"rules","agent":"rules"},"features":{"govConnected":false,"demo":true},"store":"file","storeLayout":2}}
+{"id":"T04-01","status":"PASS"}
+{"id":"T04-02","status":"PASS"}
+{"id":"T04-03","status":"PASS"}
+{"generation":1,"processId":9356,"backendExitCode":0,"signal":null}
+{"generation":2,"processId":31812,"base":"http://127.0.0.1:51281"}
+{"case":"health","generation":2,"device":"qa-t04-health","method":"GET","path":"/v1/health","status":200,"body":{"status":"ok","version":"0.16.0","commit":"4ed0b4e911b447cd44074a4d466d87953590e6cb","startedAt":"2026-11-29T07:02:59.956Z","ai":{"provider":"rules","agent":"rules"},"features":{"govConnected":false,"demo":true},"store":"file","storeLayout":2}}
+{"id":"T04-04","status":"PASS"}
+{"id":"T04-05","status":"PASS"}
+{"id":"T04-06","status":"PASS"}
+{"id":"T04-07","status":"PASS"}
+{"id":"T04-08","status":"PASS"}
+{"id":"T04-09","status":"PASS"}
+{"id":"T04-10","status":"PASS"}
+{"id":"T04-11","status":"PASS"}
+{"id":"T04-12","status":"PASS"}
+{"id":"T04-13","status":"PASS"}
+{"id":"T04-14","status":"FAIL","assertion":"Chat is missing: rate/volume basis, low-end gap\n+ actual - expected\n\n+ [\n+   'rate/volume basis',\n+   'low-end gap'\n+ ]\n- []\n"}
+{"id":"T04-15","status":"PASS"}
+{"id":"T04-16","status":"PASS"}
+{"id":"T04-17","status":"PASS"}
+{"id":"T04-18","status":"PASS"}
+{"id":"T04-19","status":"PASS"}
+{"generation":2,"processId":31812,"backendExitCode":0,"signal":null}
+{"counts":{"PASS":18,"FAIL":1},"exitCode":1}

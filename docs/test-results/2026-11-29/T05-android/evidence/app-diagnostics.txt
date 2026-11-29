@@ -1,0 +1,69 @@
+I/flutter (14775): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+I/flutter (14775): The Dart VM service is listening on [REDACTED]
+I/anywhere.qa_t05(14775): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/anywhere.qa_t05(14775): hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/anywhere.qa_t05(14775): hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+I/anywhere.qa_t05(14775): hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+D/FlutterRenderer(14775): Width is zero. 0,0
+D/FlutterRenderer(14775): Width is zero. 0,0
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/WindowOnBackDispatcher(14775): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@cf69a8e
+D/WindowOnBackDispatcher(14775): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@cf69a8e
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+E/flutter (14775): [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: setState() called after dispose(): _TaskScreenState#093fb(lifecycle state: defunct, not mounted)
+E/flutter (14775): This error happens if you call setState() on a State object for a widget that no longer appears in the widget tree (e.g., whose parent widget no longer includes the widget in its build). This error can occur when code calls setState() from a timer, from an animation callback, or after an asynchronous operation (such as an awaited network request or other Future) completes after the widget has been removed from the tree.
+E/flutter (14775): The preferred solution is to cancel the timer or stop listening to the animation in the dispose() callback. Another solution is to check the "mounted" property of this object before calling setState() to ensure the object is still in the tree.
+E/flutter (14775): This error might indicate a memory leak if setState() is being called because another object is retaining a reference to this State object after it has been removed from the tree. To avoid memory leaks, consider breaking the reference to this object during dispose().
+E/flutter (14775): #0      State.setState.<anonymous closure> (package:flutter/src/widgets/framework.dart:1165:9)
+E/flutter (14775): #1      State.setState (package:flutter/src/widgets/framework.dart:1202:6)
+E/flutter (14775): #2      _TaskScreenState._event (package:money_anywhere/task_screen.dart:172:5)
+E/flutter (14775): #3      _TaskScreenState._event.<anonymous closure> (package:money_anywhere/task_screen.dart:186:21)
+E/flutter (14775): #4      _SnackBarActionState._handlePressed (package:material_ui/src/snack_bar.dart:155:21)
+E/flutter (14775): #5      _InkResponseState.handleTap (package:material_ui/src/ink_well.dart:1281:21)
+E/flutter (14775): #6      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:362:24)
+E/flutter (14775): #7      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+E/flutter (14775): #8      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+E/flutter (14775): #9      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+E/flutter (14775): #10     GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+E/flutter (14775): #11     GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:542:20)
+E/flutter (14775): #12     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:508:22)
+E/flutter (14775): #13     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+E/flutter (14775): #14     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:447:7)
+E/flutter (14775): #15     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:404:5)
+E/flutter (14775): #16     GestureBinding._flushPointerEventQueue (package:flutter/src/gestures/binding.dart:351:7)
+E/flutter (14775): #17     GestureBinding._handlePointerDataPacket (package:flutter/src/gestures/binding.dart:310:9)
+E/flutter (14775): #18     _invoke1 (dart:ui/hooks.dart:457:13)
+E/flutter (14775): #19     PlatformDispatcher._dispatchPointerDataPacket (dart:ui/platform_dispatcher.dart:476:7)
+E/flutter (14775): #20     _dispatchPointerDataPacket (dart:ui/hooks.dart:374:31)
+E/flutter (14775):
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/WindowOnBackDispatcher(14775): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@cf69a8e
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+W/IntentUtils(14775): Intent verification failed: The intent Intent { flg=0x10000000 xflg=0x5 cmp=com.moneyanywhere.money_anywhere.qa_t05/com.moneyanywhere.money_anywhere.MainActivity } (with extras: []) sent to com.moneyanywhere.money_anywhere.qa_t05/com.moneyanywhere.money_anywhere.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+I/flutter (14775): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+D/FlutterRenderer(14775): Width is zero. 0,0
+D/FlutterRenderer(14775): Width is zero. 0,0
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/WindowOnBackDispatcher(14775): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@54ffe9b
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.
+D/FlutterJNI(14775): Sending viewport metrics to the engine.

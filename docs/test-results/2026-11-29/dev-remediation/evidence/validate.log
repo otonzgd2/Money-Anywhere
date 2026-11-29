@@ -1,0 +1,10 @@
+
+> money-anywhere-contracts@0.17.0 validate
+> node validate-config.js && node validate-contracts.js
+
+config: app-config.sample.json v2026-11-28.5
+tabs 5, routes 22, actions 52, api operations 51, filters 5
+RESULT: PASS
+PASS openapi.yaml is valid OpenAPI 3.0.3 (51 operations)
+PASS app-config.sample.json matches app-config.schema.json
+RESULT: PASS

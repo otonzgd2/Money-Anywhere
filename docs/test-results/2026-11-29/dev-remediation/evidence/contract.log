@@ -1,0 +1,3 @@
+RESULT: FAIL TypeError: Cannot read properties of undefined (reading 'version')
+    at D:\LPS\AWS\Money-Anywhere\contracts\test-contract.js:982:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

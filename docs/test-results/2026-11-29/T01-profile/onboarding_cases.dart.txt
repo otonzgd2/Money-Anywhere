@@ -1,0 +1,39 @@
+  testWidgets('T01-12 P01 selects exactly ThaID and SSO+ and reopens with the same choices', (tester) async {
+    await launch(tester);
+    expect(find.text('DEMO / MOCK'), findsOneWidget);
+    await choose(tester, select);
+    await choose(tester, 'ไว้ภายหลัง');
+    await choose(tester, select);
+    await choose(tester, skipAll);
+    await beginAssessment(tester);
+    expect(api.onboardingChoices, 'ynyn');
+    expect(api.calls.where((call) => call.startsWith('isolated ')).single,
+      endsWith('sources=thaid%2CsocialSecurity'));
+    await launch(tester);
+    expect(api.onboardingChoices, 'ynyn');
+    expect(find.byType(OnboardingScreen), findsNothing);
+    expect(api.calls.where((call) => call.startsWith('isolated ')).last,
+      endsWith('sources=thaid%2CsocialSecurity'));
+  });
+
+  testWidgets('T01-13 P02 all skipped retries an actual 8-second assessment timeout', (tester) async {
+    final stalled = Completer<Map<String, dynamic>>();
+    api.pendingAssessment = stalled;
+    await launch(tester);
+    await choose(tester, skipAll);
+    await beginAssessment(tester);
+    expect(api.onboardingChoices, 'nnnn');
+    expect(api.calls.where((call) => call.startsWith('isolated ')), isEmpty);
+    final before = api.calls.where((call) => call == '/v1/money').length;
+    expect(before, greaterThan(0));
+    await tester.pump(const Duration(seconds: 9));
+    await tester.pumpAndSettle();
+    expect(find.text('ยังประเมินไม่สำเร็จ'), findsOneWidget);
+    expect(find.byType(OppTab), findsOneWidget);
+    api.pendingAssessment = null;
+    stalled.complete({'items': []});
+    await choose(tester, 'ลองใหม่');
+    expect(find.text('ข้อมูลยังไม่พอประเมิน'), findsOneWidget);
+    expect(api.calls.where((call) => call == '/v1/money').length, greaterThan(before));
+    expect(api.calls.where((call) => call.startsWith('isolated ')), isEmpty);
+  });

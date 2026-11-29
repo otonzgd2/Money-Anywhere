@@ -1,0 +1,33 @@
+Node v24.22.1
+
+> node --require "D:\LPS\AWS\Money-Anywhere\docs\test-results\2026-11-29\T01-profile\run-contracts.cjs" --test --test-name-pattern "MAN-(0[1-9]|1[0-2]|2[1-5]|3[0-3])" test-thang-rot-manual.js
+✔ MAN-01 all four sources: nationality first, no model call (140.2713ms)
+✔ MAN-02 ThaID and SSO: ask only the missing wage (49.0318ms)
+✔ MAN-03 manual age is used, and an empty profile can answer it (73.3684ms)
+✔ MAN-04 conflict asks for confirmation; skip contributes no projected amount (277.8346ms)
+✔ MAN-05 retirement checks the 55th birthday in Bangkok (259.1133ms)
+✔ MAN-06 registered district and job district have separate values (119.8421ms)
+✔ MAN-07 an existing payment is tracked and excluded from new income (64.2376ms)
+✔ MAN-08 ask about the welfare card only for the supplement (38.3247ms)
+✔ MAN-09 unemployment contributions do not fill retirement facts (117.3321ms)
+✔ MAN-10 tax history stays dated and does not answer a different year (55.8438ms)
+✔ MAN-11 rejecting a delayed callback leaves the profile disconnected (175.5342ms)
+✔ MAN-12 demo and personal profile are isolated (124.4576ms)
+✔ MAN-21 profile payload names the source, date and known negative (207.6402ms)
+✔ MAN-22 goal confirmation is idempotent and leaving a proposal does not save it (117.0074ms)
+✔ MAN-23 an explicit request for a relative does not write facts (60.6952ms)
+✔ MAN-24 another account and invalid token cannot fill missing facts (142.4639ms)
+✔ MAN-25 text-only and button clients both reach the next question (79.8501ms)
+✔ MAN-30 generated links and numbers without a tool citation are omitted (94.2663ms)
+✔ MAN-31 ambiguous age after a reference to mother needs confirmation (74.5988ms)
+✔ MAN-32 two simultaneous answers cannot advance two steps (102.9032ms)
+✔ MAN-33 in-flight results are discarded when AI or source access is withdrawn (185.8998ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3170.0423
+exit=0

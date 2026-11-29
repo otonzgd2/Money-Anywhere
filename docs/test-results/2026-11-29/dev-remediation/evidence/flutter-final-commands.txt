@@ -1,0 +1,6 @@
+flutter analyze --no-pub (after braces lint fix)
+exit=0
+flutter test --no-pub --reporter expanded
+exit=0
+flutter analyze --no-pub
+exit=0

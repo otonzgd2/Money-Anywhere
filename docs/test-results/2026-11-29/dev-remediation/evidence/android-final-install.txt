@@ -1,0 +1,18 @@
+Performing Streamed Install
+Success
+exit=0
+Starting: Intent { cmp=com.moneyanywhere.money_anywhere.qa_dev1129/com.moneyanywhere.money_anywhere.MainActivity }
+
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+
+Status: ok
+
+LaunchState: UNKNOWN (0)
+
+Activity: com.android.systemui/com.android.wm.shell.packageupdate.PackageUpdateActivity
+
+TotalTime: 0
+
+WaitTime: 327
+
+Complete

@@ -1,0 +1,16 @@
+adb shell pm create-user --ephemeral MA-DEV1129
+Success: created user id 12
+exit=0
+adb shell am start-user -w 12
+Success: user started
+exit=0
+adb shell am switch-user 12
+exit=0
+adb reverse tcp:18763 tcp:18763
+18763
+exit=0
+adb install --user 12 <apk debug>
+adb install -r --no-incremental --user 12 <final debug APK>
+node check-android-state.cjs <isolated state> exit=0
+node check-android-state.cjs <isolated state> --goal-fixture exit=0
+adb logcat -d --pid <QA APK> -v brief exit=0

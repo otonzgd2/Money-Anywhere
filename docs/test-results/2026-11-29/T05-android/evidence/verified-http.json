@@ -1,0 +1,102 @@
+[
+  {
+    "route": "/v1/plans/goal?target=5000",
+    "status": 200,
+    "data": {
+      "target": 5000,
+      "reach": "maybe",
+      "total": [
+        4600,
+        15100
+      ],
+      "parts": [
+        {
+          "title": "รับทำอาหารกล่องสั่งล่วงหน้า",
+          "net": [
+            3000,
+            7000
+          ],
+          "numberSource": "estimate",
+          "dataStatus": "mock",
+          "matched": [
+            "ทำขนม/เบเกอรี่"
+          ],
+          "assumptions": [
+            "20 กล่อง/สัปดาห์",
+            "ราคาวัตถุดิบเป็นค่าสมมติ"
+          ],
+          "action": {
+            "type": "idea",
+            "id": "idea_lunchbox"
+          }
+        },
+        {
+          "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+          "net": [
+            1000,
+            7500
+          ],
+          "numberSource": "estimate",
+          "dataStatus": "mock",
+          "matched": [
+            "ทำขนม/เบเกอรี่"
+          ],
+          "assumptions": [
+            "ขาย 3 วัน/สัปดาห์",
+            "ต้นทุนวัตถุดิบเป็นค่าสมมติ"
+          ],
+          "action": {
+            "type": "idea",
+            "id": "idea_snack"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "route": "/v1/tasks/t10/events",
+    "status": 200,
+    "data": {
+      "events": [
+        {
+          "type": "complete_step",
+          "at": "2026-11-29T07:04:11.726Z",
+          "undone": false
+        }
+      ]
+    }
+  },
+  {
+    "route": "/v1/tasks/t16/events",
+    "status": 200,
+    "data": {
+      "events": [
+        {
+          "type": "complete_step",
+          "at": "2026-11-29T07:06:17.223Z",
+          "undone": false
+        }
+      ]
+    }
+  },
+  {
+    "route": "/v1/tasks/t18/events",
+    "status": 200,
+    "data": {
+      "events": []
+    }
+  },
+  {
+    "route": "/v1/tasks/t2/events",
+    "status": 200,
+    "data": {
+      "events": [
+        {
+          "type": "complete_step",
+          "at": "2026-11-29T07:18:13.321Z",
+          "undone": false
+        }
+      ]
+    }
+  }
+]

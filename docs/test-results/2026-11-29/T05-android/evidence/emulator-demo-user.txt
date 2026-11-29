@@ -1,0 +1,24 @@
+adb shell wm size reset
+Physical size: 1080x2400
+adb shell pm create-user --ephemeral MA-QA-T05-demo
+Success: created user id 11
+adb shell am start-user -w 11
+Success: user started
+exit=0
+adb shell cmd package install-existing --user 11 com.moneyanywhere.money_anywhere.qa_t05
+Package com.moneyanywhere.money_anywhere.qa_t05 installed for user: 11
+exit=0
+adb shell am switch-user 11
+exit=0
+11
+Starting: Intent { cmp=com.moneyanywhere.money_anywhere.qa_t05/com.moneyanywhere.money_anywhere.MainActivity }
+
+Status: timeout
+
+LaunchState: UNKNOWN (-1)
+
+Activity: com.moneyanywhere.money_anywhere.qa_t05/com.moneyanywhere.money_anywhere.MainActivity
+
+WaitTime: 15912
+
+Complete

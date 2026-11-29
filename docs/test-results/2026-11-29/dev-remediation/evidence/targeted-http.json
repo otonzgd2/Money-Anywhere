@@ -1,0 +1,2910 @@
+{
+  "command": "node docs/test-results/2026-11-29/dev-remediation/replay-t03.cjs",
+  "node": "v24.22.1",
+  "exit": 0,
+  "checks": [
+    {
+      "id": "T03-02",
+      "description": "P06 Bangkok district job count and aggregate pin",
+      "result": "PASS",
+      "events": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "T03-03",
+      "description": "District, category, keyword and pagination",
+      "result": "PASS",
+      "events": [
+        3,
+        12
+      ]
+    },
+    {
+      "id": "T03-04",
+      "description": "Item-specific API and HTML Info URLs",
+      "result": "PASS",
+      "events": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "T03-05",
+      "description": "Demo provenance and freshness fields",
+      "result": "PASS",
+      "events": [
+        17,
+        19
+      ]
+    },
+    {
+      "id": "T03-06",
+      "description": "No match and deliberate widening suggestions",
+      "result": "PASS",
+      "events": [
+        19,
+        20
+      ]
+    },
+    {
+      "id": "T03-07",
+      "description": "Real mode with the reference dataset and no real jobs",
+      "result": "PASS",
+      "events": [
+        20,
+        22
+      ]
+    },
+    {
+      "id": "T03-08",
+      "description": "Invalid source payloads and unauthorized integration",
+      "result": "PASS",
+      "events": [
+        22,
+        25
+      ]
+    },
+    {
+      "id": "T03-09",
+      "description": "Suspicious job filtering and unavailable salary",
+      "result": "PASS",
+      "events": [
+        25,
+        28
+      ]
+    },
+    {
+      "id": "T03-10",
+      "description": "Discard or reject a personal email in listing text",
+      "result": "PASS",
+      "events": [
+        28,
+        33
+      ]
+    },
+    {
+      "id": "T03-11",
+      "description": "SQLite live links reflect fixture 404 and 410",
+      "result": "PASS",
+      "events": [
+        33,
+        39
+      ]
+    },
+    {
+      "id": "T03-12",
+      "description": "SQLite live links reflect fixture 403, 405 and timeout",
+      "result": "PASS",
+      "events": [
+        39,
+        41
+      ]
+    },
+    {
+      "id": "T03-13",
+      "description": "Identical titles and employers with different URLs remain distinct",
+      "result": "PASS",
+      "events": [
+        41,
+        46
+      ]
+    },
+    {
+      "id": "T03-25",
+      "description": "Same URL is collapsed across providers and retains both sources",
+      "result": "PASS",
+      "events": [
+        46,
+        49
+      ]
+    },
+    {
+      "id": "T03-14",
+      "description": "New, identical, changed, webhook-closed and expired live jobs",
+      "result": "PASS",
+      "events": [
+        49,
+        55
+      ]
+    },
+    {
+      "id": "T03-15",
+      "description": "Curated new posting enters review with reason new",
+      "result": "PASS",
+      "events": [
+        55,
+        58
+      ]
+    },
+    {
+      "id": "T03-16",
+      "description": "An active curated posting keeps serving the prior approved values until review",
+      "result": "PASS",
+      "events": [
+        58,
+        86
+      ]
+    },
+    {
+      "id": "T03-17",
+      "description": "Report threshold, status codes, hash, persistence and restart",
+      "result": "PASS",
+      "events": [
+        86,
+        99
+      ]
+    },
+    {
+      "id": "T03-18",
+      "description": "Literal punctuation does not change the database, and 100-row response timings",
+      "result": "PASS",
+      "events": [
+        99,
+        108
+      ]
+    },
+    {
+      "id": "T03-19",
+      "description": "Successful mock source, invalid/empty refresh and retained last valid listings",
+      "result": "PASS",
+      "events": [
+        108,
+        118
+      ]
+    },
+    {
+      "id": "T03-29",
+      "description": "Radius filters exact rows and aggregate map pins stay separate",
+      "result": "PASS",
+      "events": [
+        118,
+        122
+      ]
+    }
+  ],
+  "events": [
+    {
+      "event": "reference",
+      "sha256": "4ab15532574424ea9741dafc765da1b7a57a377ae5c1784f8be1ffaa70df7e1d",
+      "mockBangkokRows": 5100,
+      "fixtureProvidersRegisteredWithoutRows": 4
+    },
+    {
+      "event": "start",
+      "base": "http://127.0.0.1:56017",
+      "storage": "memory",
+      "catalogue": "private reference copy"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=100",
+      "status": 200,
+      "ms": 414.94,
+      "totalHeader": "60",
+      "response": {
+        "totalCount": 60,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_full-01",
+          "mock_bangkok_catalogue_d20-job_full-02",
+          "mock_bangkok_catalogue_d20-job_full-03",
+          "mock_bangkok_catalogue_d20-job_full-04",
+          "mock_bangkok_catalogue_d20-job_full-05",
+          "mock_bangkok_catalogue_d20-job_full-06",
+          "mock_bangkok_catalogue_d20-job_full-07",
+          "mock_bangkok_catalogue_d20-job_full-08",
+          "mock_bangkok_catalogue_d20-job_full-09",
+          "mock_bangkok_catalogue_d20-job_full-10",
+          "mock_bangkok_catalogue_d20-job_full-11",
+          "mock_bangkok_catalogue_d20-job_full-12",
+          "mock_bangkok_catalogue_d20-job_full-13",
+          "mock_bangkok_catalogue_d20-job_full-14",
+          "mock_bangkok_catalogue_d20-job_full-15",
+          "mock_bangkok_catalogue_d20-job_full-16",
+          "mock_bangkok_catalogue_d20-job_full-17",
+          "mock_bangkok_catalogue_d20-job_full-18",
+          "mock_bangkok_catalogue_d20-job_full-19",
+          "mock_bangkok_catalogue_d20-job_full-20",
+          "mock_bangkok_catalogue_d20-job_part-01",
+          "mock_bangkok_catalogue_d20-job_part-02",
+          "mock_bangkok_catalogue_d20-job_part-03",
+          "mock_bangkok_catalogue_d20-job_part-04",
+          "mock_bangkok_catalogue_d20-job_part-05",
+          "mock_bangkok_catalogue_d20-job_part-06",
+          "mock_bangkok_catalogue_d20-job_part-07",
+          "mock_bangkok_catalogue_d20-job_part-08",
+          "mock_bangkok_catalogue_d20-job_part-09",
+          "mock_bangkok_catalogue_d20-job_part-10",
+          "mock_bangkok_catalogue_d20-job_part-11",
+          "mock_bangkok_catalogue_d20-job_part-12",
+          "mock_bangkok_catalogue_d20-job_part-13",
+          "mock_bangkok_catalogue_d20-job_part-14",
+          "mock_bangkok_catalogue_d20-job_part-15",
+          "mock_bangkok_catalogue_d20-job_part-16",
+          "mock_bangkok_catalogue_d20-job_part-17",
+          "mock_bangkok_catalogue_d20-job_part-18",
+          "mock_bangkok_catalogue_d20-job_part-19",
+          "mock_bangkok_catalogue_d20-job_part-20",
+          "mock_bangkok_catalogue_d20-freelance-01",
+          "mock_bangkok_catalogue_d20-freelance-02",
+          "mock_bangkok_catalogue_d20-freelance-03",
+          "mock_bangkok_catalogue_d20-freelance-04",
+          "mock_bangkok_catalogue_d20-freelance-05",
+          "mock_bangkok_catalogue_d20-freelance-06",
+          "mock_bangkok_catalogue_d20-freelance-07",
+          "mock_bangkok_catalogue_d20-freelance-08",
+          "mock_bangkok_catalogue_d20-freelance-09",
+          "mock_bangkok_catalogue_d20-freelance-10",
+          "mock_bangkok_catalogue_d20-freelance-11",
+          "mock_bangkok_catalogue_d20-freelance-12",
+          "mock_bangkok_catalogue_d20-freelance-13",
+          "mock_bangkok_catalogue_d20-freelance-14",
+          "mock_bangkok_catalogue_d20-freelance-15",
+          "mock_bangkok_catalogue_d20-freelance-16",
+          "mock_bangkok_catalogue_d20-freelance-17",
+          "mock_bangkok_catalogue_d20-freelance-18",
+          "mock_bangkok_catalogue_d20-freelance-19",
+          "mock_bangkok_catalogue_d20-freelance-20"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&category=job_full&limit=100",
+      "status": 200,
+      "ms": 405.32,
+      "totalHeader": "20",
+      "response": {
+        "totalCount": 20,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 20
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_full-01",
+          "mock_bangkok_catalogue_d20-job_full-02",
+          "mock_bangkok_catalogue_d20-job_full-03",
+          "mock_bangkok_catalogue_d20-job_full-04",
+          "mock_bangkok_catalogue_d20-job_full-05",
+          "mock_bangkok_catalogue_d20-job_full-06",
+          "mock_bangkok_catalogue_d20-job_full-07",
+          "mock_bangkok_catalogue_d20-job_full-08",
+          "mock_bangkok_catalogue_d20-job_full-09",
+          "mock_bangkok_catalogue_d20-job_full-10",
+          "mock_bangkok_catalogue_d20-job_full-11",
+          "mock_bangkok_catalogue_d20-job_full-12",
+          "mock_bangkok_catalogue_d20-job_full-13",
+          "mock_bangkok_catalogue_d20-job_full-14",
+          "mock_bangkok_catalogue_d20-job_full-15",
+          "mock_bangkok_catalogue_d20-job_full-16",
+          "mock_bangkok_catalogue_d20-job_full-17",
+          "mock_bangkok_catalogue_d20-job_full-18",
+          "mock_bangkok_catalogue_d20-job_full-19",
+          "mock_bangkok_catalogue_d20-job_full-20"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&category=job_full&q=%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%98%E0%B8%B8%E0%B8%A3%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99+%C2%B7+%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&limit=100",
+      "status": 200,
+      "ms": 378.94,
+      "totalHeader": "2",
+      "response": {
+        "totalCount": 2,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 2
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_full-01",
+          "mock_bangkok_catalogue_d20-job_full-11"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&category=job_part&limit=100",
+      "status": 200,
+      "ms": 373.07,
+      "totalHeader": "20",
+      "response": {
+        "totalCount": 20,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 20
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_part-01",
+          "mock_bangkok_catalogue_d20-job_part-02",
+          "mock_bangkok_catalogue_d20-job_part-03",
+          "mock_bangkok_catalogue_d20-job_part-04",
+          "mock_bangkok_catalogue_d20-job_part-05",
+          "mock_bangkok_catalogue_d20-job_part-06",
+          "mock_bangkok_catalogue_d20-job_part-07",
+          "mock_bangkok_catalogue_d20-job_part-08",
+          "mock_bangkok_catalogue_d20-job_part-09",
+          "mock_bangkok_catalogue_d20-job_part-10",
+          "mock_bangkok_catalogue_d20-job_part-11",
+          "mock_bangkok_catalogue_d20-job_part-12",
+          "mock_bangkok_catalogue_d20-job_part-13",
+          "mock_bangkok_catalogue_d20-job_part-14",
+          "mock_bangkok_catalogue_d20-job_part-15",
+          "mock_bangkok_catalogue_d20-job_part-16",
+          "mock_bangkok_catalogue_d20-job_part-17",
+          "mock_bangkok_catalogue_d20-job_part-18",
+          "mock_bangkok_catalogue_d20-job_part-19",
+          "mock_bangkok_catalogue_d20-job_part-20"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&category=freelance&limit=100",
+      "status": 200,
+      "ms": 360.68,
+      "totalHeader": "20",
+      "response": {
+        "totalCount": 20,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 20
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-freelance-01",
+          "mock_bangkok_catalogue_d20-freelance-02",
+          "mock_bangkok_catalogue_d20-freelance-03",
+          "mock_bangkok_catalogue_d20-freelance-04",
+          "mock_bangkok_catalogue_d20-freelance-05",
+          "mock_bangkok_catalogue_d20-freelance-06",
+          "mock_bangkok_catalogue_d20-freelance-07",
+          "mock_bangkok_catalogue_d20-freelance-08",
+          "mock_bangkok_catalogue_d20-freelance-09",
+          "mock_bangkok_catalogue_d20-freelance-10",
+          "mock_bangkok_catalogue_d20-freelance-11",
+          "mock_bangkok_catalogue_d20-freelance-12",
+          "mock_bangkok_catalogue_d20-freelance-13",
+          "mock_bangkok_catalogue_d20-freelance-14",
+          "mock_bangkok_catalogue_d20-freelance-15",
+          "mock_bangkok_catalogue_d20-freelance-16",
+          "mock_bangkok_catalogue_d20-freelance-17",
+          "mock_bangkok_catalogue_d20-freelance-18",
+          "mock_bangkok_catalogue_d20-freelance-19",
+          "mock_bangkok_catalogue_d20-freelance-20"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1018&district=%E0%B8%84%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%B2%E0%B8%99&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=1",
+      "status": 200,
+      "ms": 372.08,
+      "totalHeader": "30",
+      "response": {
+        "totalCount": 30,
+        "nextCursor": "MQ",
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "คลองสาน",
+            "lat": 13.72204,
+            "lng": 100.50263,
+            "count": 30
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d01-job_full-01"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=17",
+      "status": 200,
+      "ms": 390.04,
+      "totalHeader": "60",
+      "response": {
+        "totalCount": 60,
+        "nextCursor": "MTc",
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_full-01",
+          "mock_bangkok_catalogue_d20-job_full-02",
+          "mock_bangkok_catalogue_d20-job_full-03",
+          "mock_bangkok_catalogue_d20-job_full-04",
+          "mock_bangkok_catalogue_d20-job_full-05",
+          "mock_bangkok_catalogue_d20-job_full-06",
+          "mock_bangkok_catalogue_d20-job_full-07",
+          "mock_bangkok_catalogue_d20-job_full-08",
+          "mock_bangkok_catalogue_d20-job_full-09",
+          "mock_bangkok_catalogue_d20-job_full-10",
+          "mock_bangkok_catalogue_d20-job_full-11",
+          "mock_bangkok_catalogue_d20-job_full-12",
+          "mock_bangkok_catalogue_d20-job_full-13",
+          "mock_bangkok_catalogue_d20-job_full-14",
+          "mock_bangkok_catalogue_d20-job_full-15",
+          "mock_bangkok_catalogue_d20-job_full-16",
+          "mock_bangkok_catalogue_d20-job_full-17"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=17&cursor=MTc",
+      "status": 200,
+      "ms": 354.6,
+      "totalHeader": "60",
+      "response": {
+        "totalCount": 60,
+        "nextCursor": "MzQ",
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_full-18",
+          "mock_bangkok_catalogue_d20-job_full-19",
+          "mock_bangkok_catalogue_d20-job_full-20",
+          "mock_bangkok_catalogue_d20-job_part-01",
+          "mock_bangkok_catalogue_d20-job_part-02",
+          "mock_bangkok_catalogue_d20-job_part-03",
+          "mock_bangkok_catalogue_d20-job_part-04",
+          "mock_bangkok_catalogue_d20-job_part-05",
+          "mock_bangkok_catalogue_d20-job_part-06",
+          "mock_bangkok_catalogue_d20-job_part-07",
+          "mock_bangkok_catalogue_d20-job_part-08",
+          "mock_bangkok_catalogue_d20-job_part-09",
+          "mock_bangkok_catalogue_d20-job_part-10",
+          "mock_bangkok_catalogue_d20-job_part-11",
+          "mock_bangkok_catalogue_d20-job_part-12",
+          "mock_bangkok_catalogue_d20-job_part-13",
+          "mock_bangkok_catalogue_d20-job_part-14"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=17&cursor=MzQ",
+      "status": 200,
+      "ms": 375.39,
+      "totalHeader": "60",
+      "response": {
+        "totalCount": 60,
+        "nextCursor": "NTE",
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_part-15",
+          "mock_bangkok_catalogue_d20-job_part-16",
+          "mock_bangkok_catalogue_d20-job_part-17",
+          "mock_bangkok_catalogue_d20-job_part-18",
+          "mock_bangkok_catalogue_d20-job_part-19",
+          "mock_bangkok_catalogue_d20-job_part-20",
+          "mock_bangkok_catalogue_d20-freelance-01",
+          "mock_bangkok_catalogue_d20-freelance-02",
+          "mock_bangkok_catalogue_d20-freelance-03",
+          "mock_bangkok_catalogue_d20-freelance-04",
+          "mock_bangkok_catalogue_d20-freelance-05",
+          "mock_bangkok_catalogue_d20-freelance-06",
+          "mock_bangkok_catalogue_d20-freelance-07",
+          "mock_bangkok_catalogue_d20-freelance-08",
+          "mock_bangkok_catalogue_d20-freelance-09",
+          "mock_bangkok_catalogue_d20-freelance-10",
+          "mock_bangkok_catalogue_d20-freelance-11"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=17&cursor=NTE",
+      "status": 200,
+      "ms": 392.71,
+      "totalHeader": "60",
+      "response": {
+        "totalCount": 60,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-freelance-12",
+          "mock_bangkok_catalogue_d20-freelance-13",
+          "mock_bangkok_catalogue_d20-freelance-14",
+          "mock_bangkok_catalogue_d20-freelance-15",
+          "mock_bangkok_catalogue_d20-freelance-16",
+          "mock_bangkok_catalogue_d20-freelance-17",
+          "mock_bangkok_catalogue_d20-freelance-18",
+          "mock_bangkok_catalogue_d20-freelance-19",
+          "mock_bangkok_catalogue_d20-freelance-20"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/mock_bangkok_catalogue_d20-job_full-01",
+      "status": 200,
+      "ms": 1.77,
+      "response": {
+        "id": "mock_bangkok_catalogue_d20-job_full-01",
+        "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา",
+        "category": "job_full",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "mock_bangkok_catalogue",
+          "dataStatus": "mock",
+          "sourceUrl": "http://127.0.0.1:56017/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-01",
+          "updatedAt": "2026-11-27T14:33:56.110Z",
+          "fetchedAt": "2026-11-27T14:33:56.110Z",
+          "attribution": "DEMO / MOCK",
+          "linkStatus": "unknown",
+          "ageDays": 2
+        },
+        "money": {
+          "basis": "listing",
+          "min": 15000,
+          "max": 19000,
+          "unit": "บาท/เดือน (สมมติ)"
+        },
+        "conditions": [
+          "รับเอกสาร จัดแฟ้ม และบันทึกงานเข้า",
+          "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+          "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+        ],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-01",
+      "status": 200,
+      "ms": 2.64,
+      "response": {
+        "contentType": "text/html; charset=utf-8",
+        "demoBadge": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/mock_bangkok_catalogue_d20-job_full-02",
+      "status": 200,
+      "ms": 1.01,
+      "response": {
+        "id": "mock_bangkok_catalogue_d20-job_full-02",
+        "title": "เจ้าหน้าที่บริการลูกค้า · เขตบางนา",
+        "category": "job_full",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "mock_bangkok_catalogue",
+          "dataStatus": "mock",
+          "sourceUrl": "http://127.0.0.1:56017/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-02",
+          "updatedAt": "2026-11-27T14:33:56.110Z",
+          "fetchedAt": "2026-11-27T14:33:56.110Z",
+          "attribution": "DEMO / MOCK",
+          "linkStatus": "unknown",
+          "ageDays": 2
+        },
+        "money": {
+          "basis": "listing",
+          "min": 16000,
+          "max": 20500,
+          "unit": "บาท/เดือน (สมมติ)"
+        },
+        "conditions": [
+          "รับคำถามและติดตามงานหลังการขาย",
+          "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+          "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+        ],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-02",
+      "status": 200,
+      "ms": 1.02,
+      "response": {
+        "contentType": "text/html; charset=utf-8",
+        "demoBadge": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03-does-not-exist",
+      "status": 404,
+      "ms": 0.82,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "ไม่พบรายการนี้"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&limit=100",
+      "status": 200,
+      "ms": 368.97,
+      "totalHeader": "60",
+      "response": {
+        "totalCount": 60,
+        "hiddenSuspicious": 0,
+        "districtPins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_bangkok_catalogue_d20-job_full-01",
+          "mock_bangkok_catalogue_d20-job_full-02",
+          "mock_bangkok_catalogue_d20-job_full-03",
+          "mock_bangkok_catalogue_d20-job_full-04",
+          "mock_bangkok_catalogue_d20-job_full-05",
+          "mock_bangkok_catalogue_d20-job_full-06",
+          "mock_bangkok_catalogue_d20-job_full-07",
+          "mock_bangkok_catalogue_d20-job_full-08",
+          "mock_bangkok_catalogue_d20-job_full-09",
+          "mock_bangkok_catalogue_d20-job_full-10",
+          "mock_bangkok_catalogue_d20-job_full-11",
+          "mock_bangkok_catalogue_d20-job_full-12",
+          "mock_bangkok_catalogue_d20-job_full-13",
+          "mock_bangkok_catalogue_d20-job_full-14",
+          "mock_bangkok_catalogue_d20-job_full-15",
+          "mock_bangkok_catalogue_d20-job_full-16",
+          "mock_bangkok_catalogue_d20-job_full-17",
+          "mock_bangkok_catalogue_d20-job_full-18",
+          "mock_bangkok_catalogue_d20-job_full-19",
+          "mock_bangkok_catalogue_d20-job_full-20",
+          "mock_bangkok_catalogue_d20-job_part-01",
+          "mock_bangkok_catalogue_d20-job_part-02",
+          "mock_bangkok_catalogue_d20-job_part-03",
+          "mock_bangkok_catalogue_d20-job_part-04",
+          "mock_bangkok_catalogue_d20-job_part-05",
+          "mock_bangkok_catalogue_d20-job_part-06",
+          "mock_bangkok_catalogue_d20-job_part-07",
+          "mock_bangkok_catalogue_d20-job_part-08",
+          "mock_bangkok_catalogue_d20-job_part-09",
+          "mock_bangkok_catalogue_d20-job_part-10",
+          "mock_bangkok_catalogue_d20-job_part-11",
+          "mock_bangkok_catalogue_d20-job_part-12",
+          "mock_bangkok_catalogue_d20-job_part-13",
+          "mock_bangkok_catalogue_d20-job_part-14",
+          "mock_bangkok_catalogue_d20-job_part-15",
+          "mock_bangkok_catalogue_d20-job_part-16",
+          "mock_bangkok_catalogue_d20-job_part-17",
+          "mock_bangkok_catalogue_d20-job_part-18",
+          "mock_bangkok_catalogue_d20-job_part-19",
+          "mock_bangkok_catalogue_d20-job_part-20",
+          "mock_bangkok_catalogue_d20-freelance-01",
+          "mock_bangkok_catalogue_d20-freelance-02",
+          "mock_bangkok_catalogue_d20-freelance-03",
+          "mock_bangkok_catalogue_d20-freelance-04",
+          "mock_bangkok_catalogue_d20-freelance-05",
+          "mock_bangkok_catalogue_d20-freelance-06",
+          "mock_bangkok_catalogue_d20-freelance-07",
+          "mock_bangkok_catalogue_d20-freelance-08",
+          "mock_bangkok_catalogue_d20-freelance-09",
+          "mock_bangkok_catalogue_d20-freelance-10",
+          "mock_bangkok_catalogue_d20-freelance-11",
+          "mock_bangkok_catalogue_d20-freelance-12",
+          "mock_bangkok_catalogue_d20-freelance-13",
+          "mock_bangkok_catalogue_d20-freelance-14",
+          "mock_bangkok_catalogue_d20-freelance-15",
+          "mock_bangkok_catalogue_d20-freelance-16",
+          "mock_bangkok_catalogue_d20-freelance-17",
+          "mock_bangkok_catalogue_d20-freelance-18",
+          "mock_bangkok_catalogue_d20-freelance-19",
+          "mock_bangkok_catalogue_d20-freelance-20"
+        ]
+      }
+    },
+    {
+      "event": "mock provenance field counts",
+      "counts": {
+        "mock": 60,
+        "dated": 60,
+        "age": 60,
+        "checked": 0,
+        "ownLink": 60
+      },
+      "sample": {
+        "id": "mock_bangkok_catalogue_d20-job_full-01",
+        "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตบางนา",
+        "category": "job_full",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "mock_bangkok_catalogue",
+          "dataStatus": "mock",
+          "sourceUrl": "http://127.0.0.1:56017/docs/mockups/opportunity-info.html?id=mock_bangkok_catalogue_d20-job_full-01",
+          "updatedAt": "2026-11-27T14:33:56.110Z",
+          "fetchedAt": "2026-11-27T14:33:56.110Z",
+          "attribution": "DEMO / MOCK",
+          "linkStatus": "unknown",
+          "ageDays": 2
+        },
+        "money": {
+          "basis": "listing",
+          "min": 15000,
+          "max": 19000,
+          "unit": "บาท/เดือน (สมมติ)"
+        },
+        "conditions": [
+          "รับเอกสาร จัดแฟ้ม และบันทึกงานเข้า",
+          "ตัวอย่างรอบปกติ ตรวจรายละเอียดกับผู้ประสานงานจำลอง",
+          "DEMO / MOCK · ช่องทางดำเนินการอยู่ในเดโม"
+        ],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&q=T03-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%9E%E0%B8%9A%E0%B9%81%E0%B8%99%E0%B9%88%E0%B8%99%E0%B8%AD%E0%B8%99-20261129&onlyMoney=true",
+      "status": 200,
+      "ms": 346.99,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          },
+          {
+            "type": "include_unknown_money",
+            "label": "รวมรายการที่ไม่ระบุเงิน"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&limit=100",
+      "status": 200,
+      "ms": 359.29,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sources",
+      "status": 200,
+      "ms": 9.03,
+      "response": [
+        {
+          "provider": "mock_bangkok_catalogue",
+          "name": "กรุงเทพมหานคร 50 เขต · ชุดข้อมูลสมมติ",
+          "kind": "demo",
+          "direction": "static",
+          "attribution": "DEMO / MOCK",
+          "state": "static",
+          "itemCount": 5100
+        },
+        {
+          "provider": "smartjob",
+          "name": "กรมการจัดหางาน · SmartJob / ไทยมีงานทำ",
+          "accessMode": "link",
+          "websiteUrl": "https://xn--72c5abh2bf8icw0m9d.doe.go.th/",
+          "kind": "ลิงก์ไปยังแหล่งต้นทาง",
+          "direction": "static",
+          "state": "static",
+          "itemCount": 0
+        },
+        {
+          "provider": "jobthai",
+          "name": "JobThai",
+          "accessMode": "link",
+          "websiteUrl": "https://www.jobthai.com/th/jobs",
+          "kind": "ลิงก์ไปยังแหล่งต้นทาง",
+          "direction": "static",
+          "state": "static",
+          "itemCount": 0
+        },
+        {
+          "provider": "jobsdb",
+          "name": "JobsDB Thailand",
+          "accessMode": "link",
+          "websiteUrl": "https://th.jobsdb.com/th/jobs",
+          "kind": "ลิงก์ไปยังแหล่งต้นทาง",
+          "direction": "static",
+          "state": "static",
+          "itemCount": 0
+        },
+        {
+          "provider": "jobbkk",
+          "name": "JobBKK",
+          "accessMode": "link",
+          "websiteUrl": "https://www.jobbkk.com/jobsearch",
+          "kind": "ลิงก์ไปยังแหล่งต้นทาง",
+          "direction": "static",
+          "state": "static",
+          "itemCount": 0
+        },
+        {
+          "provider": "jobtopgun",
+          "name": "JobTopGun",
+          "accessMode": "link",
+          "websiteUrl": "https://www.jobtopgun.com/th",
+          "kind": "ลิงก์ไปยังแหล่งต้นทาง",
+          "direction": "static",
+          "state": "static",
+          "itemCount": 0
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 401,
+      "ms": 2.15,
+      "response": {
+        "code": "UNAUTHORIZED"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 5.23,
+      "response": {
+        "accepted": 0,
+        "rejected": [
+          {
+            "index": 0,
+            "reason": "รหัสประกาศ ชื่องาน หรือหมวดงานไม่ถูกต้อง"
+          },
+          {
+            "index": 1,
+            "reason": "ลิงก์ต้นทางต้องเป็น HTTP หรือ HTTPS"
+          },
+          {
+            "index": 2,
+            "reason": "ระดับตำแหน่งหรือพิกัดไม่ถูกต้อง"
+          },
+          {
+            "index": 3,
+            "reason": "ที่มาของค่าจ้างไม่ถูกต้อง"
+          }
+        ],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 422,
+      "ms": 3.01,
+      "response": {
+        "code": "VALIDATION"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 16.84,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+suspicious",
+      "status": 200,
+      "ms": 383.76,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 1,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+suspicious&showSuspicious=true",
+      "status": 200,
+      "ms": 382.78,
+      "totalHeader": "1",
+      "response": [
+        {
+          "id": "t03_a_suspicious",
+          "title": "T03 fixture suspicious",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "t03_a",
+            "dataStatus": "live",
+            "sourceUrl": "https://t03-links.invalid/suspicious",
+            "updatedAt": "2026-11-29T08:17:53.486Z",
+            "fetchedAt": "2026-11-29T08:17:53.486Z",
+            "attribution": "T03 synthetic fixture",
+            "linkStatus": "unknown",
+            "ageDays": 0
+          },
+          "money": {
+            "basis": "none"
+          },
+          "conditions": [
+            "โอนมัดจำก่อนเริ่มงาน",
+            "ขอรหัส OTP"
+          ],
+          "suspicious": true,
+          "suspiciousReasons": [
+            "ขอให้โอนเงินก่อน",
+            "ขอข้อมูลลับ"
+          ]
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 14.48,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_a_personal",
+      "status": 200,
+      "ms": 1.52,
+      "response": {
+        "containsSyntheticEmail": false
+      }
+    },
+    {
+      "event": "PII check",
+      "accepted": 1,
+      "persistedSyntheticEmail": false,
+      "detailStatus": 200
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 1.81,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_official_contact_official-contact",
+      "status": 200,
+      "ms": 0.69,
+      "response": [
+        {
+          "type": "email",
+          "label": "ฝ่ายบริการองค์กรจำลอง",
+          "destination": "support@agency.example.invalid"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 16.56,
+      "response": {
+        "accepted": 5,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 1.78,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_a_gone",
+      "status": 200,
+      "ms": 10.52,
+      "response": {
+        "id": "t03_a_gone",
+        "title": "T03 fixture gone",
+        "category": "job_part",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "t03_a",
+          "dataStatus": "live",
+          "sourceUrl": "https://t03-links.invalid/gone",
+          "updatedAt": "2026-11-29T08:17:54.292Z",
+          "fetchedAt": "2026-11-29T08:17:54.292Z",
+          "attribution": "T03 synthetic fixture",
+          "linkStatus": "broken",
+          "linkCheckedAt": "2026-11-29T08:17:54.325Z",
+          "ageDays": 0
+        },
+        "money": {
+          "basis": "none"
+        },
+        "conditions": [],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_a_removed",
+      "status": 200,
+      "ms": 9.79,
+      "response": {
+        "id": "t03_a_removed",
+        "title": "T03 fixture removed",
+        "category": "job_part",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "t03_a",
+          "dataStatus": "live",
+          "sourceUrl": "https://t03-links.invalid/removed",
+          "updatedAt": "2026-11-29T08:17:54.292Z",
+          "fetchedAt": "2026-11-29T08:17:54.292Z",
+          "attribution": "T03 synthetic fixture",
+          "linkStatus": "broken",
+          "linkCheckedAt": "2026-11-29T08:17:54.328Z",
+          "ageDays": 0
+        },
+        "money": {
+          "basis": "none"
+        },
+        "conditions": [],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture&limit=100",
+      "status": 200,
+      "ms": 366.09,
+      "totalHeader": "4",
+      "response": {
+        "totalCount": 4,
+        "hiddenSuspicious": 1,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "t03_a_personal",
+          "t03_a_forbidden",
+          "t03_a_method",
+          "t03_a_timeout"
+        ]
+      }
+    },
+    {
+      "event": "SQLite link-check",
+      "run": "checked 12: ok 4, broken 2, unknown 6",
+      "fixtureRequests": [
+        {
+          "method": "HEAD",
+          "name": "suspicious"
+        },
+        {
+          "method": "HEAD",
+          "name": "personal"
+        },
+        {
+          "method": "HEAD",
+          "name": "gone"
+        },
+        {
+          "method": "HEAD",
+          "name": "removed"
+        },
+        {
+          "method": "HEAD",
+          "name": "forbidden"
+        },
+        {
+          "method": "HEAD",
+          "name": "method"
+        },
+        {
+          "method": "HEAD",
+          "name": "timeout"
+        },
+        {
+          "method": "HEAD",
+          "name": "official-contact"
+        },
+        {
+          "method": "HEAD",
+          "name": "control"
+        }
+      ],
+      "sqlite": [
+        {
+          "id": "t03_a_gone",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "broken",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        },
+        {
+          "id": "t03_a_removed",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "broken",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        },
+        {
+          "id": "t03_a_forbidden",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "unknown",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        },
+        {
+          "id": "t03_a_method",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "unknown",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        },
+        {
+          "id": "t03_a_timeout",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "unknown",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture&limit=100",
+      "status": 200,
+      "ms": 354.73,
+      "totalHeader": "4",
+      "response": {
+        "totalCount": 4,
+        "hiddenSuspicious": 1,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "t03_a_personal",
+          "t03_a_forbidden",
+          "t03_a_method",
+          "t03_a_timeout"
+        ]
+      }
+    },
+    {
+      "event": "unverified sources",
+      "observed": [
+        {
+          "id": "t03_a_forbidden",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "unknown",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        },
+        {
+          "id": "t03_a_method",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "unknown",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        },
+        {
+          "id": "t03_a_timeout",
+          "status": "active",
+          "reviewReason": null,
+          "version": 1,
+          "moneyMin": null,
+          "linkStatus": "unknown",
+          "hasLinkCheckedAt": true,
+          "hiddenByReports": 0
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 18.11,
+      "response": {
+        "accepted": 2,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+dedup+same+title",
+      "status": 200,
+      "ms": 363.64,
+      "totalHeader": "2",
+      "response": {
+        "totalCount": 2,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "t03_a_dedup-a1",
+          "t03_a_dedup-a2"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 17.69,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+dedup+same+title",
+      "status": 200,
+      "ms": 390.86,
+      "totalHeader": "3",
+      "response": {
+        "totalCount": 3,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "t03_a_dedup-a1",
+          "t03_a_dedup-a2",
+          "t03_b_dedup-other-url"
+        ]
+      }
+    },
+    {
+      "event": "dedup by title and employer",
+      "persistedSecondProvider": true,
+      "visibleCount": 3
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 19.83,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 19.06,
+      "response": {
+        "accepted": 0,
+        "rejected": [],
+        "merged": [
+          {
+            "index": 0,
+            "existingId": "t03_a_same-url-primary"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+same-url-primary",
+      "status": 200,
+      "ms": 343.82,
+      "totalHeader": "1",
+      "response": [
+        {
+          "id": "t03_a_same-url-primary",
+          "title": "T03 fixture same-url-primary",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "t03_a",
+            "dataStatus": "live",
+            "sourceUrl": "https://t03-links.invalid/same-url-primary",
+            "updatedAt": "2026-11-29T08:18:03.891Z",
+            "fetchedAt": "2026-11-29T08:18:03.891Z",
+            "attribution": "T03 synthetic fixture",
+            "linkStatus": "unknown",
+            "ageDays": 0,
+            "sourceLinks": [
+              {
+                "provider": "t03_a",
+                "sourceUrl": "https://t03-links.invalid/same-url-primary"
+              },
+              {
+                "provider": "t03_b",
+                "sourceUrl": "https://t03-links.invalid/same-url-primary"
+              }
+            ]
+          },
+          "money": {
+            "basis": "none"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 16.89,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 13.8,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 13.73,
+      "response": {
+        "accepted": 2,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/t03_a",
+      "status": 202,
+      "ms": 13.14
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture&limit=100",
+      "status": 200,
+      "ms": 400.23,
+      "totalHeader": "8",
+      "response": {
+        "totalCount": 8,
+        "hiddenSuspicious": 1,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "t03_a_personal",
+          "t03_a_forbidden",
+          "t03_a_method",
+          "t03_a_timeout",
+          "t03_a_dedup-a1",
+          "t03_a_dedup-a2",
+          "t03_b_dedup-other-url",
+          "t03_a_same-url-primary"
+        ]
+      }
+    },
+    {
+      "event": "live lifecycle",
+      "first": {
+        "id": "t03_a_lifecycle",
+        "status": "active",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": 400,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0
+      },
+      "replayed": {
+        "id": "t03_a_lifecycle",
+        "status": "active",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": 400,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0
+      },
+      "changed": {
+        "id": "t03_a_lifecycle",
+        "status": "active",
+        "reviewReason": null,
+        "version": 2,
+        "moneyMin": 450,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0,
+        "previousMoney": 400
+      },
+      "expired": {
+        "id": "t03_a_expired",
+        "status": "expired",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": null,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0
+      },
+      "closed": {
+        "id": "t03_a_lifecycle",
+        "status": "closed",
+        "reviewReason": null,
+        "version": 3,
+        "moneyMin": 450,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0,
+        "previousMoney": 450
+      },
+      "sameVersion": true,
+      "hashChanged": true,
+      "seenCurrent": true,
+      "anyNewRun": true,
+      "statistics": [
+        {
+          "new": 1,
+          "changed": 0,
+          "unchanged": 0,
+          "missing": 0
+        },
+        {
+          "new": 0,
+          "changed": 0,
+          "unchanged": 1,
+          "missing": 0
+        },
+        {
+          "new": 1,
+          "changed": 1,
+          "unchanged": 0,
+          "missing": 0
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 15.58,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-curated",
+      "status": 200,
+      "ms": 372.8,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "event": "curated new review",
+      "database": {
+        "id": "t03_curated_new-curated",
+        "status": "needs_review",
+        "reviewReason": "new",
+        "version": 1,
+        "moneyMin": 400,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-curated",
+      "status": 200,
+      "ms": 333.5,
+      "totalHeader": "1",
+      "response": [
+        {
+          "id": "t03_curated_new-curated",
+          "title": "T03 fixture new-curated",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "t03_curated",
+            "dataStatus": "curated",
+            "sourceUrl": "https://t03-links.invalid/new-curated",
+            "updatedAt": "2026-11-29T08:18:04.746Z",
+            "fetchedAt": "2026-11-29T08:18:04.746Z",
+            "attribution": "T03 synthetic fixture",
+            "linkStatus": "unknown",
+            "ageDays": 0
+          },
+          "money": {
+            "basis": "listing",
+            "min": 400,
+            "max": 600,
+            "unit": "บาท/วัน"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 22.18,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-curated",
+      "status": 200,
+      "ms": 351.14,
+      "totalHeader": "1",
+      "response": [
+        {
+          "id": "t03_curated_new-curated",
+          "title": "T03 fixture new-curated",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "t03_curated",
+            "dataStatus": "curated",
+            "sourceUrl": "https://t03-links.invalid/new-curated",
+            "updatedAt": "2026-11-29T08:18:04.746Z",
+            "fetchedAt": "2026-11-29T08:18:04.746Z",
+            "attribution": "T03 synthetic fixture",
+            "linkStatus": "unknown",
+            "ageDays": 0
+          },
+          "money": {
+            "basis": "listing",
+            "min": 400,
+            "max": 600,
+            "unit": "บาท/วัน"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      ]
+    },
+    {
+      "event": "curated revised review",
+      "database": {
+        "id": "t03_curated_new-curated",
+        "status": "needs_review",
+        "reviewReason": "changed",
+        "version": 2,
+        "moneyMin": 450,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0,
+        "previousMoney": 400
+      },
+      "visibleBefore": 1,
+      "visibleAfter": 1
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_new-curated",
+      "status": 200,
+      "ms": 1.7,
+      "response": {
+        "id": "t03_curated_new-curated",
+        "title": "T03 fixture new-curated",
+        "category": "job_part",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "t03_curated",
+          "dataStatus": "curated",
+          "sourceUrl": "https://t03-links.invalid/new-curated",
+          "updatedAt": "2026-11-29T08:18:04.746Z",
+          "fetchedAt": "2026-11-29T08:18:04.746Z",
+          "attribution": "T03 synthetic fixture",
+          "linkStatus": "unknown",
+          "ageDays": 0
+        },
+        "money": {
+          "basis": "listing",
+          "min": 400,
+          "max": 600,
+          "unit": "บาท/วัน"
+        },
+        "conditions": [],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 14.41,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "event": "curated pending update",
+      "database": {
+        "id": "t03_curated_new-curated",
+        "status": "needs_review",
+        "reviewReason": "changed",
+        "version": 3,
+        "moneyMin": 500,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0,
+        "previousMoney": 400
+      }
+    },
+    {
+      "event": "start",
+      "base": "http://127.0.0.1:56158",
+      "storage": "memory",
+      "catalogue": "private reference copy"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_new-curated",
+      "status": 200,
+      "ms": 4.2,
+      "response": {
+        "id": "t03_curated_new-curated",
+        "title": "T03 fixture new-curated",
+        "category": "job_part",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "t03_curated",
+          "dataStatus": "curated",
+          "sourceUrl": "https://t03-links.invalid/new-curated",
+          "updatedAt": "2026-11-29T08:18:04.746Z",
+          "fetchedAt": "2026-11-29T08:18:04.746Z",
+          "attribution": "T03 synthetic fixture",
+          "linkStatus": "unknown",
+          "ageDays": 0
+        },
+        "money": {
+          "basis": "listing",
+          "min": 400,
+          "max": 600,
+          "unit": "บาท/วัน"
+        },
+        "conditions": [],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-curated",
+      "status": 200,
+      "ms": 476.99,
+      "totalHeader": "1",
+      "response": [
+        {
+          "id": "t03_curated_new-curated",
+          "title": "T03 fixture new-curated",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "t03_curated",
+            "dataStatus": "curated",
+            "sourceUrl": "https://t03-links.invalid/new-curated",
+            "updatedAt": "2026-11-29T08:18:04.746Z",
+            "fetchedAt": "2026-11-29T08:18:04.746Z",
+            "attribution": "T03 synthetic fixture",
+            "linkStatus": "unknown",
+            "ageDays": 0
+          },
+          "money": {
+            "basis": "listing",
+            "min": 400,
+            "max": 600,
+            "unit": "บาท/วัน"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-curated+draft",
+      "status": 200,
+      "ms": 339.73,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_new-curated",
+      "status": 200,
+      "ms": 1.24,
+      "response": {
+        "id": "t03_curated_new-curated",
+        "title": "T03 fixture new-curated",
+        "category": "job_part",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "t03_curated",
+          "dataStatus": "curated",
+          "sourceUrl": "https://t03-links.invalid/new-curated",
+          "updatedAt": "2026-11-29T08:18:04.746Z",
+          "fetchedAt": "2026-11-29T08:18:04.746Z",
+          "attribution": "T03 synthetic fixture",
+          "linkStatus": "ok",
+          "linkCheckedAt": "2026-11-29T08:18:06.721Z",
+          "ageDays": 0
+        },
+        "money": {
+          "basis": "listing",
+          "min": 400,
+          "max": 600,
+          "unit": "บาท/วัน"
+        },
+        "conditions": [],
+        "suspicious": false,
+        "suspiciousReasons": []
+      }
+    },
+    {
+      "event": "link check during review",
+      "run": "checked 16: ok 16, broken 0, unknown 0",
+      "requestedUrls": [
+        {
+          "url": "https://t03-links.invalid/new-curated",
+          "method": "HEAD"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 13.27,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 12.82,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_new-pending",
+      "status": 404,
+      "ms": 0.89,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "ไม่พบรายการนี้"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-pending&showSuspicious=true",
+      "status": 200,
+      "ms": 351.73,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 18.6,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 14.08,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_expired-pending",
+      "status": 404,
+      "ms": 0.8,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "ไม่พบรายการนี้"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+expired-pending&showSuspicious=true",
+      "status": 200,
+      "ms": 376.56,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 14.71,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 20.9,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_suspended-pending",
+      "status": 404,
+      "ms": 1.49,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "ไม่พบรายการนี้"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+suspended-pending&showSuspicious=true",
+      "status": 200,
+      "ms": 344.33,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/t03_curated",
+      "status": 202,
+      "ms": 13.9
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_curated_new-curated",
+      "status": 404,
+      "ms": 1.02,
+      "response": {}
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+new-curated",
+      "status": 200,
+      "ms": 378.56,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 13.62,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03_a_reportable/reports",
+      "status": 400,
+      "ms": 1.18,
+      "response": {
+        "code": "VALIDATION",
+        "message": "reason ไม่ถูกต้อง"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03-missing/reports",
+      "status": 404,
+      "ms": 0.86,
+      "response": {
+        "code": "NOT_FOUND",
+        "message": "ไม่พบรายการนี้"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03_a_reportable/reports",
+      "status": 202,
+      "ms": 3.58
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03_a_reportable/reports",
+      "status": 202,
+      "ms": 3.38
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03_a_reportable/reports",
+      "status": 202,
+      "ms": 3.58
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03_a_reportable/reports",
+      "status": 202,
+      "ms": 4.93
+    },
+    {
+      "method": "POST",
+      "path": "/v1/opportunities/t03_a_reportable/reports",
+      "status": 202,
+      "ms": 4.99
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 13.23,
+      "response": {
+        "accepted": 1,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "event": "start",
+      "base": "http://127.0.0.1:56164",
+      "storage": "memory",
+      "catalogue": "private reference copy"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities/t03_a_reportable",
+      "status": 200,
+      "ms": 2.48,
+      "response": {
+        "id": "t03_a_reportable",
+        "title": "T03 fixture reportable",
+        "category": "job_part",
+        "district": "บางนา",
+        "precision": "city",
+        "provenance": {
+          "provider": "t03_a",
+          "dataStatus": "live",
+          "sourceUrl": "https://t03-links.invalid/reportable",
+          "updatedAt": "2026-11-29T08:18:08.317Z",
+          "fetchedAt": "2026-11-29T08:18:08.357Z",
+          "attribution": "T03 synthetic fixture",
+          "linkStatus": "unknown",
+          "ageDays": 0
+        },
+        "money": {
+          "basis": "none"
+        },
+        "conditions": [],
+        "suspicious": true,
+        "suspiciousReasons": [
+          "ผู้ใช้หลายคนแจ้งว่าน่าสงสัย ซ่อนไว้รอทีมตรวจ"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=real&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+reportable",
+      "status": 200,
+      "ms": 366.56,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 1,
+        "districtPins": [],
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "event": "report persistence",
+      "reportCount": 5,
+      "distinctHashes": 3,
+      "hashFormat": true,
+      "afterOne": {
+        "id": "t03_a_reportable",
+        "status": "active",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": null,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0
+      },
+      "afterThree": {
+        "id": "t03_a_reportable",
+        "status": "active",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": null,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 1
+      },
+      "afterUpsert": {
+        "id": "t03_a_reportable",
+        "status": "active",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": null,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 1
+      },
+      "afterRestart": {
+        "id": "t03_a_reportable",
+        "status": "active",
+        "reviewReason": null,
+        "version": 1,
+        "moneyMin": null,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=job&limit=100&q=QA+%27apostrophe%27+50%25_literal",
+      "status": 200,
+      "ms": 433.44,
+      "totalHeader": "0",
+      "response": {
+        "totalCount": 0,
+        "hiddenSuspicious": 0,
+        "suggestions": [
+          {
+            "type": "expand_radius",
+            "label": "ขยายระยะเป็น 10 กม.",
+            "radiusKm": 10
+          },
+          {
+            "type": "clear_query",
+            "label": "ล้างคำค้น"
+          },
+          {
+            "type": "all_groups",
+            "label": "ดูทุกหมวด"
+          }
+        ],
+        "hasMoreMapLocations": false,
+        "ids": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 606.08,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 374.03,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 385.58,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 391.36,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 407.33,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 367.69,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&dataMode=mock&catalogue=sqlite&group=all&limit=100",
+      "status": 200,
+      "ms": 383.66,
+      "totalHeader": "200",
+      "response": {
+        "totalCount": 200,
+        "returned": 100
+      }
+    },
+    {
+      "event": "local HTTP elapsed ms including response read",
+      "cold": 606.08,
+      "measured": [
+        367.69,
+        374.03,
+        383.66,
+        385.58,
+        391.36,
+        407.33
+      ],
+      "median": 384.62,
+      "rowCountUnchanged": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/mock_doe/refresh",
+      "status": 202,
+      "ms": 10.5
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+refresh-&limit=100",
+      "status": 200,
+      "ms": 423.71,
+      "totalHeader": "4",
+      "response": {
+        "totalCount": 4,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_doe_refresh-0",
+          "mock_doe_refresh-1",
+          "mock_doe_refresh-2",
+          "mock_doe_refresh-3"
+        ],
+        "sample": {
+          "id": "mock_doe_refresh-0",
+          "title": "T03 fixture refresh-0",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "mock_doe",
+            "dataStatus": "mock",
+            "sourceUrl": "https://t03-links.invalid/refresh-0",
+            "updatedAt": "2025-01-01T00:00:00.000Z",
+            "fetchedAt": "2026-11-29T08:18:12.119Z",
+            "attribution": "DEMO / MOCK (mock_doe)",
+            "linkStatus": "unknown",
+            "ageDays": 697
+          },
+          "money": {
+            "basis": "none"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/mock_doe/refresh",
+      "status": 202,
+      "ms": 8.52
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+refresh-&limit=100",
+      "status": 200,
+      "ms": 352.57,
+      "totalHeader": "3",
+      "response": {
+        "totalCount": 3,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_doe_refresh-1",
+          "mock_doe_refresh-2",
+          "mock_doe_refresh-3"
+        ],
+        "sample": {
+          "id": "mock_doe_refresh-1",
+          "title": "T03 fixture refresh-1",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "mock_doe",
+            "dataStatus": "mock",
+            "sourceUrl": "https://t03-links.invalid/refresh-1",
+            "updatedAt": "2025-01-01T00:00:00.000Z",
+            "fetchedAt": "2026-11-29T08:18:12.585Z",
+            "attribution": "DEMO / MOCK (mock_doe)",
+            "linkStatus": "unknown",
+            "ageDays": 697
+          },
+          "money": {
+            "basis": "none"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/mock_doe/refresh",
+      "status": 202,
+      "ms": 9.27
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+refresh-&limit=100",
+      "status": 200,
+      "ms": 422.54,
+      "totalHeader": "3",
+      "response": {
+        "totalCount": 3,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "sourceWarnings": [
+          "mock_doe"
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_doe_refresh-1",
+          "mock_doe_refresh-2",
+          "mock_doe_refresh-3"
+        ],
+        "sample": {
+          "id": "mock_doe_refresh-1",
+          "title": "T03 fixture refresh-1",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "mock_doe",
+            "dataStatus": "mock",
+            "sourceUrl": "https://t03-links.invalid/refresh-1",
+            "updatedAt": "2025-01-01T00:00:00.000Z",
+            "fetchedAt": "2026-11-29T08:18:12.585Z",
+            "attribution": "DEMO / MOCK (mock_doe)",
+            "linkStatus": "unknown",
+            "ageDays": 697
+          },
+          "money": {
+            "basis": "none"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sources/mock_doe/refresh",
+      "status": 202,
+      "ms": 10.49
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true&catalogue=sqlite&q=T03+fixture+refresh-&limit=100",
+      "status": 200,
+      "ms": 361.24,
+      "totalHeader": "3",
+      "response": {
+        "totalCount": 3,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "sourceWarnings": [
+          "mock_doe"
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "mock_doe_refresh-1",
+          "mock_doe_refresh-2",
+          "mock_doe_refresh-3"
+        ],
+        "sample": {
+          "id": "mock_doe_refresh-1",
+          "title": "T03 fixture refresh-1",
+          "category": "job_part",
+          "district": "บางนา",
+          "precision": "city",
+          "provenance": {
+            "provider": "mock_doe",
+            "dataStatus": "mock",
+            "sourceUrl": "https://t03-links.invalid/refresh-1",
+            "updatedAt": "2025-01-01T00:00:00.000Z",
+            "fetchedAt": "2026-11-29T08:18:12.585Z",
+            "attribution": "DEMO / MOCK (mock_doe)",
+            "linkStatus": "unknown",
+            "ageDays": 697
+          },
+          "money": {
+            "basis": "none"
+          },
+          "conditions": [],
+          "suspicious": false,
+          "suspiciousReasons": []
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/sources",
+      "status": 200,
+      "ms": 9.03,
+      "response": {
+        "provider": "mock_doe",
+        "name": "ระบบประกาศงานภาครัฐ (จำลอง แทน API กรมการจัดหางาน)",
+        "kind": "Mock adapter รอต่อ API จริง",
+        "direction": "static",
+        "attribution": "DEMO / MOCK (mock_doe)",
+        "state": "failed",
+        "itemCount": 4,
+        "lastFetchedAt": "2026-11-29T08:18:12.585Z",
+        "error": "จำนวนประกาศที่หายตั้งแต่ 50% คงข้อมูลจากรอบล่าสุด"
+      }
+    },
+    {
+      "event": "refresh state",
+      "lastGoodStats": {
+        "new": 0,
+        "changed": 0,
+        "unchanged": 3,
+        "missing": 1
+      },
+      "missing": {
+        "id": "mock_doe_refresh-0",
+        "status": "needs_review",
+        "reviewReason": "missing",
+        "version": 1,
+        "moneyMin": null,
+        "linkStatus": "unknown",
+        "hasLinkCheckedAt": false,
+        "hiddenByReports": 0
+      },
+      "invalid": {
+        "state": "failed",
+        "error": "อ่านไฟล์ DEMO / MOCK ไม่สำเร็จ หรือไฟล์ไม่ใช่ JSON"
+      },
+      "empty": {
+        "state": "failed",
+        "error": "จำนวนประกาศที่หายตั้งแต่ 50% คงข้อมูลจากรอบล่าสุด"
+      },
+      "unchangedRun": true
+    },
+    {
+      "method": "POST",
+      "path": "/v1/integrations/opportunities/batch",
+      "status": 200,
+      "ms": 15.76,
+      "response": {
+        "accepted": 2,
+        "rejected": [],
+        "merged": []
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?catalogue=sqlite&group=job&q=T03+fixture+location+precision&dataMode=real&radiusKm=1&includeDistrictPins=true&lat=13.712&lng=100.607",
+      "status": 200,
+      "ms": 383.92,
+      "totalHeader": "1",
+      "response": {
+        "totalCount": 1,
+        "hiddenSuspicious": 0,
+        "districtPins": [],
+        "sourceWarnings": [
+          "mock_doe"
+        ],
+        "hasMoreMapLocations": false,
+        "ids": [
+          "t03_a_precision-city"
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?catalogue=sqlite&group=job&q=T03+fixture+location+precision&dataMode=real&radiusKm=1&includeDistrictPins=true&lat=13.667&lng=100.607",
+      "status": 200,
+      "ms": 371.85,
+      "totalHeader": "2",
+      "response": {
+        "pins": [],
+        "items": [
+          {
+            "id": "t03_a_precision-exact",
+            "title": "T03 fixture location precision",
+            "category": "job_part",
+            "district": "บางนา",
+            "precision": "exact",
+            "coordinateSource": "database",
+            "provenance": {
+              "provider": "t03_a",
+              "dataStatus": "live",
+              "sourceUrl": "https://t03-links.invalid/precision-exact",
+              "updatedAt": "2026-11-29T08:18:13.854Z",
+              "fetchedAt": "2026-11-29T08:18:13.854Z",
+              "attribution": "T03 synthetic fixture",
+              "linkStatus": "unknown",
+              "ageDays": 0
+            },
+            "money": {
+              "basis": "none"
+            },
+            "conditions": [],
+            "suspicious": false,
+            "suspiciousReasons": []
+          },
+          {
+            "id": "t03_a_precision-city",
+            "title": "T03 fixture location precision",
+            "category": "job_part",
+            "district": "บางนา",
+            "precision": "city",
+            "provenance": {
+              "provider": "t03_a",
+              "dataStatus": "live",
+              "sourceUrl": "https://t03-links.invalid/precision-city",
+              "updatedAt": "2026-11-29T08:18:13.854Z",
+              "fetchedAt": "2026-11-29T08:18:13.854Z",
+              "attribution": "T03 synthetic fixture",
+              "linkStatus": "unknown",
+              "ageDays": 0
+            },
+            "money": {
+              "basis": "none"
+            },
+            "conditions": [],
+            "suspicious": false,
+            "suspiciousReasons": []
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=all&includeDistrictPins=true&catalogue=sqlite&limit=100",
+      "status": 200,
+      "ms": 357.75,
+      "totalHeader": "75",
+      "response": {
+        "totalCount": 75,
+        "pins": [
+          {
+            "district": "บางนา",
+            "lat": 13.66609,
+            "lng": 100.61909,
+            "count": 60
+          }
+        ],
+        "exact": [
+          {
+            "id": "t03_a_precision-exact",
+            "title": "T03 fixture location precision",
+            "category": "job_part",
+            "district": "บางนา",
+            "precision": "exact",
+            "coordinateSource": "database",
+            "provenance": {
+              "provider": "t03_a",
+              "dataStatus": "live",
+              "sourceUrl": "https://t03-links.invalid/precision-exact",
+              "updatedAt": "2026-11-29T08:18:13.854Z",
+              "fetchedAt": "2026-11-29T08:18:13.854Z",
+              "attribution": "T03 synthetic fixture",
+              "linkStatus": "unknown",
+              "ageDays": 0
+            },
+            "money": {
+              "basis": "none"
+            },
+            "conditions": [],
+            "suspicious": false,
+            "suspiciousReasons": []
+          }
+        ]
+      }
+    },
+    {
+      "event": "reference unchanged at end",
+      "originalSha256": "4ab15532574424ea9741dafc765da1b7a57a377ae5c1784f8be1ffaa70df7e1d",
+      "finalSha256": "4ab15532574424ea9741dafc765da1b7a57a377ae5c1784f8be1ffaa70df7e1d"
+    }
+  ]
+}

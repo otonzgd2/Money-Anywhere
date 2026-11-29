@@ -1,0 +1,16 @@
+{
+  "command": "GET /v1/opportunities with synthetic X-Device-Id",
+  "url": "/v1/opportunities?area=bangkok&districtCode=1047&district=%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B8%B2&group=job&dataMode=mock&includeDistrictPins=true",
+  "status": 200,
+  "totalCount": 60,
+  "districtPins": [
+    {
+      "district": "บางนา",
+      "lat": 13.66609,
+      "lng": 100.61909,
+      "count": 60
+    }
+  ],
+  "firstItem": "mock_bangkok_catalogue_d20-job_full-01",
+  "firstItemDataStatus": "mock"
+}

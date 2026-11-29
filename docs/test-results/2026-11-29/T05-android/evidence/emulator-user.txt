@@ -1,0 +1,19 @@
+adb shell pm create-user --ephemeral MA-QA-T05
+Success: created user id 10
+exit=0
+adb shell am start-user -w 10
+Success: user started
+exit=0
+adb shell am switch-user 10
+exit=0
+adb shell am get-current-user
+10
+adb reverse tcp:18755 tcp:18755
+18755
+exit=0
+host-15 tcp:8080 tcp:8082
+host-15 tcp:18755 tcp:18755
+
+TalkBack package for test user
+package:com.google.android.marvin.talkbackoverlay
+package:com.google.android.marvin.talkback

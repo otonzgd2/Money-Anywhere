@@ -1,0 +1,8 @@
+Analyzing app...
+
+  error - Undefined name 'ideaId'. Try correcting the name to one that is defined, or defining the name - lib\common.dart:374:13 - undefined_identifier
+  error - Undefined name 'ideaId'. Try correcting the name to one that is defined, or defining the name - lib\common.dart:375:24 - undefined_identifier
+  error - The named parameter 'ideaId' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'ideaId' - lib\income_idea_screen.dart:71:49 - undefined_named_parameter
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\income_idea_screen.dart:114:11 - curly_braces_in_flow_control_structures
+
+4 issues found. (ran in 8.3s)

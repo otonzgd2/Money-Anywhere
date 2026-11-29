@@ -1,0 +1,24 @@
+adb shell am force-stop --user 12 com.moneyanywhere.money_anywhere.qa_dev1129
+exit=0
+adb shell am switch-user 0
+exit=0
+adb shell pm remove-user 12
+Error: couldn't remove user id 12
+exit=1
+adb reverse --remove tcp:18763
+exit=0
+adb shell rm -f /data/local/tmp/ma-dev1129-hierarchy.xml
+exit=0
+0
+Users:
+	UserInfo{0:Owner:4c13} running
+	UserInfo{12:MA-DEV1129:2510} running
+host-15 tcp:8080 tcp:8082
+
+Physical size: 1080x2400
+Physical density: 420
+package:/data/app/~~MzJbBU1xWAZYjI49ZVAv6g==/com.moneyanywhere.money_anywhere-u_80xBhpNAu5Si-QSMQrLA==/base.apk
+Final users and current user
+Users:
+	UserInfo{0:Owner:4c13} running
+0

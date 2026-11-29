@@ -1,0 +1,2 @@
+node docs/test-results/2026-11-29/dev-remediation/replay-t03.cjs
+exit=0

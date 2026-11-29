@@ -1,0 +1,6 @@
+flutter build apk --debug --no-pub --dart-define=API_BASE_URL=http://127.0.0.1:18763 --dart-define=WIFI_API_BASE_URL=http://127.0.0.1:18763
+exit=0
+
+Algorithm : SHA256
+Hash      : 61D9551D19A74DDD17B35E51C834FF1796180C222D504A035646A7D9DF4B7CAA
+Path      : D:\ma-dev1129-32680\app\build\app\outputs\flutter-apk\app-debug.apk

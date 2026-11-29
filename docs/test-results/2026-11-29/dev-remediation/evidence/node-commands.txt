@@ -1,0 +1,8 @@
+node contracts/test-contract.js
+exit=1
+node contracts/test-thang-rot-guard.js
+exit=1
+node contracts/test-thang-rot-manual.js
+exit=0
+npm --prefix contracts run validate
+exit=0

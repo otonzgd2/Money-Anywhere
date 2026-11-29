@@ -1,0 +1,15 @@
+adb shell wm size 900x2000
+exit=0
+Physical size: 1080x2400
+Override size: 900x2000
+Physical density: 420
+system font_scale for user 10
+1.0
+user setup flag before
+0
+adb shell settings --user 10 put secure user_setup_complete 1
+exit=0
+restore stock keyboard in user 10 before accessibility test
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME selected for user #10
+Input method local.maqat05.ime/.InputService: now disabled for user #10
+null

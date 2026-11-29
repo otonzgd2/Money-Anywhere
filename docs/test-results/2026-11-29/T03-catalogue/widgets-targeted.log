@@ -1,0 +1,25 @@
+$ flutter --suppress-analytics --no-version-check test --no-pub --concurrency=1 --reporter expanded --name 'AC-06 unions|AC-07 the list|map skips later|map combines demo|AC-08 opens an ID' test/thang_rot_flow_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T03-catalogue/runtime-widgets-54f89260-3f73-4b04-80d5-08286d1003e3/test/thang_rot_flow_test.dart
+00:00 +0: AC-06 unions category pages and retains filters after detail
+00:02 +1: AC-07 the list and a database pin open the same opportunity ID
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:03 +2: map skips later pages without pins and list can still load them
+00:03 +3: map combines demo district counts and opens the scoped list
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:03 +4: AC-08 opens an ID with district context and handles missing IDs
+00:04 +5: All tests passed!
+Process exit code 0

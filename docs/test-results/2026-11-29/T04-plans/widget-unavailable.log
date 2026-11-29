@@ -1,0 +1,5 @@
+﻿Command: flutter --no-version-check test --no-pub --reporter expanded --plain-name disables an unavailable source test/t04_unavailable_source_test.dart
+00:00 +0: loading D:/LPS/AWS/Money-Anywhere/docs/test-results/2026-11-29/T04-plans/.t04-widget-a856b84c5f1143ef97c37bbae8546856/test/t04_unavailable_source_test.dart
+00:00 +0: disables an unavailable source
+00:01 +1: All tests passed!
+Exit code: 0

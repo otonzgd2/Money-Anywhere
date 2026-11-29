@@ -1,0 +1,165 @@
+{
+  "layout": 2,
+  "appMode": "demo",
+  "devices": [
+    {
+      "scope": "main-state-1",
+      "skills": [
+        "ทำขนม/เบเกอรี่"
+      ],
+      "factKeys": [
+        "ageBand",
+        "nationality",
+        "registryDistrict",
+        "govPension",
+        "oldAgeGets"
+      ],
+      "largeText": true,
+      "conversationCount": 2,
+      "tasks": [
+        {
+          "id": "t10",
+          "title": "เบี้ยยังชีพผู้สูงอายุ",
+          "moneyId": "old_age",
+          "totalSteps": 4,
+          "doneCount": 1,
+          "status": "active"
+        },
+        {
+          "id": "t16",
+          "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+          "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+          "totalSteps": 4,
+          "doneCount": 1,
+          "status": "active"
+        },
+        {
+          "id": "t18",
+          "title": "เจ้าหน้าที่บริการลูกค้า · เขตบางนา",
+          "opportunityId": "mock_bangkok_catalogue_d20-job_full-02",
+          "districtCode": "1047",
+          "totalSteps": 4,
+          "doneCount": 0,
+          "status": "active"
+        }
+      ],
+      "events": [
+        {
+          "taskId": "t10",
+          "type": "complete_step",
+          "at": "2026-11-29T07:04:11.726Z"
+        },
+        {
+          "taskId": "t16",
+          "type": "complete_step",
+          "at": "2026-11-29T07:06:17.223Z"
+        }
+      ]
+    },
+    {
+      "scope": "gov-prefill-chat-state-2",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "gov-prefill-selection-state-3",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "dmytax-state-4",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "main-state-5",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [
+        {
+          "id": "t2",
+          "title": "สอบถามเบี้ยยังชีพผู้สูงอายุ · เขตปทุมวัน",
+          "opportunityId": "mock_bangkok_catalogue_d27-welfare-01",
+          "districtCode": "1007",
+          "totalSteps": 4,
+          "doneCount": 1,
+          "status": "active"
+        }
+      ],
+      "events": [
+        {
+          "taskId": "t2",
+          "type": "complete_step",
+          "at": "2026-11-29T07:18:13.321Z"
+        }
+      ]
+    },
+    {
+      "scope": "thang-rot-onboarding-state-6",
+      "skills": [],
+      "factKeys": [
+        "govPension",
+        "oldAgeGets",
+        "work",
+        "wage",
+        "hasUnpaid",
+        "kidUnder6",
+        "welfareCard"
+      ],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "main-state-7",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "gov-prefill-chat-state-8",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "gov-prefill-selection-state-9",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    },
+    {
+      "scope": "dmytax-state-10",
+      "skills": [],
+      "factKeys": [],
+      "largeText": false,
+      "conversationCount": 0,
+      "tasks": [],
+      "events": []
+    }
+  ]
+}

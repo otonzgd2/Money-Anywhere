@@ -1,0 +1,20 @@
+Copied and installed APK metadata
+
+Algorithm : SHA256
+Hash      : ACDBD013CA9F7ECA3026420497964EBF14A9C41AB475779FC81608A22C8B9479
+Path      : D:\LPS\AWS\Money-Anywhere\docs\test-results\2026-11-29\T05-android\apk\app-debug.apk
+
+
+
+package: name='com.moneyanywhere.money_anywhere.qa_t05' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'24'
+targetSdkVersion:'36'
+application-label:'ทางรอด'
+launchable-activity: name='com.moneyanywhere.money_anywhere.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+adb install --user 10 <APK>
+Performing Streamed Install
+Success
+exit=0
+package:com.moneyanywhere.money_anywhere.qa_t05
+QA package installed for owner query

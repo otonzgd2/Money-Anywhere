@@ -1,0 +1,15 @@
+adb install --user 10 <QA keyboard>
+Performing Incremental Install
+Performing Streamed Install
+Success
+exit=0
+adb shell ime enable --user 10 local.maqat05.ime/.InputService
+Input method local.maqat05.ime/.InputService: now enabled for user #10
+exit=0
+adb shell ime set --user 10 local.maqat05.ime/.InputService
+Input method local.maqat05.ime/.InputService selected for user #10
+exit=0
+adb shell wm dismiss-keyguard
+exit=0
+
+  mCurrentFocus=Window{c4e0ae u0 NotificationShade}

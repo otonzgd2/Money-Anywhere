@@ -1,0 +1,14 @@
+Recovery after display artefact and dump exit 137
+		total        used        free      shared     buffers
+Mem:             3912        3773         138          13           8
+-/+ buffers/cache:           3764         147
+Swap:            2934        2574         359
+Users:
+	UserInfo{0:Owner:4c13} running
+	UserInfo{10:MA-QA-T05:2550}
+	UserInfo{11:MA-QA-T05-demo:2510} running
+remove only the completed QA user 10 if still listed
+Success: removed user
+exit=0
+Physical size: 1080x2400
+Override size: 900x2000

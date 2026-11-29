@@ -1,0 +1,140 @@
+Staged tree: 83f027241f66d12ca56fb4a8715943bb18d95436
+flutter pub get --offline
+Resolving dependencies...
+Downloading packages...
+Got dependencies!
+exit=0
+flutter test --no-pub --reporter expanded
+00:00 +0: loading <staged-app>/test/api_settings_test.dart
+00:00 +0: <staged-app>/test/api_settings_test.dart: keeps a manually selected URL and device identity across starts
+00:00 +1: <staged-app>/test/api_settings_test.dart: cleared onboarding choices stay empty when a write was interrupted
+00:00 +2: <staged-app>/test/api_settings_test.dart: uses the last Wi-Fi default when a later build supplies no default
+00:00 +3: <staged-app>/test/api_settings_test.dart: maps a stalled response body to a retryable network failure
+00:03 +4: <staged-app>/test/chat_opportunity_links_test.dart: opens the source and detail from the matching result
+00:05 +5: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +6: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +7: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +8: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:05 +9: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:06 +10: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:06 +11: <staged-app>/test/home_demo_chat_test.dart: Home DEMO keeps the draft on cancel and sends it exactly once after consent at 320×640
+00:06 +12: <staged-app>/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +13: <staged-app>/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +14: <staged-app>/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +15: <staged-app>/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:07 +16: <staged-app>/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:08 +17: <staged-app>/test/plan_info_test.dart: AC-10 opens saved plans for all ten categories and applies four layouts
+00:08 +18: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +19: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +20: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +21: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:08 +22: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:09 +23: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:09 +24: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:10 +25: <staged-app>/test/profile_overview_test.dart: connected accounts opens the demo previews and a fresh chat per selection
+00:10 +26: <staged-app>/test/task_contact_test.dart: job details opens the DEMO form for a missing URL
+00:10 +27: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +28: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +29: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +30: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +31: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +32: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +33: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:10 +34: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:11 +35: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:11 +36: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:11 +37: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:11 +38: <staged-app>/test/home_demo_chat_test.dart: demo chat opens its saved plan only after a successful confirmation (true)
+00:11 +39: <staged-app>/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +40: <staged-app>/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +41: <staged-app>/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:11 +42: <staged-app>/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:12 +43: <staged-app>/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:12 +44: <staged-app>/test/profile_overview_test.dart: AC-18 edits all manual fields without loading a persona and retries a partial save
+00:12 +45: <staged-app>/test/shell_test.dart: บัญชี tab shows delete-all and large text
+00:12 +46: <staged-app>/test/profile_overview_test.dart: AC-19 uses the confirmed ThaID result for both screens
+00:13 +47: <staged-app>/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:13 +48: <staged-app>/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:14 +49: <staged-app>/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:14 +50: <staged-app>/test/thang_rot_flow_test.dart: AC-02 connects four bundled sources in order and does not show them again
+00:14 +51: <staged-app>/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:14 +52: <staged-app>/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:14 +53: <staged-app>/test/profile_overview_test.dart: AC-21 shows missing claims and restores the manual fields after disconnect
+00:14 +54: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:14 +55: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:14 +56: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:14 +57: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:14 +58: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:14 +59: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:14 +60: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:15 +61: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:15 +62: <staged-app>/test/thang_rot_flow_test.dart: AC-03 resumes the undecided source and skip remaining keeps selections
+00:15 +63: <staged-app>/test/profile_overview_test.dart: renders selected demo sources only: ThaID, ประกันสังคม (5)
+00:15 +64: <staged-app>/test/thang_rot_flow_test.dart: AC-03 skipping everything loads only the primary assessment
+00:15 +65: <staged-app>/test/thang_rot_flow_test.dart: AC-03 skipping everything loads only the primary assessment
+00:15 +66: <staged-app>/test/thang_rot_flow_test.dart: AC-03 skipping everything loads only the primary assessment
+00:15 +67: <staged-app>/test/thang_rot_flow_test.dart: AC-03 skipping everything loads only the primary assessment
+00:15 +68: <staged-app>/test/thang_rot_flow_test.dart: AC-03 skipping everything loads only the primary assessment
+00:15 +69: <staged-app>/test/profile_overview_test.dart: renders selected demo sources only: ทางรัฐ, D-MyTax (10)
+00:15 +70: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +71: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +72: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +73: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +74: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +75: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +76: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +77: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +78: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +79: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +80: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +81: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +82: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +83: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +84: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +85: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +86: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +87: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +88: <staged-app>/test/thang_rot_flow_test.dart: connection error can be retried, and back preserves choices
+00:15 +89: <staged-app>/test/profile_overview_test.dart: keeps an unsaved profile until the user confirms leaving
+00:15 +90: <staged-app>/test/profile_overview_test.dart: keeps an unsaved profile until the user confirms leaving
+00:16 +91: <staged-app>/test/profile_overview_test.dart: keeps an unsaved profile until the user confirms leaving
+00:16 +92: <staged-app>/test/thang_rot_flow_test.dart: AC-04 unavailable config leaves onboarding pending and user mode can retry assessment
+00:16 +93: <staged-app>/test/thang_rot_flow_test.dart: AC-04 unavailable config leaves onboarding pending and user mode can retry assessment
+00:16 +94: <staged-app>/test/thang_rot_flow_test.dart: AC-06 unions category pages and retains filters after detail
+00:17 +95: <staged-app>/test/thang_rot_flow_test.dart: profile district and skills are applied to the initial jobs view
+00:18 +96: <staged-app>/test/thang_rot_flow_test.dart: empty profile starts with all districts and skill sort off
+00:18 +97: <staged-app>/test/thang_rot_flow_test.dart: unknown district profile starts with all districts and skill sort off
+00:18 +98: <staged-app>/test/thang_rot_flow_test.dart: missing profile starts with all districts and skill sort off
+00:18 +99: <staged-app>/test/thang_rot_flow_test.dart: unavailable profile starts with all districts and skill sort off
+00:18 +100: <staged-app>/test/thang_rot_flow_test.dart: the first query uses the verified ThaID district from the profile overview
+00:19 +101: <staged-app>/test/thang_rot_flow_test.dart: a delayed profile respects explicit all districts and skill sort off
+00:19 +102: <staged-app>/test/thang_rot_flow_test.dart: the newest profile and search win when earlier responses finish last
+00:19 +103: <staged-app>/test/thang_rot_flow_test.dart: saving a profile updates only filters still following the profile
+00:21 +104: <staged-app>/test/thang_rot_flow_test.dart: AC-07 only in-range exact database coordinates qualify and legacy district names resolve
+00:21 +105: <staged-app>/test/thang_rot_flow_test.dart: AC-07 the list and a database pin open the same opportunity ID
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:21 +106: <staged-app>/test/thang_rot_flow_test.dart: map skips later pages without pins and list can still load them
+00:21 +107: <staged-app>/test/thang_rot_flow_test.dart: map combines demo district counts and opens the scoped list
+  [1m[flutter_map][0m
+    We want to help keep OpenStreetMap available for everyone. Our examples
+    and demo app use the public tile servers, but they are NOT free to use by
+    everyone! Please review whether the OpenStreetMap tile servers are suitable
+    for your project.
+    See:
+      * https://operations.osmfoundation.org/policies/tiles (OSM Tile Usage Policy)
+      * https://docs.fleaflet.dev/osm-warn for more information about this warning
+00:21 +108: <staged-app>/test/thang_rot_flow_test.dart: AC-08 opens an ID with district context and handles missing IDs
+00:22 +109: <staged-app>/test/thang_rot_flow_test.dart: AC-09 saves once, reflects backend on reopen and permits retry after failure
+00:22 +110: All tests passed!
+exit=0
+flutter analyze --no-pub
+Analyzing app...
+No issues found! (ran in 2.2s)
+exit=0
