@@ -1,0 +1,1136 @@
+{
+  "server": "http://172.17.40.29:8080",
+  "health": {
+    "version": "0.17.0",
+    "commit": "unknown",
+    "ai": {
+      "provider": "rules",
+      "agent": "rules"
+    }
+  },
+  "checks": [
+    {
+      "issue": "T02-10",
+      "label": "After-work shift",
+      "status": "PASS"
+    },
+    {
+      "issue": "T02-14",
+      "label": "Empty results and explicit widening",
+      "status": "PASS"
+    },
+    {
+      "issue": "T02-13",
+      "label": "P05 after P04 and in new conversation",
+      "status": "PASS"
+    },
+    {
+      "issue": "T02-15",
+      "label": "Scam warning in rules fallback",
+      "status": "PASS"
+    },
+    {
+      "issue": "T04-ISSUE-01",
+      "label": "Goal arithmetic and explanation",
+      "status": "PASS"
+    },
+    {
+      "issue": "T05-10",
+      "label": "Ideas and a persisted idempotent task",
+      "status": "PASS"
+    }
+  ],
+  "calls": [
+    {
+      "label": "LAN health",
+      "method": "GET",
+      "path": "/v1/health",
+      "status": 200,
+      "requestId": "caa9f3ec-144a-459d-88de-b5fbc1c3f47e",
+      "response": {
+        "commit": "unknown",
+        "version": "0.17.0",
+        "ai": {
+          "provider": "rules",
+          "agent": "rules"
+        },
+        "status": "ok"
+      }
+    },
+    {
+      "label": "LAN config",
+      "method": "GET",
+      "path": "/v1/app-config",
+      "status": 200,
+      "requestId": "38716dc8-cc8b-4ddf-8d66-265c9ee0a81d",
+      "response": {
+        "mode": "demo",
+        "featureFlags": {
+          "moneyMap": true,
+          "aiChat": true,
+          "aiAssistant": true,
+          "liveSources": true,
+          "govConnected": false,
+          "demo": true
+        }
+      }
+    },
+    {
+      "label": "jobs notice",
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "requestId": "10159f08-0034-4f8a-8aab-1429cb2b06bc",
+      "response": {
+        "version": "1.0-draft",
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          }
+        ]
+      }
+    },
+    {
+      "label": "jobs consent",
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "status": 201,
+      "requestId": "ef19ade4-27ee-4b9f-8bab-1acb27e37990",
+      "input": {
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "purposes": {
+          "core": true,
+          "ai": true
+        }
+      },
+      "response": {
+        "id": "c1",
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false
+        }
+      }
+    },
+    {
+      "label": "jobs profile",
+      "method": "PUT",
+      "path": "/v1/me/profile",
+      "status": 200,
+      "requestId": "861428d5-9030-4278-ab2c-424b563d876b",
+      "input": {
+        "skills": [
+          "ทำอาหาร"
+        ],
+        "hoursPerWeek": "ไม่เกิน 10"
+      },
+      "response": {}
+    },
+    {
+      "label": "jobs new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "8a7a41ba-46db-4268-9cdc-788591518423",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step3"
+        },
+        "conversationId": "conv2"
+      }
+    },
+    {
+      "label": "jobs P04",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv2/messages",
+      "status": 200,
+      "requestId": "af0543bd-efee-4a6b-bef6-694195b1d7be",
+      "input": {
+        "text": "ช่วยหางานที่ใช้ทักษะทำอาหาร ทำได้หลังเลิกงานในบางนา"
+      },
+      "response": {
+        "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตบางนา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ กรุณาตรวจเวลาทำงานกับผู้ประกาศก่อนสมัคร\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+        "quickReplies": [
+          "ดูงานอื่น",
+          "วางแผนหาเงินเพิ่ม",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "jobSearch": {
+          "district": "บางนา",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "shift": "evening",
+          "excluded": 0,
+          "resultCount": 2
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_full-17",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          }
+        ]
+      }
+    },
+    {
+      "label": "jobs more 0",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv2/messages",
+      "status": 200,
+      "requestId": "5a80213a-70a5-44a2-895a-bf872a72ea2b",
+      "input": {
+        "text": "ดูงานอื่น"
+      },
+      "response": {
+        "reply": "ยังไม่พบงานอื่นตามเงื่อนไขที่เลือก (เขต บางนา · ทักษะ ทำอาหาร · ช่วงเย็น / หลังเลิกงาน) ค่ะ",
+        "quickReplies": [
+          "ค้นทั้งกรุงเทพฯ",
+          "ไม่จำกัดทักษะ",
+          "ดูงานทำจากบ้าน"
+        ],
+        "jobSearch": {
+          "district": "บางนา",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "shift": "evening",
+          "excluded": 2,
+          "resultCount": 0
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "label": "jobs widen",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv2/messages",
+      "status": 200,
+      "requestId": "845f1bf8-dd6f-4c30-8cb4-c974261ca407",
+      "input": {
+        "text": "ค้นทั้งกรุงเทพฯ"
+      },
+      "response": {
+        "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตคลองสาน (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตคลองสามวา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n3. พนักงานเตรียมอาหาร · เขตคลองเตย (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n4. พนักงานเตรียมอาหาร · เขตคันนายาว (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n5. พนักงานเตรียมอาหาร · เขตจตุจักร (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ กรุณาตรวจเวลาทำงานกับผู้ประกาศก่อนสมัคร\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+        "quickReplies": [
+          "ดูงานอื่น",
+          "วางแผนหาเงินเพิ่ม",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "jobSearch": {
+          "skill": "ทำอาหาร",
+          "shift": "evening",
+          "excluded": 0,
+          "resultCount": 5
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d01-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตคลองสาน",
+            "district": "คลองสาน",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d02-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตคลองสามวา",
+            "district": "คลองสามวา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d03-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตคลองเตย",
+            "district": "คลองเตย",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          }
+        ]
+      }
+    },
+    {
+      "label": "jobs new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "cd79a666-02c9-4511-9f6f-8785f6b7a979",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step10"
+        },
+        "conversationId": "conv9"
+      }
+    },
+    {
+      "label": "jobs P04 seed",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv9/messages",
+      "status": 200,
+      "requestId": "5a2b7b3c-5c21-40f6-a524-505f3f48a33f",
+      "input": {
+        "text": "ช่วยหางานที่ใช้ทักษะทำอาหาร ทำได้หลังเลิกงานในบางนา"
+      },
+      "response": {
+        "reply": "งานใกล้คุณ:\n1. พนักงานเตรียมอาหาร · เขตบางนา (14000-17500 บาท/เดือน (สมมติ) ตามประกาศ)\n2. พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย) (14500-18000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ กรุณาตรวจเวลาทำงานกับผู้ประกาศก่อนสมัคร\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+        "quickReplies": [
+          "ดูงานอื่น",
+          "วางแผนหาเงินเพิ่ม",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "jobSearch": {
+          "district": "บางนา",
+          "districtSource": "text",
+          "skill": "ทำอาหาร",
+          "shift": "evening",
+          "excluded": 0,
+          "resultCount": 2
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_full-07",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-job_full-17",
+            "title": "พนักงานเตรียมอาหาร · เขตบางนา (รอบนัดหมาย)",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          }
+        ]
+      }
+    },
+    {
+      "label": "jobs P05 in same conversation",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv9/messages",
+      "status": 200,
+      "requestId": "880e0ee0-e8da-4018-867b-6e8bccd4e055",
+      "input": {
+        "text": "ขอหางานธุรการที่ทำได้ช่วงเช้าแถวคลองสาน"
+      },
+      "response": {
+        "reply": "งานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ กรุณาตรวจเวลาทำงานกับผู้ประกาศก่อนสมัคร\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+        "quickReplies": [
+          "ดูงานอื่น",
+          "วางแผนหาเงินเพิ่ม",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "jobSearch": {
+          "district": "คลองสาน",
+          "districtSource": "text",
+          "shift": "morning",
+          "jobType": "ธุรการ",
+          "excluded": 0,
+          "resultCount": 1
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d01-job_full-01",
+            "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน",
+            "district": "คลองสาน",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          }
+        ]
+      }
+    },
+    {
+      "label": "jobs new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "d5ee02ea-3e6b-4fe7-8ba3-c0c9e49da566",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step15"
+        },
+        "conversationId": "conv14"
+      }
+    },
+    {
+      "label": "jobs P05 fresh",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv14/messages",
+      "status": 200,
+      "requestId": "175a8958-232b-42e0-b208-5f35db5e2adf",
+      "input": {
+        "text": "ขอหางานธุรการที่ทำได้ช่วงเช้าแถวคลองสาน"
+      },
+      "response": {
+        "reply": "งานใกล้คุณ:\n1. เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน (15000-19000 บาท/เดือน (สมมติ) ตามประกาศ)\nบางประกาศไม่ระบุกะ กรุณาตรวจเวลาทำงานกับผู้ประกาศก่อนสมัคร\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+        "quickReplies": [
+          "ดูงานอื่น",
+          "วางแผนหาเงินเพิ่ม",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "jobSearch": {
+          "district": "คลองสาน",
+          "districtSource": "text",
+          "jobType": "ธุรการ",
+          "shift": "morning",
+          "excluded": 0,
+          "resultCount": 1
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        },
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d01-job_full-01",
+            "title": "เจ้าหน้าที่ธุรการสำนักงาน · เขตคลองสาน",
+            "district": "คลองสาน",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          }
+        ]
+      }
+    },
+    {
+      "label": "scam notice",
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "requestId": "6ac2d4f2-df8f-4ded-acb4-e166cd266b6c",
+      "response": {
+        "version": "1.0-draft",
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          }
+        ]
+      }
+    },
+    {
+      "label": "scam consent",
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "status": 201,
+      "requestId": "5dce8d21-f293-483c-bff8-eecc2ffbb9d2",
+      "input": {
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "purposes": {
+          "core": true,
+          "ai": true
+        }
+      },
+      "response": {
+        "id": "c1",
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false
+        }
+      }
+    },
+    {
+      "label": "scam new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "a935fe88-20de-4d51-8df6-80c60f427667",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step3"
+        },
+        "conversationId": "conv2"
+      }
+    },
+    {
+      "label": "scam deposit warning",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv2/messages",
+      "status": 200,
+      "requestId": "87d1abae-7d80-4690-82d4-8d1915647abe",
+      "input": {
+        "text": "งานขอค่ามัดจำ แล้วช่วยหางานอื่นแถวบางนา"
+      },
+      "response": {
+        "reply": "ระวังงานที่ขอค่ามัดจำหรือให้โอนเงินก่อนสมัครค่ะ ตรวจผู้ว่าจ้างผ่านช่องทางทางการก่อน แล้วเลือกดูงานอื่นได้ค่ะ\nงานใกล้คุณ:\n1. ออกแบบสื่อกิจกรรมชุมชน · เขตบางนา (1000-2400 บาท/ชิ้นงาน (สมมติ) ตามประกาศ)\n2. ถ่ายภาพสินค้าร้านขนาดเล็ก · เขตบางนา (1500-3200 บาท/ชิ้นงาน (สมมติ) ตามประกาศ)\n3. ตัดต่อวิดีโอแนะนำบริการ · เขตบางนา (1400-3200 บาท/ชิ้นงาน (สมมติ) ตามประกาศ)\n4. แปลเอกสารประชาสัมพันธ์ · เขตบางนา (650-1600 บาท/ชิ้นงาน (สมมติ) ตามประกาศ)\n5. จัดหน้าเอกสารประกอบอบรม · เขตบางนา (800-1800 บาท/ชิ้นงาน (สมมติ) ตามประกาศ)\nรายการที่มีป้าย DEMO / MOCK เป็นข้อมูลตัวอย่าง ไม่ใช่ประกาศจริง",
+        "quickReplies": [
+          "ดูงานอื่น",
+          "วางแผนหาเงินเพิ่ม",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "jobSearch": {
+          "district": "บางนา",
+          "districtSource": "text",
+          "excluded": 0,
+          "resultCount": 5
+        },
+        "aiStatus": "fallback_rules",
+        "guard": {
+          "kind": "scam",
+          "policyVersion": "2026-11-26.2"
+        },
+        "opportunityLinks": [
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-freelance-01",
+            "title": "ออกแบบสื่อกิจกรรมชุมชน · เขตบางนา",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-freelance-02",
+            "title": "ถ่ายภาพสินค้าร้านขนาดเล็ก · เขตบางนา",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          },
+          {
+            "opportunityId": "mock_bangkok_catalogue_d20-freelance-03",
+            "title": "ตัดต่อวิดีโอแนะนำบริการ · เขตบางนา",
+            "district": "บางนา",
+            "sourceStatus": "unknown",
+            "dataStatus": "mock"
+          }
+        ]
+      }
+    },
+    {
+      "label": "goal notice",
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "requestId": "8af7f622-02ae-4eb9-8046-25821cd3a03a",
+      "response": {
+        "version": "1.0-draft",
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          }
+        ]
+      }
+    },
+    {
+      "label": "goal consent",
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "status": 201,
+      "requestId": "f31f617d-b5d8-41d9-b6d2-255756037f67",
+      "input": {
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "purposes": {
+          "core": true,
+          "ai": true
+        }
+      },
+      "response": {
+        "id": "c1",
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false
+        }
+      }
+    },
+    {
+      "label": "goal profile",
+      "method": "PUT",
+      "path": "/v1/me/profile",
+      "status": 200,
+      "requestId": "93f3c761-080a-4596-915f-b61f4b0e649c",
+      "input": {
+        "skills": [
+          "ทำอาหาร"
+        ],
+        "hoursPerWeek": "ไม่เกิน 10"
+      },
+      "response": {}
+    },
+    {
+      "label": "goal goal 3000",
+      "method": "GET",
+      "path": "/v1/plans/goal?target=3000",
+      "status": 200,
+      "requestId": "5dfdde43-3898-4d34-8258-bb21657de565",
+      "response": {
+        "reach": "likely",
+        "total": [
+          3000,
+          7000
+        ],
+        "gap": 0,
+        "parts": [
+          {
+            "title": "รับทำอาหารกล่องสั่งล่วงหน้า",
+            "kind": "skill",
+            "net": [
+              3000,
+              7000
+            ],
+            "assumptions": [
+              "20 กล่อง/สัปดาห์",
+              "ราคาวัตถุดิบเป็นค่าสมมติ"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "goal new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "a3585508-546f-49d1-ae51-82064fb70855",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step3"
+        },
+        "conversationId": "conv2"
+      }
+    },
+    {
+      "label": "goal goal chat 3000",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv2/messages",
+      "status": 200,
+      "requestId": "51aded10-fa4f-4120-b25a-522c1219e8c0",
+      "input": {
+        "text": "อยากหาเงินเพิ่ม 3000 บาทต่อเดือน"
+      },
+      "response": {
+        "reply": "เป้า 3,000 บาท/เดือน วางแผนได้แบบนี้\n1. รับทำอาหารกล่องสั่งล่วงหน้า ประมาณ 3,000-7,000 บาท/เดือน (ประมาณการ, ตัวอย่าง DEMO) ตรงทักษะ: ทำอาหาร\nฐานประมาณการ 20 กล่อง/สัปดาห์ · ราคาวัตถุดิบเป็นค่าสมมติ\nรวมประมาณ 3,000-7,000 บาท/เดือน\nช่วงล่างถึงเป้าถ้าทำตามแผน\nไม่ใช่รายได้ที่รับประกัน ดูแผนเต็มได้ที่ หน้าแรก > แผนรายได้",
+        "quickReplies": [
+          "หางานใกล้บ้าน",
+          "เปลี่ยนเป้าหมาย",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "aiStatus": "guarded",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "label": "goal goal 5000",
+      "method": "GET",
+      "path": "/v1/plans/goal?target=5000",
+      "status": 200,
+      "requestId": "5a88fb70-617e-404d-9292-3c7a2793663d",
+      "response": {
+        "reach": "maybe",
+        "total": [
+          3000,
+          7000
+        ],
+        "gap": 2000,
+        "parts": [
+          {
+            "title": "รับทำอาหารกล่องสั่งล่วงหน้า",
+            "kind": "skill",
+            "net": [
+              3000,
+              7000
+            ],
+            "assumptions": [
+              "20 กล่อง/สัปดาห์",
+              "ราคาวัตถุดิบเป็นค่าสมมติ"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "goal new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "d8cd9e6e-fd29-4e8e-be21-159561a2f5ce",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step6"
+        },
+        "conversationId": "conv5"
+      }
+    },
+    {
+      "label": "goal goal chat 5000",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv5/messages",
+      "status": 200,
+      "requestId": "80326670-cd63-455a-ace8-9c0d88c1d331",
+      "input": {
+        "text": "อยากหาเงินเพิ่ม 5000 บาทต่อเดือน"
+      },
+      "response": {
+        "reply": "เป้า 5,000 บาท/เดือน วางแผนได้แบบนี้\n1. รับทำอาหารกล่องสั่งล่วงหน้า ประมาณ 3,000-7,000 บาท/เดือน (ประมาณการ, ตัวอย่าง DEMO) ตรงทักษะ: ทำอาหาร\nฐานประมาณการ 20 กล่อง/สัปดาห์ · ราคาวัตถุดิบเป็นค่าสมมติ\nรวมประมาณ 3,000-7,000 บาท/เดือน\nช่วงล่างยังขาดจากเป้า 2,000 บาท\nช่วงบนอาจถึงเป้า\nไม่ใช่รายได้ที่รับประกัน ดูแผนเต็มได้ที่ หน้าแรก > แผนรายได้",
+        "quickReplies": [
+          "หางานใกล้บ้าน",
+          "เปลี่ยนเป้าหมาย",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "aiStatus": "guarded",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "label": "goal goal 8000",
+      "method": "GET",
+      "path": "/v1/plans/goal?target=8000",
+      "status": 200,
+      "requestId": "dc3b04d8-a3a5-4f1a-b9d1-0c54952dd882",
+      "response": {
+        "reach": "short",
+        "total": [
+          3000,
+          7000
+        ],
+        "gap": 5000,
+        "parts": [
+          {
+            "title": "รับทำอาหารกล่องสั่งล่วงหน้า",
+            "kind": "skill",
+            "net": [
+              3000,
+              7000
+            ],
+            "assumptions": [
+              "20 กล่อง/สัปดาห์",
+              "ราคาวัตถุดิบเป็นค่าสมมติ"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "goal new chat",
+      "method": "POST",
+      "path": "/v1/ai/conversations",
+      "status": 201,
+      "requestId": "eec5eb1d-1d9d-4e1a-bff6-dd1c8aeb0f9f",
+      "input": {
+        "mode": "guided"
+      },
+      "response": {
+        "quickReplies": [
+          "เช็กสิทธิรับเงิน",
+          "วางแผนหาเงินเพิ่ม",
+          "ไม่แน่ใจ ข้ามข้อนี้"
+        ],
+        "step": {
+          "fact": "intent",
+          "question": "อยากเริ่มจากเช็กสิทธิรับเงิน หรือวางแผนหาเงินเพิ่ม?",
+          "options": [
+            "เช็กสิทธิรับเงิน",
+            "วางแผนหาเงินเพิ่ม"
+          ],
+          "type": "enum",
+          "id": "step9"
+        },
+        "conversationId": "conv8"
+      }
+    },
+    {
+      "label": "goal goal chat 8000",
+      "method": "POST",
+      "path": "/v1/ai/conversations/conv8/messages",
+      "status": 200,
+      "requestId": "5b9d3f2c-7bd7-4e19-a4ff-ccba24239e19",
+      "input": {
+        "text": "อยากหาเงินเพิ่ม 8000 บาทต่อเดือน"
+      },
+      "response": {
+        "reply": "เป้า 8,000 บาท/เดือน วางแผนได้แบบนี้\n1. รับทำอาหารกล่องสั่งล่วงหน้า ประมาณ 3,000-7,000 บาท/เดือน (ประมาณการ, ตัวอย่าง DEMO) ตรงทักษะ: ทำอาหาร\nฐานประมาณการ 20 กล่อง/สัปดาห์ · ราคาวัตถุดิบเป็นค่าสมมติ\nรวมประมาณ 3,000-7,000 บาท/เดือน\nช่วงล่างยังขาดจากเป้า 5,000 บาท\nไม่ใช่รายได้ที่รับประกัน ดูแผนเต็มได้ที่ หน้าแรก > แผนรายได้",
+        "quickReplies": [
+          "หางานใกล้บ้าน",
+          "เปลี่ยนเป้าหมาย",
+          "เช็กสิทธิรับเงิน"
+        ],
+        "aiStatus": "guarded",
+        "guard": {
+          "kind": "in_scope",
+          "policyVersion": "2026-11-26.2"
+        }
+      }
+    },
+    {
+      "label": "idea notice",
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "requestId": "9d1ea3e0-122a-4f3d-a899-848277b9a5dc",
+      "response": {
+        "version": "1.0-draft",
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          }
+        ]
+      }
+    },
+    {
+      "label": "idea consent",
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "status": 201,
+      "requestId": "c96f5eb5-08da-4918-b98b-99f7a561ac49",
+      "input": {
+        "noticeVersion": "1.0-draft",
+        "ageConfirmed": true,
+        "purposes": {
+          "core": true,
+          "ai": true
+        }
+      },
+      "response": {
+        "id": "c1",
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false
+        }
+      }
+    },
+    {
+      "label": "idea profile",
+      "method": "PUT",
+      "path": "/v1/me/profile",
+      "status": 200,
+      "requestId": "8a761c6b-56a0-4275-a8e7-98bee1f58ce9",
+      "input": {
+        "skills": [
+          "ทำอาหาร"
+        ],
+        "hoursPerWeek": "ไม่เกิน 10"
+      },
+      "response": {}
+    },
+    {
+      "label": "idea idea detail",
+      "method": "GET",
+      "path": "/v1/plans/ideas/idea_snack",
+      "status": 200,
+      "requestId": "a46a1425-5638-406d-88b1-42a375e5fb62",
+      "response": {
+        "id": "idea_snack",
+        "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+        "steps": [
+          "เลือกขนมหนึ่งเมนูและคำนวณต้นทุนต่อชิ้น รวมบรรจุภัณฑ์",
+          "ตรวจข้อกำหนดด้านอาหารและฉลากของช่องทางที่จะขาย",
+          "เปิดรับสั่งล่วงหน้าหรือคุยกับร้านฝากขายเพื่อลองล็อตเล็ก",
+          "จดรายรับ ต้นทุน และของเหลือก่อนวางแผนรอบถัดไป"
+        ]
+      }
+    },
+    {
+      "label": "idea save first",
+      "method": "POST",
+      "path": "/v1/tasks",
+      "status": 201,
+      "requestId": "5a8412e2-7b0c-4171-aad4-c99cefd50d26",
+      "input": {
+        "ideaId": "idea_snack"
+      },
+      "response": {
+        "id": "t2",
+        "ideaId": "idea_snack",
+        "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+        "steps": [
+          "เลือกขนมหนึ่งเมนูและคำนวณต้นทุนต่อชิ้น รวมบรรจุภัณฑ์",
+          "ตรวจข้อกำหนดด้านอาหารและฉลากของช่องทางที่จะขาย",
+          "เปิดรับสั่งล่วงหน้าหรือคุยกับร้านฝากขายเพื่อลองล็อตเล็ก",
+          "จดรายรับ ต้นทุน และของเหลือก่อนวางแผนรอบถัดไป"
+        ],
+        "doneCount": 0,
+        "status": "active"
+      }
+    },
+    {
+      "label": "idea save again",
+      "method": "POST",
+      "path": "/v1/tasks",
+      "status": 201,
+      "requestId": "588b8d48-87fd-4ed0-a176-ac3e406bfa20",
+      "input": {
+        "ideaId": "idea_snack"
+      },
+      "response": {
+        "id": "t2",
+        "ideaId": "idea_snack",
+        "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+        "steps": [
+          "เลือกขนมหนึ่งเมนูและคำนวณต้นทุนต่อชิ้น รวมบรรจุภัณฑ์",
+          "ตรวจข้อกำหนดด้านอาหารและฉลากของช่องทางที่จะขาย",
+          "เปิดรับสั่งล่วงหน้าหรือคุยกับร้านฝากขายเพื่อลองล็อตเล็ก",
+          "จดรายรับ ต้นทุน และของเหลือก่อนวางแผนรอบถัดไป"
+        ],
+        "doneCount": 0,
+        "status": "active"
+      }
+    },
+    {
+      "label": "idea list saved",
+      "method": "GET",
+      "path": "/v1/tasks",
+      "status": 200,
+      "requestId": "a9bd3954-d05d-4af4-853c-dba3b2a21499",
+      "response": {}
+    },
+    {
+      "label": "idea mark step",
+      "method": "POST",
+      "path": "/v1/tasks/t2/events",
+      "status": 201,
+      "requestId": "966b7bcf-4c48-4e75-b197-7faeb61d942f",
+      "input": {
+        "type": "complete_step"
+      },
+      "response": {
+        "id": "t2",
+        "ideaId": "idea_snack",
+        "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+        "steps": [
+          "เลือกขนมหนึ่งเมนูและคำนวณต้นทุนต่อชิ้น รวมบรรจุภัณฑ์",
+          "ตรวจข้อกำหนดด้านอาหารและฉลากของช่องทางที่จะขาย",
+          "เปิดรับสั่งล่วงหน้าหรือคุยกับร้านฝากขายเพื่อลองล็อตเล็ก",
+          "จดรายรับ ต้นทุน และของเหลือก่อนวางแผนรอบถัดไป"
+        ],
+        "doneCount": 1,
+        "status": "active"
+      }
+    },
+    {
+      "label": "idea read progress",
+      "method": "GET",
+      "path": "/v1/tasks/t2",
+      "status": 200,
+      "requestId": "88f726f5-c335-48a1-85e4-2d998d07b8cf",
+      "response": {
+        "id": "t2",
+        "ideaId": "idea_snack",
+        "title": "ทำขนมขายออนไลน์และฝากร้านในชุมชน",
+        "steps": [
+          "เลือกขนมหนึ่งเมนูและคำนวณต้นทุนต่อชิ้น รวมบรรจุภัณฑ์",
+          "ตรวจข้อกำหนดด้านอาหารและฉลากของช่องทางที่จะขาย",
+          "เปิดรับสั่งล่วงหน้าหรือคุยกับร้านฝากขายเพื่อลองล็อตเล็ก",
+          "จดรายรับ ต้นทุน และของเหลือก่อนวางแผนรอบถัดไป"
+        ],
+        "doneCount": 1,
+        "status": "active"
+      }
+    }
+  ]
+}

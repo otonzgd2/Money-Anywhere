@@ -1,0 +1,16 @@
+Performing Streamed Install
+adb.exe: failed to install app/build/app/outputs/flutter-apk/app-release.apk: cmd: Can't find service: package
+
+Performing Streamed Install
+adb.exe: failed to install app/build/app/outputs/flutter-apk/app-release.apk: 
+Exception occurred while executing 'install':
+java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.pm.PackageManagerInternal.freeStorage(java.lang.String, long, int)' on a null object reference
+	at com.android.server.StorageManagerService.allocateBytes(StorageManagerService.java:4274)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2311)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2389)
+	at com.android.server.pm.PackageI
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+54db5c9c8e082e775889729e59badf5428829db717a08b9b4f221002a158d69b  /data/app/~~1_C5RvjVx1TjYIsKI-lsWg==/com.moneyanywhere.money_anywhere-fxaJjA6FHK9dyIcycGCy4w==/base.apk

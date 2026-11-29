@@ -1,0 +1,50 @@
+{
+  "server": "http://172.17.40.29:8080",
+  "device": "android-1",
+  "mode": "goal",
+  "capture": [
+    {
+      "method": "GET",
+      "path": "/v1/me/profile",
+      "status": 200,
+      "requestId": "c522ae14-c874-4fd9-9a5d-688713c0f873",
+      "result": {
+        "skills": [
+          "ทำอาหาร",
+          "ทำขนม/เบเกอรี่"
+        ],
+        "incomeGoalPerMonth": 5000,
+        "hoursPerWeek": "10-20"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/me/profile",
+      "status": 200,
+      "requestId": "66bcf364-a141-4549-850e-a2ab042e59ab",
+      "result": {
+        "skills": [
+          "ทำอาหาร"
+        ],
+        "incomeGoalPerMonth": 5000,
+        "hoursPerWeek": "ไม่เกิน 10"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/plans/goal?target=5000",
+      "status": 200,
+      "requestId": "4b5f7b23-3b72-484b-86cc-39b472d23d67",
+      "result": {
+        "hoursPerWeek": 8,
+        "reach": "maybe",
+        "total": [
+          3000,
+          7000
+        ],
+        "gap": 2000,
+        "target": 5000
+      }
+    }
+  ]
+}

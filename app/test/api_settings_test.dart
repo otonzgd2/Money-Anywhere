@@ -13,6 +13,17 @@ void main() {
   );
   tearDown(() => directory.deleteSync(recursive: true));
 
+  test('uses the LAN server and Wi-Fi shortcut by default', () {
+    File('${directory.path}/money_anywhere_server').writeAsStringSync('');
+
+    final api = Api(storageDirectory: directory);
+    addTearDown(api.close);
+
+    expect(api.baseUrl, 'http://172.17.40.29:8080');
+    expect(api.wifiBaseUrl, api.baseUrl);
+  }, skip: const bool.hasEnvironment('API_BASE_URL') ||
+      const bool.hasEnvironment('WIFI_API_BASE_URL'));
+
   test('keeps a manually selected URL and device identity across starts', () {
     final first = Api(baseUrl: usbApiBaseUrl, storageDirectory: directory);
     addTearDown(first.close);

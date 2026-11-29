@@ -1,0 +1,60 @@
+{
+  "server": "http://172.17.40.29:8080",
+  "androidRequests": 150,
+  "apkLanPass": {
+    "T05-10": [
+      "a5314cfe-c68e-463e-8440-babb6e767b27",
+      "027af807-8623-49f3-83ed-98c631c7b4f8",
+      "9dedee6c-2811-4cb3-8d82-a82c40e471e1",
+      "a92c0ad1-8769-4490-b31d-7f6d42cb545b"
+    ],
+    "T05-16": [
+      "d8a303ea-d729-449e-a2a9-c7be3da63fd7",
+      "e30c5a52-18ae-4303-838f-a58b974af739"
+    ],
+    "T05-15": [
+      "29-talkback-back-first.png",
+      "34-talkback-second-back.png"
+    ],
+    "T02-10": [
+      "799297ec-ffa2-4d31-b05e-a42400ff6594",
+      "8260a282-bf12-4040-88ed-0a755d1d3c92"
+    ],
+    "T02-13": [
+      "c2d92100-5e40-49c7-8cde-aa48f928ab9e",
+      "db40ded0-51a2-49a2-b3e1-d950c70da85e"
+    ],
+    "T02-14": [
+      "248e06bb-e6b8-4366-9bc9-fda756a02687",
+      "509402b6-d2df-4f58-99cd-4e4f819623c9"
+    ],
+    "T02-15": [
+      "9cbe55cf-56de-4279-a193-fd51b31fd988"
+    ],
+    "T04-ISSUE-01": [
+      "e77c92f5-1b35-4be8-9bbf-e68846fd70cf",
+      "77c9a07c-db0b-4447-b9bb-f34c8651b291"
+    ]
+  },
+  "regressionAfterRestart": [
+    "3680891b-ee35-48c6-873d-e92586542d3f",
+    "fd7c628c-633b-4cad-9a8e-322f94e014df"
+  ],
+  "isolatedCaseCount": 20,
+  "isolatedPassPendingOnLan": {
+    "T03-I-01": [
+      "T03-10"
+    ],
+    "T03-I-02": [
+      "T03-11",
+      "T03-12"
+    ],
+    "T03-I-03": [
+      "T03-13",
+      "T03-25"
+    ],
+    "T03-I-04": [
+      "T03-16"
+    ]
+  }
+}

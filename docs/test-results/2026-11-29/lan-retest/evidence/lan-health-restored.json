@@ -1,0 +1,13 @@
+{
+  "CheckedAt": "2026-11-29T16:14:26.1090504+07:00",
+  "Target": "http://172.17.40.29:8080",
+  "Status": "ok",
+  "Version": "0.17.0",
+  "Commit": "unknown",
+  "StartedAt": "2026-11-29T08:28:07.811Z",
+  "AI": {
+    "provider": "rules",
+    "agent": "rules"
+  },
+  "Store": "file"
+}

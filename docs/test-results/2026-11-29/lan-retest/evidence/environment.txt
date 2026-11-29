@@ -1,0 +1,6 @@
+AVD MoneyAnywhere_LAN_QA_20261129; serial emulator-5562; process 27484
+QA emulator restarted with host GPU after SurfaceFlinger crashed in SwiftShader mode; process 1504
+QA emulator restarted using full Qt renderer in hidden mode; process 12092
+Restarted QA emulator with the original display dimensions and disabled GLDirectMem and shared-slot allocation; process 3992
+Fresh API 37 image could not complete stable startup because SurfaceFlinger aborted before app installation. Trying Android API 36 test image.
+Android API 36 QA emulator emulator-5562; process 3940

@@ -1,0 +1,95 @@
+{
+  "server": "http://172.17.40.29:8080",
+  "device": "android-1",
+  "mode": "skill",
+  "capture": [
+    {
+      "method": "GET",
+      "path": "/v1/me/profile",
+      "status": 404,
+      "requestId": "633625c6-c52f-4900-bad3-60b267ca9511",
+      "result": {
+        "code": "NOT_FOUND"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/privacy/notice",
+      "status": 200,
+      "requestId": "c72c11b3-1a88-43e0-9df6-e396373272ac",
+      "result": {
+        "version": "1.0-draft",
+        "purposes": [
+          {
+            "id": "core",
+            "required": true,
+            "title": "ใช้ข้อมูลโปรไฟล์เพื่อหาโอกาสให้คุณ",
+            "description": "จำเป็นต่อการบันทึกโปรไฟล์ ข้อมูลสถานการณ์ และแผนของฉัน"
+          },
+          {
+            "id": "location",
+            "required": false,
+            "title": "ใช้ตำแหน่งปัจจุบัน",
+            "description": "หาโอกาสใกล้ตัว ไม่เก็บประวัติการเดินทาง"
+          },
+          {
+            "id": "ai",
+            "required": false,
+            "title": "ส่งข้อมูลให้ AI ช่วยวิเคราะห์และจำสิ่งที่คุณบอก",
+            "description": "ส่งเฉพาะทักษะ พื้นที่ เป้าหมาย สถานการณ์ ไม่ส่งชื่อ ผู้ให้บริการอาจอยู่ต่างประเทศ ถอนแล้วบันทึกที่ AI จำไว้จะถูกลบ"
+          },
+          {
+            "id": "reminders",
+            "required": false,
+            "title": "แจ้งเตือนงานค้าง",
+            "description": "เตือนเมื่อมีขั้นที่ควรทำต่อ"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/me/consents",
+      "status": 201,
+      "requestId": "7ed0eafb-8811-4e0b-9d4b-2f2a10e93fe5",
+      "result": {
+        "purposes": {
+          "core": true,
+          "location": false,
+          "ai": true,
+          "reminders": false
+        }
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/v1/me/profile",
+      "status": 200,
+      "requestId": "efe6f237-0525-4e68-b70b-ed1cc4bd8da0",
+      "result": {
+        "skills": [
+          "ทำอาหาร",
+          "ทำขนม/เบเกอรี่"
+        ],
+        "incomeGoalPerMonth": 5000,
+        "hoursPerWeek": "ไม่เกิน 10"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/v1/plans/goal?target=5000",
+      "status": 200,
+      "requestId": "645867d5-09cc-4f57-846f-a9efcec39222",
+      "result": {
+        "hoursPerWeek": 8,
+        "reach": "maybe",
+        "total": [
+          3000,
+          7000
+        ],
+        "gap": 2000,
+        "target": 5000
+      }
+    }
+  ]
+}

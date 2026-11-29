@@ -1,0 +1,42 @@
+[
+  {
+    "scope": "android-1",
+    "status": 204,
+    "requestId": "3a5a297d-81b9-4dfb-9cb8-32b5f8d9d7c9"
+  },
+  {
+    "scope": "android-2",
+    "status": 204,
+    "requestId": "61cc5727-c38d-4b2c-9693-e6685d2510ec"
+  },
+  {
+    "scope": "android-3",
+    "status": 204,
+    "requestId": "7459330d-a8f2-4108-9859-7089cc8deae1"
+  },
+  {
+    "scope": "android-4",
+    "status": 204,
+    "requestId": "ea4e1c37-207a-49b4-8ae5-c6143a808516"
+  },
+  {
+    "scope": "api-only-1",
+    "status": 204,
+    "requestId": "a36dd666-9952-4f00-a509-410cfce0a756"
+  },
+  {
+    "scope": "api-only-2",
+    "status": 204,
+    "requestId": "4879fe21-f178-41f4-94ce-afedaaa4737a"
+  },
+  {
+    "scope": "api-only-3",
+    "status": 204,
+    "requestId": "2e417242-375f-4ccc-ad77-f2a09b72473e"
+  },
+  {
+    "scope": "api-only-4",
+    "status": 204,
+    "requestId": "d8512838-fdbc-491a-9357-cd8a535d4412"
+  }
+]

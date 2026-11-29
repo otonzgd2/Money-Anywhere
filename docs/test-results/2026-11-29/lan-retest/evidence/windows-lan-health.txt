@@ -1,0 +1,12 @@
+2026-11-29T16:11:00.1108487+07:00
+curl: (28) Connection timed out after 5013 milliseconds
+http=000; connect=0.000000
+curl exit=28
+2026-11-29T16:11:50.4292129+07:00
+curl: (28) Connection timed out after 5005 milliseconds
+http=000; connect=0.000000
+curl exit=28
+2026-11-29T16:13:02.7409283+07:00
+curl: (28) Connection timed out after 5016 milliseconds
+http=000; connect=0.000000
+curl exit=28

@@ -9,8 +9,11 @@ import 'package:path_provider/path_provider.dart';
 
 const usbApiBaseUrl = 'http://127.0.0.1:8080';
 
-/// Set to the notebook's LAN URL when building an APK for Wi-Fi testing.
-const wifiApiBaseUrl = String.fromEnvironment('WIFI_API_BASE_URL');
+/// LAN server used by default. Override it with WIFI_API_BASE_URL at build time.
+const wifiApiBaseUrl = String.fromEnvironment(
+  'WIFI_API_BASE_URL',
+  defaultValue: 'http://172.17.40.29:8080',
+);
 
 /// API_BASE_URL can override the Wi-Fi default, for example for an emulator or a tunnel.
 const apiBaseUrl = String.fromEnvironment(
