@@ -198,6 +198,7 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
   const applicationBytes = Buffer.from(await application.arrayBuffer());
   check('job contact fallback serves the original application demo HTML without a device ID', application.ok
     && application.headers.get('content-type') === 'text/html; charset=utf-8'
+    && applicationBytes.includes('DEMO / MOCK')
     && applicationBytes.equals(fs.readFileSync(path.join(__dirname, '..', 'docs', 'mockups', 'job-application.html'))));
   const reportRow = reportBytes.toString('utf8').match(/<tr id="item-1"[^>]*>([\s\S]*?)<\/tr>/)?.[1] || '';
   for (const [id, guideId] of [['old_age', '8386002e-d892-4975-ad48-7f06332310a8'], ['disability', '31d48bd3-6f27-4ffb-9063-03b2e2093083']]) {
@@ -577,7 +578,11 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
 
   const userServer = createServer({ appMode: 'user', govConnected: true, demo: true, jobs: false });
   try {
-    const user = client(await listen(userServer), { 'X-Device-Id': 'device-user-0001' });
+    const userBase = await listen(userServer);
+    const user = client(userBase, { 'X-Device-Id': 'device-user-0001' });
+    const userApplication = await fetch(userBase + '/docs/mockups/job-application.html');
+    check('user mode returns NOT_FOUND for the mock application form even if demo is requested',
+      userApplication.status === 404 && (await userApplication.json()).code === 'NOT_FOUND');
     const userConfig = await user('getAppConfig', { headers: { 'If-None-Match': cfg.headers.get('etag') }, expect: 200 });
     check('user config reports provider access required and overrides demo flags',
       userConfig.data.mode === 'user' && userConfig.data.governmentConnections.thaid === 'approval_required'

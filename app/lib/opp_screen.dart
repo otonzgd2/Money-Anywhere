@@ -9,6 +9,8 @@ import 'opportunity_catalog.dart';
 import 'plan_info.dart';
 import 'thang_rot_theme.dart';
 
+const _brokenSourceMessage = 'ลิงก์ประกาศต้นทางใช้งานไม่ได้';
+
 class OppScreen extends StatefulWidget {
   const OppScreen({
     super.key,
@@ -125,24 +127,22 @@ class _OppScreenState extends State<OppScreen> {
     }
   }
 
-  Future<void> _openJob(Map<String, dynamic> data) async {
+  Future<void> _openJob(
+    String url,
+    String title, {
+    required bool sample,
+  }) async {
     if (opening) return;
-    final provenance = data['provenance'] as Map?;
-    final source =
-        jobApplicationSourceUri(data['sourceUrl']) ??
-        jobApplicationSourceUri(provenance?['sourceUrl']);
-    final title = '${data['title'] ?? 'รายละเอียดงาน'}';
     setState(() => opening = true);
     try {
       await openExternal(
         context,
         widget.app,
-        url:
-            source?.toString() ??
-            jobApplicationDemoUrl(widget.app.api.baseUrl, title),
+        url: url,
         title: title,
         opportunityId: widget.id,
-        askAfterReturn: source != null,
+        districtCode: widget.districtCode,
+        askAfterReturn: !sample,
       );
     } finally {
       if (mounted) setState(() => opening = false);
@@ -238,6 +238,20 @@ class _OppScreenState extends State<OppScreen> {
     final checked = data['checkedAt'] ?? provenance['linkCheckedAt'];
     final updated = provenance['updatedAt'];
     final url = data['sourceUrl'] ?? provenance['sourceUrl'];
+    final sourceBroken = provenance['linkStatus'] == 'broken';
+    final brokenLinks = {
+      if (sourceBroken)
+        for (final url in [data['sourceUrl'], provenance['sourceUrl']])
+          if (url is String)
+            if (Uri.tryParse(url.trim()) case final uri?) uri.removeFragment(),
+    };
+    bool openableSource(String url) {
+      final uri = Uri.tryParse(url.trim());
+      return uri != null &&
+          !isJobApplicationDemoUri(uri) &&
+          !brokenLinks.contains(uri.removeFragment());
+    }
+
     final locations = OpportunityLocation.of(data);
     final matching = locations.where(
       (location) => location.districtCode == widget.districtCode,
@@ -381,7 +395,8 @@ class _OppScreenState extends State<OppScreen> {
               Text(instructions),
             if (contact.hours case final hours?) Text(hours),
             if (!mock || widget.isMoney)
-              if (contact.destination case final link?)
+              if (contact.destination case final link?
+                  when openableSource(link.toString()))
                 _sourceLink(link.toString(), contact.label, contact.action),
           ],
         ]),
@@ -402,7 +417,7 @@ class _OppScreenState extends State<OppScreen> {
               Text(
                 '${entry['title']}${entry['checkedAt'] == null ? '' : ' · ตรวจล่าสุด ${_date(entry['checkedAt'])}'}',
               ),
-            if (entry['url'] case final String link)
+            if (entry['url'] case final String link when openableSource(link))
               _sourceLink(
                 link,
                 '${entry['title'] ?? title}',
@@ -410,7 +425,9 @@ class _OppScreenState extends State<OppScreen> {
               ),
           ],
         ]),
-      if (!isJob && url is String && !mock)
+      if (!isJob && sourceBroken)
+        const Text(_brokenSourceMessage)
+      else if (!isJob && url is String && !mock && openableSource(url))
         _sourceLink(url, title, 'ดูประกาศต้นทาง'),
       if (!widget.isMoney)
         TextButton(onPressed: _report, child: const Text('รายงานประกาศนี้')),
@@ -421,6 +438,18 @@ class _OppScreenState extends State<OppScreen> {
     final isJob =
         !widget.isMoney &&
         (OpportunityCategory.of(data)?.isJob ?? data['mapGroup'] == 'job');
+    final provenance = data['provenance'] as Map?;
+    final sourceBroken = provenance?['linkStatus'] == 'broken';
+    final source = isJob && !sourceBroken
+        ? jobApplicationSourceUri(data['sourceUrl']) ??
+              jobApplicationSourceUri(provenance?['sourceUrl'])
+        : null;
+    final sample =
+        isJob && !sourceBroken && widget.app.allowsDemo && source == null;
+    final title = '${data['title'] ?? 'รายละเอียดงาน'}';
+    final jobUrl = sample
+        ? jobApplicationDemoUrl(widget.app.api.baseUrl, title)
+        : source?.toString();
     return Material(
       color: Theme.of(context).colorScheme.surface,
       child: SafeArea(
@@ -431,12 +460,27 @@ class _OppScreenState extends State<OppScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (isJob)
+              if (jobUrl != null)
                 OutlinedButton.icon(
-                  onPressed: opening ? null : () => _openJob(data),
+                  onPressed: opening
+                      ? null
+                      : () => _openJob(jobUrl, title, sample: sample),
                   icon: const Icon(Icons.open_in_new),
                   label: Text(
-                    opening ? 'กำลังเปิดประกาศต้นทาง' : 'รายละเอียดงาน',
+                    sample
+                        ? 'ดูรายละเอียดงานตัวอย่าง'
+                        : opening
+                        ? 'กำลังเปิดประกาศต้นทาง'
+                        : 'รายละเอียดงาน',
+                  ),
+                )
+              else if (isJob)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    sourceBroken
+                        ? _brokenSourceMessage
+                        : 'ลิงก์ประกาศต้นทางยังไม่พร้อมใช้งาน',
                   ),
                 ),
               FilledButton(

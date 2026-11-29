@@ -271,6 +271,7 @@ Future<bool> openExternal(
   required String title,
   String? moneyId,
   String? opportunityId,
+  String? districtCode,
   bool showError = true,
   bool askAfterReturn = true,
 }) async {
@@ -291,6 +292,7 @@ Future<bool> openExternal(
             title: title,
             moneyId: moneyId,
             opportunityId: opportunityId,
+            districtCode: districtCode,
           );
         }
       },
@@ -315,6 +317,7 @@ Future<void> _askApplied(
   required String title,
   String? moneyId,
   String? opportunityId,
+  String? districtCode,
 }) async {
   final answer = await showDialog<String>(
     context: context,
@@ -344,6 +347,7 @@ Future<void> _askApplied(
     app,
     moneyId: moneyId,
     opportunityId: opportunityId,
+    districtCode: districtCode,
     applied: answer == 'applied',
   );
 }

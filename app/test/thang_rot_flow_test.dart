@@ -701,7 +701,7 @@ void main() {
   }
 
   testWidgets(
-    'the first query uses the verified ThaID district from the profile overview',
+    'jobs use the manual district while profile overview keeps the ThaID district',
     (tester) async {
       api.user = true;
       api.profile = {
@@ -713,8 +713,11 @@ void main() {
       await openJobs(tester);
       await tester.pump();
       expect(api.calls, contains('/v1/me/gov-link'));
-      expect(api.opportunityQueries, isEmpty);
-
+      expect(api.opportunityQueries, hasLength(jobCategories.length));
+      expect(
+        api.opportunityQueries.map((query) => query['districtCode']).toSet(),
+        {'1047'},
+      );
       link.complete({
         'status': 'connected',
         'identity': {
@@ -724,16 +727,50 @@ void main() {
         },
       });
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(TextButton, 'เขตคลองเตย'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'เขตบางนา'), findsOneWidget);
+      expect(api.opportunityQueries.last['districtCode'], '1047');
+      await choose(tester, 'สิทธิ์และสวัสดิการ');
+      expect(api.opportunityQueries.last['districtCode'], '1033');
+      await choose(tester, 'หางาน');
+      expect(api.opportunityQueries.last['districtCode'], '1047');
+      await choose(tester, 'เขตบางนา');
+      await choose(tester, 'ทุกเขตในกรุงเทพฯ');
       expect(
-        api.opportunityQueries.map((query) => query['districtCode']).toSet(),
-        {'1033'},
+        find.widgetWithText(TextButton, 'ทุกเขตในกรุงเทพฯ'),
+        findsOneWidget,
       );
+      expect(api.opportunityQueries.last, isNot(contains('districtCode')));
       await choose(tester, 'บัญชี');
       await choose(tester, 'โปรไฟล์');
       expect(find.text('เขตคลองเตย'), findsWidgets);
     },
   );
+
+  testWidgets('jobs fall back to ThaID for an unsupported manual district', (
+    tester,
+  ) async {
+    api.user = true;
+    api.profile = {'district': 'เมืองนนทบุรี'};
+    final link = Completer<Map<String, dynamic>>();
+    api.pendingGovLink = link.future;
+    await openJobs(tester);
+    await tester.pump();
+    expect(api.opportunityQueries, isEmpty);
+    link.complete({
+      'status': 'connected',
+      'identity': {
+        'dataStatus': 'live',
+        'claimsVerified': true,
+        'derived': {'district': 'เขตคลองเตย'},
+      },
+    });
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextButton, 'เขตคลองเตย'), findsOneWidget);
+    expect(
+      api.opportunityQueries.map((query) => query['districtCode']).toSet(),
+      {'1033'},
+    );
+  });
 
   testWidgets(
     'a delayed profile respects explicit all districts and skill sort off',
@@ -1035,7 +1072,7 @@ void main() {
       }
 
       await open();
-      expect(find.text('รายละเอียดงาน'), findsOneWidget);
+      expect(find.text('ลิงก์ประกาศต้นทางยังไม่พร้อมใช้งาน'), findsOneWidget);
       api.saveFails = true;
       await choose(tester, save);
       expect(find.text('บันทึกแล้ว'), findsNothing);

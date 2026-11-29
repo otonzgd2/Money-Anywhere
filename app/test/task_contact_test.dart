@@ -27,6 +27,8 @@ class _ContactApi extends Api {
     required this.moneyPlan,
     this.jobUrl,
     this.sourceUrl,
+    this.linkStatus,
+    this.contacts = const [],
     this.hasSavedTask = true,
     this.listingMissing = false,
     this.mock = false,
@@ -37,6 +39,8 @@ class _ContactApi extends Api {
   final bool moneyPlan;
   final String? jobUrl;
   final String? sourceUrl;
+  final String? linkStatus;
+  final List<Map<String, dynamic>> contacts;
   final bool hasSavedTask;
   final bool listingMissing;
   final bool mock;
@@ -44,13 +48,21 @@ class _ContactApi extends Api {
   final String category;
   int sourceReads = 0;
   final reports = <(String, Object?)>[];
+  final taskRequests = <Object?>[];
+  final taskEvents = <Object?>[];
+  String? savedDistrict;
+  int doneCount = 0;
 
   Map<String, dynamic> get task => {
     'id': 't1',
     'title': moneyPlan ? 'เบี้ยยังชีพผู้สูงอายุ' : _jobTitle,
     if (moneyPlan) 'moneyId': 'old_age' else 'opportunityId': 'job-1',
-    'steps': ['เตรียมเอกสาร'],
-    'doneCount': 0,
+    'steps': [
+      'เตรียมเอกสาร',
+      if (taskRequests.isNotEmpty) ...['ติดต่อผู้ประกาศ', 'ติดตามผล'],
+    ],
+    'doneCount': doneCount,
+    'districtCode': ?savedDistrict,
     'status': 'active',
   };
 
@@ -64,7 +76,7 @@ class _ContactApi extends Api {
         return task;
       case '/v1/tasks':
         return {
-          'items': [if (hasSavedTask) task],
+          'items': [if (hasSavedTask || taskRequests.isNotEmpty) task],
         };
       case '/v1/opportunities/job-1':
         sourceReads++;
@@ -73,10 +85,12 @@ class _ContactApi extends Api {
           'title': _listingTitle,
           'category': category,
           if (sourceUrl != null) 'sourceUrl': sourceUrl,
+          'contacts': contacts,
           'provenance': {
             'dataStatus': mock ? 'mock' : 'curated',
             'sourceUrl': jobUrl,
             'provider': provider,
+            'linkStatus': ?linkStatus,
           },
         };
       case '/v1/money/old_age':
@@ -103,6 +117,18 @@ class _ContactApi extends Api {
     Object? body,
     Map<String, String>? headers,
   ]) async {
+    if (path == '/v1/tasks') {
+      if (taskRequests.isEmpty) {
+        savedDistrict = (body as Map)['districtCode'] as String?;
+      }
+      taskRequests.add(body);
+      return task;
+    }
+    if (path == '/v1/tasks/t1/events') {
+      taskEvents.add(body);
+      doneCount++;
+      return task;
+    }
     if (path != '/v1/opportunities/job-1/reports') {
       throw StateError('Unexpected path $path');
     }
@@ -181,6 +207,7 @@ void main() {
     WidgetTester tester,
     _ContactApi api, {
     bool demoEnabled = false,
+    String? districtCode,
   }) async {
     addTearDown(api.close);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -189,6 +216,7 @@ void main() {
         home: OppScreen(
           app: AppState(api)..startupDemoEnabled = demoEnabled,
           opportunityId: 'job-1',
+          districtCode: districtCode,
         ),
       ),
     );
@@ -207,15 +235,73 @@ void main() {
     ('reserved demo domain', 'https://jobs.invalid/apply'),
     ('unsupported scheme', 'mailto:jobs@company.com'),
   ]) {
-    testWidgets('job details opens the DEMO form for a $label', (tester) async {
+    testWidgets('job details opens the DEMO form for a $label in Demo', (
+      tester,
+    ) async {
       final opened = recordLinks();
-      await openDetails(tester, _ContactApi(moneyPlan: false, jobUrl: source));
-      await tapJobDetails(tester);
+      await openDetails(
+        tester,
+        _ContactApi(moneyPlan: false, jobUrl: source),
+        demoEnabled: true,
+      );
+      await tester.tap(find.text('ดูรายละเอียดงานตัวอย่าง'));
+      await tester.pumpAndSettle();
       expect(opened, [_detailsDemoUrl]);
       await returnFromBrowser(tester);
       expect(find.text('กลับมาแล้ว 👋'), findsNothing);
     });
   }
+
+  for (final source in [null, 'mailto:jobs@company.com', _demoPage]) {
+    testWidgets('user job detail shows unavailable for source $source', (
+      tester,
+    ) async {
+      final opened = recordLinks();
+      await openDetails(tester, _ContactApi(moneyPlan: false, jobUrl: source));
+      expect(find.text('ลิงก์ประกาศต้นทางยังไม่พร้อมใช้งาน'), findsOneWidget);
+      expect(find.text('รายละเอียดงาน'), findsNothing);
+      expect(find.text('ดูรายละเอียดงานตัวอย่าง'), findsNothing);
+      expect(opened, isEmpty);
+    });
+  }
+
+  testWidgets(
+    'a broken job link stays closed while other contacts and reporting still work',
+    (tester) async {
+      final opened = recordLinks();
+      final api = _ContactApi(
+        moneyPlan: false,
+        sourceUrl: _sourceUrl,
+        jobUrl: _sourceUrl,
+        linkStatus: 'broken',
+        contacts: [
+          {'label': 'ประกาศเดิม', 'type': 'website', 'destination': _sourceUrl},
+          {
+            'label': 'เว็บไซต์ผู้ประกาศ',
+            'type': 'website',
+            'destination': _alternateSourceUrl,
+          },
+        ],
+      );
+      await openDetails(tester, api, demoEnabled: true);
+      expect(find.text('ลิงก์ประกาศต้นทางใช้งานไม่ได้'), findsOneWidget);
+      expect(find.text('รายละเอียดงาน'), findsNothing);
+      expect(find.text('ดูรายละเอียดงานตัวอย่าง'), findsNothing);
+      final contacts = find.widgetWithText(TextButton, 'เปิดเว็บไซต์');
+      await tester.scrollUntilVisible(contacts, 160);
+      expect(contacts, findsOneWidget);
+      await tester.tap(contacts);
+      await tester.pumpAndSettle();
+      expect(opened, [_alternateSourceUrl]);
+      final report = find.widgetWithText(TextButton, 'รายงานประกาศนี้');
+      await tester.ensureVisible(report);
+      await tester.tap(report);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('ข้อมูลผิด'));
+      await tester.pumpAndSettle();
+      expect(api.reports.single.$2, {'reason': 'wrong_info'});
+    },
+  );
 
   for (final category in ['job_part', 'grant']) {
     testWidgets(
@@ -274,6 +360,59 @@ void main() {
       await tester.tap(find.text('ไม่ต้องบันทึก'));
       await tester.pumpAndSettle();
     });
+  }
+
+  testWidgets(
+    'a mock listing linking to the sample form uses the labelled Demo action without an apply prompt',
+    (tester) async {
+      final opened = recordLinks();
+      await openDetails(
+        tester,
+        _ContactApi(moneyPlan: false, jobUrl: _demoPage, mock: true),
+        demoEnabled: true,
+      );
+      expect(find.text('DEMO / MOCK'), findsOneWidget);
+      await tester.tap(find.text('ดูรายละเอียดงานตัวอย่าง'));
+      await tester.pumpAndSettle();
+      await returnFromBrowser(tester);
+      expect(opened, [_detailsDemoUrl]);
+      expect(find.text('กลับมาแล้ว 👋'), findsNothing);
+    },
+  );
+
+  for (final (answer, steps) in [
+    ('ยังไม่ได้ยื่น แต่สนใจ', 0),
+    ('✓ ยื่น/สมัครแล้ว', 2),
+  ]) {
+    testWidgets(
+      'browser return "$answer" saves the detail district and reuses the plan',
+      (tester) async {
+        final opened = recordLinks();
+        final api = _ContactApi(
+          moneyPlan: false,
+          jobUrl: _sourceUrl,
+          hasSavedTask: false,
+        );
+        await openDetails(tester, api, districtCode: '1047');
+        for (var attempt = 0; attempt < 2; attempt++) {
+          await tapJobDetails(tester);
+          await returnFromBrowser(tester);
+          await tester.tap(find.text(answer));
+          await tester.pumpAndSettle();
+          expect(api.taskRequests.last, {
+            'opportunityId': 'job-1',
+            'districtCode': '1047',
+          });
+          expect(api.task['doneCount'], steps);
+        }
+        expect(opened, [_sourceUrl, _sourceUrl]);
+        expect(api.taskRequests, hasLength(2));
+        expect(api.taskEvents, List.filled(steps, {'type': 'complete_step'}));
+        expect((await api.get('/v1/tasks'))['items'], [
+          containsPair('id', 't1'),
+        ]);
+      },
+    );
   }
 
   testWidgets('AC-11 a mock job opens its sample only after the user taps', (

@@ -1863,7 +1863,7 @@ function createServer(opts = {}) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(fs.readFileSync(f));
     }
     const sourceReport = /^\/docs\/sources\/((?:thai-senior-benefits|bangkok-benefits)-2026-11-27\.(html|md))$/.exec(u.pathname);
-    const jobApplication = u.pathname === '/docs/mockups/job-application.html';
+    const jobApplication = demoOn && u.pathname === '/docs/mockups/job-application.html';
     const opportunityPage = demoOn && [BANGKOK_INFO_PATH, '/docs/mockups/opportunity-map.html'].includes(u.pathname);
     const districtMap = demoOn && u.pathname === '/docs/mockups/bangkok-district-map.json';
     if (req.method === 'GET' && (sourceReport || jobApplication || opportunityPage || districtMap)) {

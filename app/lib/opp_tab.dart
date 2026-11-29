@@ -124,7 +124,10 @@ class _OppTabState extends State<OppTab> {
     super.dispose();
   }
 
-  void _changeLane() => _reload();
+  void _changeLane() {
+    defaultDistrict = _resolveDefaultDistrict();
+    unawaited(_reload());
+  }
 
   Future<void> _refreshProfile() async {
     final request = ++profileGeneration;
@@ -151,18 +154,29 @@ class _OppTabState extends State<OppTab> {
     _updateDefaultDistrict();
   }
 
+  ConnectedAccount get _thaid => widget.app.accounts.value.thaid;
+  String? get _manualDistrict => bangkokDistrictCode(profile?.district);
+
   bool get _districtDefaultReady =>
       profileLoaded &&
-      (profile == null ||
-          widget.app.accounts.value.thaid.status != AccountStatus.loading);
+      (_thaid.status != AccountStatus.loading ||
+          (lane == OpportunityLane.jobs
+              ? _manualDistrict != null
+              : profile == null));
+
+  String? _resolveDefaultDistrict() {
+    if (lane == OpportunityLane.jobs) {
+      return _manualDistrict ?? bangkokDistrictCode(_thaid.identity?.district);
+    }
+    return profile == null
+        ? null
+        : bangkokDistrictCode(_thaid.identity?.district ?? profile?.district);
+  }
 
   void _updateDefaultDistrict() {
     if (!_districtDefaultReady) return;
     final before = district;
-    final identity = widget.app.accounts.value.thaid.identity;
-    defaultDistrict = profile == null
-        ? null
-        : bangkokDistrictCode(identity?.district ?? profile?.district);
+    defaultDistrict = _resolveDefaultDistrict();
     if (!hasRequestedResults || district != before) unawaited(_reload());
   }
 
@@ -188,9 +202,8 @@ class _OppTabState extends State<OppTab> {
       loading = false;
       noPins = false;
     });
-    if (!hasRequestedResults &&
-        districtOverride == null &&
-        !_districtDefaultReady) {
+    if (districtOverride == null && !_districtDefaultReady) {
+      hasRequestedResults = false;
       return Future.value();
     }
     hasRequestedResults = true;
