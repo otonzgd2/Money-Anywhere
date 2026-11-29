@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('Install', 'Uninstall')]
+    [ValidateSet('Install', 'Uninstall', 'Restart')]
     [string]$Action
 )
 
@@ -11,6 +11,8 @@ $port = 8080
 $subnets = @('192.168.2.0/24', '172.17.11.0/24')
 $repo = Split-Path -Parent $PSScriptRoot
 $contracts = Join-Path $repo 'contracts'
+$dataDir = Join-Path $contracts '.data'
+$logDir = Join-Path $dataDir 'service-logs'
 $serviceDir = Join-Path $env:ProgramData $serviceName
 $wrapper = Join-Path $serviceDir 'MoneyAnywhereMockApi.exe'
 $config = [IO.Path]::ChangeExtension($wrapper, '.xml')
@@ -23,6 +25,26 @@ function Invoke-Native {
     }
 }
 
+function Wait-MockApiReady {
+    # Check that the listener belongs to a child of this service wrapper.
+    for ($attempt = 0; $attempt -lt 30; $attempt++) {
+        $running = Get-CimInstance Win32_Service -Filter "Name='$serviceName'"
+        if ($running.State -ne 'Running') { break }
+        $listeners = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue
+        $children = Get-CimInstance Win32_Process -Filter "ParentProcessId=$($running.ProcessId)"
+        if ($listeners | Where-Object { $_.OwningProcess -in $children.ProcessId }) {
+            try {
+                $response = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/v1/health" -TimeoutSec 2
+                if ($response.StatusCode -eq 200) { return }
+            } catch {
+                # The API may still be starting.
+            }
+        }
+        Start-Sleep -Seconds 1
+    }
+    throw "The service did not respond on port $port. Check $logDir."
+}
+
 try {
     $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
     $principal = New-Object Security.Principal.WindowsPrincipal($identity)
@@ -33,6 +55,16 @@ try {
     $registered = Get-CimInstance Win32_Service -Filter "Name='$serviceName'"
     if ($registered -and $registered.PathName.Trim('"') -ne $wrapper) {
         throw "The service name $serviceName is already used by another executable."
+    }
+
+    if ($Action -eq 'Restart') {
+        if (-not $registered) {
+            throw "$serviceName is not installed. Run install-service.bat first."
+        }
+        Restart-Service -Name $serviceName
+        Wait-MockApiReady
+        Write-Host "$serviceName is running. GET /v1/health returned HTTP 200 on TCP $port."
+        exit 0
     }
 
     $rule = Get-NetFirewallRule -PolicyStore PersistentStore -Name $ruleName -ErrorAction SilentlyContinue
@@ -62,8 +94,6 @@ try {
     }
 
     New-Item -ItemType Directory -Path $serviceDir -Force | Out-Null
-    $dataDir = Join-Path $contracts '.data'
-    $logDir = Join-Path $dataDir 'service-logs'
     New-Item -ItemType Directory -Path $dataDir, $logDir -Force | Out-Null
     Invoke-Native icacls.exe @($dataDir, '/grant', '*S-1-5-19:(OI)(CI)M')
 
@@ -114,28 +144,7 @@ try {
     Invoke-Native sc.exe @('failure', $serviceName, 'reset=', '86400', 'actions=', 'restart/5000/restart/15000/restart/30000')
     Invoke-Native sc.exe @('failureflag', $serviceName, '1')
     Start-Service -Name $serviceName
-
-    # Check that the listener belongs to a Node child of this service wrapper.
-    $ready = $false
-    for ($attempt = 0; $attempt -lt 30; $attempt++) {
-        $running = Get-CimInstance Win32_Service -Filter "Name='$serviceName'"
-        if ($running.State -ne 'Running') { break }
-        $listeners = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue
-        $children = Get-CimInstance Win32_Process -Filter "ParentProcessId=$($running.ProcessId)"
-        if ($listeners | Where-Object { $_.OwningProcess -in $children.ProcessId }) {
-            try {
-                $response = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/v1/health" -TimeoutSec 2
-                $ready = $response.StatusCode -eq 200
-                if ($ready) { break }
-            } catch {
-                # The API may still be starting.
-            }
-        }
-        Start-Sleep -Seconds 1
-    }
-    if (-not $ready) {
-        throw "The service did not respond on port $port. Check $logDir."
-    }
+    Wait-MockApiReady
 
     $ruleOptions = @{
         PolicyStore = 'PersistentStore'
