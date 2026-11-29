@@ -1,6 +1,6 @@
 const { createHash, randomUUID } = require('node:crypto');
 const { readFile } = require('node:fs/promises');
-const { openJobDatabase, readJobSource, enabledSource, listingKey, jobDedupKey, reviewScamSignals, REPORT_HIDE_REASON } = require('./job-catalogue');
+const { openJobDatabase, readJobSource, enabledSource, listingKey, jobDedupKey, reviewScamSignals, redactJobText, approvedJobSnapshot, REPORT_HIDE_REASON } = require('./job-catalogue');
 
 const DEMO_JOB_PROVIDER = 'mock_doe';
 const JOB_REFRESH_MINUTES = 60;
@@ -64,7 +64,7 @@ function normalizeJob(item, context) {
   const { now, categories, scamRules, source, allowMockLink } = context;
   if (item == null || typeof item !== 'object') throw new JobFeedError('ประกาศต้องเป็นข้อมูลหนึ่งรายการ');
   const externalId = item.externalId;
-  const title = cleanText(item.title);
+  const title = redactJobText(cleanText(item.title));
   if (typeof externalId !== 'string' || !/^[A-Za-z0-9._-]+$/.test(externalId) || !title
       || item.mapGroup !== 'job' || !categories.has(item.category)) {
     throw new JobFeedError('รหัสประกาศ ชื่องาน หรือหมวดงานไม่ถูกต้อง');
@@ -102,9 +102,9 @@ function normalizeJob(item, context) {
     throw new JobFeedError('ลิงก์ต้นทางต้องเป็น HTTP หรือ HTTPS');
   }
 
-  const organization = cleanText(item.organization);
-  const conditions = textList(item.conditions);
-  const skills = textList(item.skills);
+  const organization = redactJobText(cleanText(item.organization));
+  const conditions = textList(item.conditions).map(redactJobText);
+  const skills = textList(item.skills).map(redactJobText);
   const expiresAt = dateValue(item.expiresAt);
   const reasons = reviewScamSignals(scamRules, [title, ...conditions, cleanText(item.suspiciousText)].join(' '));
   return {
@@ -112,10 +112,10 @@ function normalizeJob(item, context) {
     title, organization, category: item.category, map_group: item.mapGroup,
     search_text: (title + ' ' + (organization || '')).toLowerCase(),
     dedup_key: jobDedupKey({ title, organization }),
-    loc_precision: location.precision, loc_text: cleanText(location.text), lat, lng,
+    loc_precision: location.precision, loc_text: redactJobText(cleanText(location.text)), lat, lng,
     province: cleanText(location.province), district: cleanText(location.district), work_mode: workMode,
     money_basis: money.basis, money_min: min, money_max: max,
-    money_unit: cleanText(money.unit), money_known_text: cleanText(money.knownText),
+    money_unit: cleanText(money.unit), money_known_text: redactJobText(cleanText(money.knownText)),
     conditions: JSON.stringify(conditions), skills: JSON.stringify(skills), for_older: Number(item.forOlder ?? false),
     source_url: sourceUrl, posted_at: dateValue(item.postedAt), updated_at: dateValue(item.updatedAt),
     fetched_at: now, expires_at: expiresAt,
@@ -188,7 +188,8 @@ function writeJobRun(db, source, jobs, { statuses, snapshot = false, now, starte
       const sameContent = old && contentHash(old) === job.content_hash;
       if (source.data_status === 'curated' && job.status === 'active' && !(sameContent && old.status === 'active')) {
         job.status = 'needs_review';
-        job.review_reason = sameContent && old.review_reason ? old.review_reason : old ? 'changed' : 'new';
+        job.review_reason = !old || old.review_reason === 'new' ? 'new'
+          : sameContent && old.review_reason ? old.review_reason : 'changed';
       }
       if (old?.hidden_by_reports) {
         job.suspicious = 1;
@@ -205,7 +206,9 @@ function writeJobRun(db, source, jobs, { statuses, snapshot = false, now, starte
       } else {
         job.posted_at ??= old.posted_at;
         job.updated_at ??= now;
-        update.run(...POSTING_FIELDS.map(field => job[field]), job.source_url, job.source_url, JSON.stringify(old), old.id);
+        const { prev_snapshot, ...previousVersion } = old;
+        const retained = job.review_reason === 'changed' ? approvedJobSnapshot(old) ?? previousVersion : previousVersion;
+        update.run(...POSTING_FIELDS.map(field => job[field]), job.source_url, job.source_url, JSON.stringify(retained), old.id);
         stats.changed++;
       }
       if (result) {

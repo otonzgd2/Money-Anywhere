@@ -1,3 +1,14 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:flutter/rendering.dart' show RenderSemanticsAnnotations;
+import 'package:flutter/semantics.dart'
+    show
+        FocusSemanticEvent,
+        SemanticsConfiguration,
+        SemanticsNode,
+        SemanticsProperties;
+import 'package:flutter/services.dart'
+    show MethodChannel, MissingPluginException;
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
@@ -88,6 +99,7 @@ class _TaskScreenState extends State<TaskScreen> {
   String? error;
   bool busy = false;
   final contactFocus = FocusNode(debugLabel: 'ข้อมูลติดต่อ');
+  final contactSemantics = GlobalKey();
   Api get api => widget.app.api;
 
   @override
@@ -122,10 +134,15 @@ class _TaskScreenState extends State<TaskScreen> {
     if (mounted) {
       setState(() => info = PlanInfo(task, const {}, PlanSourceState.loading));
     }
-    final path = switch ((task['moneyId'], task['opportunityId'])) {
-      (final String id, _) => '/v1/money/${Uri.encodeComponent(id)}',
-      (_, final String id) =>
+    final path = switch ((
+      task['moneyId'],
+      task['opportunityId'],
+      task['ideaId'],
+    )) {
+      (final String id, _, _) => '/v1/money/${Uri.encodeComponent(id)}',
+      (_, final String id, _) =>
         '/v1/opportunities/${Uri.encodeComponent(id)}?includeClosed=true',
+      (_, _, final String id) => '/v1/plans/ideas/${Uri.encodeComponent(id)}',
       _ => null,
     };
     PlanInfo result;
@@ -147,21 +164,73 @@ class _TaskScreenState extends State<TaskScreen> {
   }
 
   Future<void> _contact(PlanInfo source) async {
+    ModalRoute<dynamic>? sheetRoute;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => FractionallySizedBox(
-        heightFactor: .88,
-        child: PlanContactScreen(
-          app: widget.app,
-          info: source,
-          reload: () => _loadSource(t!),
-          sheet: true,
-        ),
-      ),
+      builder: (sheetContext) {
+        sheetRoute = ModalRoute.of(sheetContext);
+        return FractionallySizedBox(
+          heightFactor: .88,
+          child: PlanContactScreen(
+            app: widget.app,
+            info: source,
+            reload: () => _loadSource(t!),
+            sheet: true,
+          ),
+        );
+      },
     );
-    if (mounted) contactFocus.requestFocus();
+    await sheetRoute?.completed;
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    contactFocus.requestFocus();
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    final target =
+        contactSemantics.currentContext?.findRenderObject()
+            as _ContactButtonRender?;
+    if (target == null) return;
+    final node = target.node;
+    if (!kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        node != null &&
+        node.attached) {
+      try {
+        // Android's Flutter focus event signals input focus. TalkBack uses accessibility focus.
+        final focused = await const MethodChannel(
+          'money_anywhere/accessibility',
+        ).invokeMethod<bool>('focusContact', node.id);
+        if (focused == true) return;
+      } on MissingPluginException {
+        // Use Flutter's focus event when there is no Android host.
+      }
+    }
+    if (mounted &&
+        target.attached &&
+        ModalRoute.of(context)?.isCurrent == true) {
+      target.sendSemanticsEvent(const FocusSemanticEvent());
+    }
+  }
+
+  Future<void> _undo(
+    AppState app,
+    String taskId,
+    ScaffoldMessengerState messenger,
+  ) async {
+    String message;
+    try {
+      final updated = await app.api.taskEvent(taskId, {'type': 'undo'});
+      app.bump();
+      if (mounted) setState(() => t = updated);
+      message = 'เลิกทำแล้ว';
+    } on ApiException catch (error) {
+      message = error.message;
+    }
+    if (messenger.mounted) {
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(SnackBar(content: Text(message)));
+    }
   }
 
   Future<void> _event(
@@ -179,12 +248,13 @@ class _TaskScreenState extends State<TaskScreen> {
         busy = false;
       });
       if (!mounted || done == null) return;
+      final app = widget.app;
+      final taskId = widget.taskId;
+      final messenger = ScaffoldMessenger.of(context);
       toast(
         context,
         done,
-        onUndo: undoable
-            ? () => _event({'type': 'undo'}, done: 'เลิกทำแล้ว')
-            : null,
+        onUndo: undoable ? () => _undo(app, taskId, messenger) : null,
       );
     } on ApiException catch (err) {
       if (!mounted) return;
@@ -325,6 +395,7 @@ class _TaskScreenState extends State<TaskScreen> {
     final sourceMessage = planSourceMessage(plan.state);
     final area = planArea(plan);
     final facts = plan.facts;
+    final idea = task['ideaId'] != null;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -332,14 +403,19 @@ class _TaskScreenState extends State<TaskScreen> {
           info: plan,
           demo: widget.app.demo,
           showAmount: true,
-          action: OutlinedButton.icon(
-            focusNode: contactFocus,
-            onPressed: plan.state == PlanSourceState.loading
-                ? null
-                : () => _contact(plan),
-            icon: const Icon(Icons.contact_page_outlined),
-            label: const Text('ข้อมูลติดต่อ'),
-          ),
+          action: idea
+              ? null
+              : _ContactButtonSemantics(
+                  key: contactSemantics,
+                  child: OutlinedButton.icon(
+                    focusNode: contactFocus,
+                    onPressed: plan.state == PlanSourceState.loading
+                        ? null
+                        : () => _contact(plan),
+                    icon: const Icon(Icons.contact_page_outlined),
+                    label: const Text('ข้อมูลติดต่อ'),
+                  ),
+                ),
         ),
         if (sourceMessage != null)
           PlanSection('ข้อมูลต้นทาง', [
@@ -469,6 +545,17 @@ class _TaskScreenState extends State<TaskScreen> {
             if (plan.summary case final summary?) Text(summary),
             if (plan.organization case final organization?) Text(organization),
             if (plan.amount case final amount?) Text(amount),
+            if (idea) ...[
+              if (plan.entry['netPerMonth'] case [
+                final num low,
+                final num high,
+              ])
+                Text('สุทธิประมาณ ${baht(low)}–${baht(high)} ต่อเดือน'),
+              for (final assumption
+                  in plan.entry['assumptions'] as List? ?? const [])
+                Text('• $assumption'),
+              if (plan.entry['risk'] case final String risk) Text(risk),
+            ],
             for (final (label, value) in facts) Text('$label · $value'),
             ...area,
           ]),
@@ -526,5 +613,30 @@ class _TaskScreenState extends State<TaskScreen> {
         ],
       ],
     );
+  }
+}
+
+class _ContactButtonSemantics extends SingleChildRenderObjectWidget {
+  const _ContactButtonSemantics({super.key, required super.child});
+
+  @override
+  _ContactButtonRender createRenderObject(BuildContext context) =>
+      _ContactButtonRender();
+}
+
+class _ContactButtonRender extends RenderSemanticsAnnotations {
+  _ContactButtonRender()
+    : super(container: true, properties: const SemanticsProperties());
+
+  SemanticsNode? node;
+
+  @override
+  void assembleSemanticsNode(
+    SemanticsNode node,
+    SemanticsConfiguration config,
+    Iterable<SemanticsNode> children,
+  ) {
+    super.assembleSemanticsNode(node, config, children);
+    this.node = node;
   }
 }

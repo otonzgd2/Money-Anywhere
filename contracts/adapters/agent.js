@@ -89,9 +89,15 @@ const SRC = { official: 'อัตราทางการ', listing: 'ตาม
 // Plain-text plan from plan_income_goal output. Every number comes from the tool result.
 function formatGoal(p) {
   const lines = ['เป้า ' + fmt(p.target) + ' บาท/เดือน วางแผนได้แบบนี้'];
-  p.parts.forEach((x, i) => lines.push((i + 1) + '. ' + x.title + ' ประมาณ ' + range(x.net) + ' บาท/เดือน (' + (SRC[x.numberSource] || x.numberSource) + (x.dataStatus === 'mock' ? ', ตัวอย่าง DEMO' : '') + ')' + (x.matched && x.matched.length ? ' ตรงทักษะ: ' + x.matched.join(', ') : '')));
+  p.parts.forEach((x, i) => {
+    lines.push((i + 1) + '. ' + x.title + ' ประมาณ ' + range(x.net) + ' บาท/เดือน (' + (SRC[x.numberSource] || x.numberSource) + (x.dataStatus === 'mock' ? ', ตัวอย่าง DEMO' : '') + ')' + (x.matched?.length ? ' ตรงทักษะ: ' + x.matched.join(', ') : ''));
+    if (x.assumptions?.length) lines.push('ฐานประมาณการ ' + x.assumptions.join(' · '));
+  });
   if (!p.parts.length) lines.push('ยังไม่มีทางที่คิดเป็นตัวเลขได้');
-  lines.push('รวมประมาณ ' + range(p.total) + ' บาท/เดือน' + (p.reach === 'likely' ? ' ถึงเป้าถ้าทำตามแผน' : p.reach === 'maybe' ? ' อาจถึงเป้าถ้าได้ช่วงบน' : ' ยังขาดอีกราว ' + fmt(p.gap) + ' บาท'));
+  lines.push('รวมประมาณ ' + range(p.total) + ' บาท/เดือน');
+  if (p.reach === 'likely') lines.push('ช่วงล่างถึงเป้าถ้าทำตามแผน');
+  if (p.gap > 0) lines.push('ช่วงล่างยังขาดจากเป้า ' + fmt(p.gap) + ' บาท');
+  if (p.reach === 'maybe') lines.push('ช่วงบนอาจถึงเป้า');
   p.missing.forEach(m => lines.push('• ' + m.text));
   lines.push('ไม่ใช่รายได้ที่รับประกัน ดูแผนเต็มได้ที่ หน้าแรก > แผนรายได้');
   return lines.join('\n');

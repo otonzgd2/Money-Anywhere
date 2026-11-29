@@ -8,6 +8,10 @@ const normalizeJobText = value => String(value || '').toLowerCase().replace(/\(.
 const jobDedupKey = ({ title, organization }) => normalizeJobText(title) + '|' + normalizeJobText(organization);
 const reviewScamSignals = (rules, text) => rules.filter(rule => new RegExp(rule.pattern).test(text)).map(rule => rule.reason);
 const enabledSource = "(s.data_status = 'mock' OR (s.approved = 1 AND s.can_store = 1 AND s.can_redisplay = 1))";
+// Free-form job text has no way to verify that a contact belongs to an organization.
+const redactJobText = text => text == null ? text
+  : text.replace(/[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}\-]+(?:\.[\p{L}\p{N}\-]+)+/gu, '[ปิดบังอีเมล]')
+    .replace(/(?<!\d)(?:\+66[ .-]?|0)[1-9](?:[ .-]?\d){7,8}(?![ .-]?\d)/g, '[ปิดบังเบอร์โทร]');
 
 function listingKey(sourceUrl, dataStatus) {
   const url = URL.parse(sourceUrl);
@@ -69,6 +73,25 @@ function openJobDatabase(file) {
   }
 }
 
+function approvedJobSnapshot(row) {
+  while (row?.status === 'needs_review' && row.review_reason === 'changed' && row.prev_snapshot) {
+    row = JSON.parse(row.prev_snapshot);
+    if (row?.status === 'active') {
+      const { prev_snapshot, ...approved } = row;
+      return approved;
+    }
+  }
+  return null;
+}
+
+function publishedJob(row, now) {
+  if (row?.status === 'active') return row;
+  if (!row || row.hidden_by_reports) return null;
+  const approved = approvedJobSnapshot(row);
+  if (!approved || (approved.expires_at && approved.expires_at <= now)) return null;
+  return { ...approved, data_status: row.data_status, attribution: row.attribution };
+}
+
 // SQLite stores nullable fields as NULL, while the API omits absent optional fields.
 function toOpportunity(row) {
   const remote = row.work_mode === 'remote' || row.provider === 'jobicy';
@@ -77,14 +100,14 @@ function toOpportunity(row) {
     && Number.isFinite(row.lng) && Math.abs(row.lng) <= 180;
   return {
     id: row.id,
-    title: row.title,
-    organization: row.organization ?? undefined,
+    title: redactJobText(row.title),
+    organization: redactJobText(row.organization) ?? undefined,
     status: row.status === 'active' ? undefined : row.status,
     category: row.category,
     mapGroup: row.map_group,
     location: {
       precision: row.loc_precision,
-      text: row.loc_text ?? undefined,
+      text: redactJobText(row.loc_text) ?? undefined,
       province: row.province ?? undefined,
       district: row.district ?? undefined,
       workMode: row.work_mode ?? (row.provider === 'jobicy' ? 'remote' : undefined),
@@ -98,9 +121,9 @@ function toOpportunity(row) {
       min: row.money_min ?? undefined,
       max: row.money_max ?? undefined,
       unit: row.money_unit ?? undefined,
-      knownText: row.money_known_text ?? undefined
+      knownText: redactJobText(row.money_known_text) ?? undefined
     },
-    conditions: JSON.parse(row.conditions),
+    conditions: JSON.parse(row.conditions).map(redactJobText),
     provenance: {
       provider: row.provider,
       dataStatus: row.data_status,
@@ -116,7 +139,7 @@ function toOpportunity(row) {
     suspicious: Boolean(row.suspicious),
     suspiciousReasons: JSON.parse(row.suspicious_reasons),
     checklistTemplateId: row.category,
-    skills: JSON.parse(row.skills),
+    skills: JSON.parse(row.skills).map(redactJobText),
     forOlder: Boolean(row.for_older)
   };
 }
@@ -128,13 +151,26 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
     const visibleSources = enabledSource + (includeBangkokDemo ? '' : ' AND NOT ' + isBangkokDemo);
     const visibleGroup = "(p.map_group = 'job'" + (includeBangkokDemo ? ' OR ' + isBangkokDemo : '') + ')';
     const visibleListings = "FROM job_posting p JOIN job_source s ON s.provider = p.provider"
-      + " WHERE " + visibleSources + " AND " + visibleGroup + " AND p.status = 'active'";
-    const selectJobs = 'SELECT p.*, s.data_status, s.attribution ' + visibleListings;
+      + " WHERE " + visibleSources + " AND " + visibleGroup;
+    const active = " AND p.status = 'active'";
+    const pending = "s.data_status = 'curated' AND p.status = 'needs_review' AND p.review_reason = 'changed'"
+      + ' AND p.prev_snapshot IS NOT NULL AND p.hidden_by_reports = 0';
+    const published = visibleListings + ' AND (p.status = \'active\' OR (' + pending + '))';
+    const selectJobs = 'SELECT p.*, s.data_status, s.attribution ' + published;
     const list = db.prepare(selectJobs + ' ORDER BY p.rowid');
     const get = db.prepare(selectJobs + ' AND p.id = ?');
+    const activeLinkCandidates = db.prepare('SELECT p.id, p.source_url AS url, p.link_checked_at AS checkedAt ' + visibleListings + active
+      + " AND s.data_status <> 'mock' AND (p.expires_at IS NULL OR p.expires_at > ?) ORDER BY p.link_checked_at, p.rowid LIMIT ?");
+    const pendingLinkCandidates = db.prepare('SELECT p.*, s.data_status, s.attribution ' + visibleListings + ' AND ' + pending);
+    const recordLinkCheck = db.prepare('UPDATE job_posting SET link_status = ?, link_checked_at = ? WHERE id = ? AND source_url = ?'
+      + " AND status = 'active' AND (link_checked_at IS NULL OR link_checked_at <= ?)");
+    const recordApprovedLinkCheck = db.prepare('UPDATE job_posting SET prev_snapshot = ?,'
+      + ' link_status = CASE WHEN source_url = ? THEN ? ELSE link_status END,'
+      + ' link_checked_at = CASE WHEN source_url = ? THEN ? ELSE link_checked_at END'
+      + " WHERE id = ? AND status = 'needs_review' AND review_reason = 'changed' AND prev_snapshot = ?");
     const getClosed = db.prepare("SELECT p.*, s.data_status, s.attribution FROM job_posting p JOIN job_source s ON s.provider = p.provider"
       + " WHERE " + visibleSources + " AND " + visibleGroup + " AND p.status IN ('closed', 'expired') AND p.id = ?");
-    const duplicate = db.prepare('SELECT p.id ' + visibleListings
+    const duplicate = db.prepare('SELECT p.id ' + visibleListings + active
       + " AND NOT " + isBangkokDemo + " AND p.dedup_key = ? AND p.provider <> ? ORDER BY p.rowid LIMIT 1");
     const sources = db.prepare(
       "SELECT s.provider, s.name, s.kind, s.direction, s.attribution, s.state,"
@@ -143,7 +179,7 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
       + " WHERE " + visibleSources + " GROUP BY s.provider ORDER BY s.rowid"
     );
     const insertReport = db.prepare('INSERT INTO job_report (job_id, device_hash, reason, note, at)'
-      + ' SELECT p.id, ?, ?, ?, ? ' + visibleListings + ' AND p.id = ?');
+      + ' SELECT p.id, ?, ?, ?, ? ' + published + ' AND p.id = ?');
     const hideReportedJob = db.prepare(
       "UPDATE job_posting SET hidden_by_reports = 1, suspicious = 1,"
       + " suspicious_reasons = json_insert(suspicious_reasons, '$[#]', ?)"
@@ -152,10 +188,27 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
     );
 
     return {
-      all: () => list.all().map(toOpportunity),
+      all() {
+        const now = new Date().toISOString();
+        return list.all().map(row => publishedJob(row, now)).filter(Boolean).map(toOpportunity);
+      },
+      linksToCheck(now, limit) {
+        const candidates = activeLinkCandidates.all(now, limit);
+        for (const row of pendingLinkCandidates.all()) {
+          const approved = publishedJob(row, now);
+          if (approved) candidates.push({ id: row.id, url: approved.source_url, checkedAt: approved.link_checked_at, snapshot: row.prev_snapshot });
+        }
+        return candidates;
+      },
+      recordLinkCheck({ id, url, snapshot }, status, checkedAt, startedAt) {
+        if (!snapshot) return recordLinkCheck.run(status, checkedAt, id, url, startedAt);
+        const approved = approvedJobSnapshot({ status: 'needs_review', review_reason: 'changed', prev_snapshot: snapshot });
+        const updated = { ...approved, link_status: status, link_checked_at: checkedAt };
+        return recordApprovedLinkCheck.run(JSON.stringify(updated), url, status, url, checkedAt, id, snapshot);
+      },
       get(id) {
         if (id == null) return undefined;
-        const row = get.get(id);
+        const row = publishedJob(get.get(id), new Date().toISOString());
         return row && toOpportunity(row);
       },
       getClosed(id) {
@@ -172,7 +225,8 @@ function openJobCatalogue(file, { includeBangkokDemo = true } = {}) {
       report(id, deviceHash, reason, note, at, threshold) {
         db.exec('BEGIN IMMEDIATE');
         try {
-          const { changes } = insertReport.run(deviceHash, reason, note ?? null, at, id);
+          const row = publishedJob(get.get(id), at);
+          const { changes } = row ? insertReport.run(deviceHash, reason, note ?? null, at, id) : { changes: 0 };
           if (changes && reason === 'suspicious') hideReportedJob.run(REPORT_HIDE_REASON, id, id, threshold);
           db.exec('COMMIT');
           return Boolean(changes);
@@ -194,4 +248,4 @@ function readJobSource(db, provider) {
 }
 
 module.exports = { BANGKOK_DEMO_PROVIDER, BANGKOK_INFO_PATH, openJobDatabase, openJobCatalogue, readJobSource, enabledSource, collapseJobListings, listingKey,
-  normalizeJobText, jobDedupKey, reviewScamSignals, REPORT_HIDE_REASON };
+  normalizeJobText, jobDedupKey, reviewScamSignals, redactJobText, approvedJobSnapshot, REPORT_HIDE_REASON };

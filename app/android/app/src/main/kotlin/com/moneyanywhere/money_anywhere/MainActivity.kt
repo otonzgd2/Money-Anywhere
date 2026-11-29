@@ -4,6 +4,9 @@ import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.speech.RecognizerIntent
+import android.view.View
+import android.view.accessibility.AccessibilityManager
+import android.view.accessibility.AccessibilityNodeInfo
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -32,6 +35,22 @@ class MainActivity : FlutterActivity() {
             } else {
                 result.notImplemented()
             }
+        }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "money_anywhere/accessibility",
+        ).setMethodCallHandler { call, result ->
+            if (call.method != "focusContact") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            val nodeId = call.arguments as? Int
+            val manager = getSystemService(AccessibilityManager::class.java)
+            val flutterView = findViewById<View>(FLUTTER_VIEW_ID)
+            result.success(nodeId != null && manager.isEnabled &&
+                flutterView?.accessibilityNodeProvider?.performAction(
+                    nodeId, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null,
+                ) == true)
         }
     }
 

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Money Anywhere API (draft)
-  version: 0.16.0
+  version: 0.17.0
   description: |
     Contract shared by the three team members. Draft for R&D; not yet approved in AI-DLC design.
     Conventions (see docs/design/api-review.md):
@@ -464,6 +464,18 @@ paths:
       responses:
         '200': { description: Ideas, content: { application/json: { schema: { $ref: '#/components/schemas/IdeaList' } } } }
         '400': { $ref: '#/components/responses/Error' }
+  /v1/plans/ideas/{id}:
+    get:
+      operationId: getPlanIdea
+      tags: [Planner]
+      summary: "รายละเอียดไอเดียรายได้และขั้นตอนลงมือทำ"
+      parameters:
+        - { $ref: '#/components/parameters/DeviceId' }
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Idea detail, content: { application/json: { schema: { $ref: '#/components/schemas/PlanIdea' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
   /v1/plans/goal:
     get:
       operationId: getIncomeGoalPlan
@@ -488,7 +500,7 @@ paths:
     post:
       operationId: createTask
       tags: [Tasks]
-      summary: "บันทึกโอกาส หรือเริ่มรับเงินรายการหนึ่ง เข้าแผนของฉัน (ซ้ำได้ ไม่สร้างใหม่)"
+      summary: "บันทึกโอกาส รายการเงิน หรือไอเดียรายได้เข้าแผนของฉัน (ซ้ำได้ ไม่สร้างใหม่)"
       parameters: [ { $ref: '#/components/parameters/DeviceId' } ]
       requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TaskCreate' } } } }
       responses:
@@ -496,6 +508,7 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
 
   /v1/tasks/{id}:
     get:
@@ -1221,6 +1234,7 @@ components:
             district: { type: string }
             districtSource: { type: string, enum: [text, profile] }
             skill: { type: string }
+            jobType: { type: string, description: "Explicit occupation requested by the user" }
             workMode: { type: string }
             shift: { type: string }
             excluded: { type: integer }
@@ -1304,14 +1318,25 @@ components:
         aiStatus: { $ref: '#/components/schemas/AiStatus' }
         items: { type: array, items: { $ref: '#/components/schemas/PlanOption' } }
 
+    PlanIdea:
+      allOf:
+        - $ref: '#/components/schemas/PlanOption'
+        - type: object
+          required: [category, dataStatus, steps]
+          properties:
+            category: { type: string, enum: [skill] }
+            dataStatus: { type: string, enum: [mock] }
+            steps: { type: array, minItems: 1, items: { type: string } }
+
     TaskStatus: { type: string, enum: [active, blocked, snoozed, finished] }
 
     TaskCreate:
       type: object
-      description: "Exactly one of opportunityId or moneyId"
+      description: "Send one of opportunityId, moneyId or ideaId. A skill idea is saved after the user confirms in the app."
       properties:
         opportunityId: { type: string }
         moneyId: { type: string }
+        ideaId: { type: string, minLength: 1 }
         districtCode: { type: string, pattern: '^[0-9]{4}$', description: "Optional area context, independent of the saved item identity." }
 
     Outcome:
@@ -1330,6 +1355,7 @@ components:
         id: { type: string }
         opportunityId: { type: string }
         moneyId: { type: string }
+        ideaId: { type: string }
         districtCode: { type: string, pattern: '^[0-9]{4}$' }
         title: { type: string }
         steps: { type: array, items: { type: string } }
@@ -1351,7 +1377,7 @@ components:
               - $ref: '#/components/schemas/Task'
               - type: object
                 properties:
-                  category: { type: string, description: "Category from the existing catalogue, if the saved opportunity is still available in it" }
+                  category: { type: string, description: "Category of a saved idea or of a saved opportunity still in the catalogue" }
 
     TaskEventRequest:
       type: object

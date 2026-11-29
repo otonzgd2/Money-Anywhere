@@ -329,6 +329,18 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
   check('net = gross - cost for every plan with numbers', pl.data.items.filter(p => p.grossPerMonth).every(p => p.netPerMonth[0] === p.grossPerMonth[0] - p.costPerMonth[1] && p.netPerMonth[1] === p.grossPerMonth[1] - p.costPerMonth[0]));
   check('plans without numbers say why', pl.data.items.filter(p => !p.grossPerMonth).every(p => p.unknownReason));
   const ideas = await call('getPlanIdeas', { expect: 200 });
+  const snackIdea = await call('getPlanIdea', { params: { id: 'idea_snack' }, expect: 200 });
+  await call('getPlanIdea', { params: { id: 'idea_missing' }, expect: 404 });
+  const ideaBody = { ideaId: 'idea_snack' };
+  await other('createTask', { body: ideaBody, expect: 403 });
+  await call('createTask', { body: { ...ideaBody, opportunityId: 'mock_j1' }, expect: 422 });
+  await call('createTask', { body: { ideaId: 'idea_missing' }, expect: 404 });
+  const savedIdea = await call('createTask', { body: ideaBody, expect: 201 });
+  const repeatedIdea = await call('createTask', { body: ideaBody, expect: 201 });
+  check('a skill idea saves once with the same checklist shown in its details', snackIdea.data.dataStatus === 'mock'
+    && savedIdea.data.ideaId === ideaBody.ideaId && repeatedIdea.data.id === savedIdea.data.id
+    && JSON.stringify(savedIdea.data.steps) === JSON.stringify(snackIdea.data.steps));
+  await call('deleteTask', { params: { id: savedIdea.data.id }, expect: 204 });
   check('ideas match my skills and are labelled estimates', ideas.data.items.length >= 2 && ideas.data.items.every(i => i.numberSource === 'estimate' && i.matchedSkills.length));
   const goal = await call('getIncomeGoalPlan', { query: { target: 12000 }, expect: 200 });
   const gp = goal.data, sumLow = gp.parts.reduce((s, x) => s + x.net[0], 0);

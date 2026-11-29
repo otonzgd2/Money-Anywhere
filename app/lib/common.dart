@@ -355,6 +355,7 @@ Future<bool> saveToPlan(
   AppState app, {
   String? moneyId,
   String? opportunityId,
+  String? ideaId,
   String? districtCode,
   bool applied = false,
 }) async {
@@ -370,6 +371,8 @@ Future<bool> saveToPlan(
       '/v1/tasks',
       moneyId != null
           ? {'moneyId': moneyId}
+          : ideaId != null
+          ? {'ideaId': ideaId}
           : {'opportunityId': opportunityId, 'districtCode': ?districtCode},
     );
     if (applied) {

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
 import 'common.dart';
+import 'income_idea_screen.dart';
 import 'money.dart';
 import 'money_check.dart';
 import 'opp_tab.dart';
@@ -63,6 +64,7 @@ class _IncomePlanScreenState extends State<IncomePlanScreen> {
   Future<void> _fromProfile() async {
     try {
       final p = await api.get('/v1/me/profile');
+      if (!mounted) return;
       if (p['incomeGoalPerMonth'] is num) {
         target.text = '${(p['incomeGoalPerMonth'] as num).round()}';
         await _run();
@@ -84,11 +86,13 @@ class _IncomePlanScreenState extends State<IncomePlanScreen> {
     });
     try {
       final r = await api.get('/v1/plans/goal?target=$n');
+      if (!mounted) return;
       setState(() {
         plan = r;
         busy = false;
       });
     } on ApiException catch (e) {
+      if (!mounted) return;
       setState(() {
         error = e.message;
         busy = false;
@@ -98,6 +102,7 @@ class _IncomePlanScreenState extends State<IncomePlanScreen> {
 
   Future<void> _open(Widget w) async {
     await Navigator.push(context, MaterialPageRoute(builder: (_) => w));
+    if (!mounted) return;
     widget.app.bump();
     await _run();
   }
@@ -110,6 +115,9 @@ class _IncomePlanScreenState extends State<IncomePlanScreen> {
     }
     if (a['type'] == 'opportunity') {
       return _open(OppScreen(app: widget.app, opportunityId: '${a['id']}'));
+    }
+    if (a['type'] == 'idea') {
+      return _open(IncomeIdeaScreen(app: widget.app, ideaId: '${a['id']}'));
     }
   }
 
@@ -192,10 +200,10 @@ class _IncomePlanScreenState extends State<IncomePlanScreen> {
                     Text(switch (p['reach']) {
                       'likely' =>
                         'ถึงเป้า ${baht(p['target'] as num)} ถ้าทำตามแผน',
-                      'maybe' =>
-                        'อาจถึงเป้า ${baht(p['target'] as num)} ถ้าได้ช่วงบน',
-                      _ => 'ยังขาดจากเป้าอีกราว ${baht(p['gap'] as num)}',
+                      _ => 'ช่วงล่างยังขาดจากเป้า ${baht(p['gap'] as num)}',
                     }),
+                    if (p['reach'] == 'maybe')
+                      Text('ช่วงบนอาจถึงเป้า ${baht(p['target'] as num)}'),
                   ],
                 ),
               ),
@@ -226,12 +234,12 @@ class _IncomePlanScreenState extends State<IncomePlanScreen> {
                     ].join('\n'),
                   ),
                   isThreeLine: true,
-                  trailing:
-                      part['action'] != null &&
-                          (part['action'] as Map)['type'] != 'idea'
+                  trailing: part['action'] != null
                       ? const Icon(Icons.chevron_right)
                       : null,
-                  onTap: () => _openAction(part),
+                  onTap: part['action'] == null
+                      ? null
+                      : () => _openAction(part),
                 ),
               ),
             if (((p['parts'] as List?) ?? const []).isEmpty)

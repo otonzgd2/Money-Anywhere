@@ -53,7 +53,7 @@ cmd /c "npm.cmd run check > .data\check.txt 2>&1"
 | JT-02 | รายการใหม่จากแหล่ง curated/official | insert `status='needs_review'`, `review_reason='new'`, ไม่ปรากฏในผลค้นหา |
 | JT-03 | รอบที่ 2 ข้อมูลเหมือนเดิม | ไม่มีฟิลด์ธุรกิจเปลี่ยน `version` เท่าเดิม `seen_run_id` ใหม่ นับ `unchanged` |
 | JT-04 | เปลี่ยนค่าจ้างของรายการเดิม (แหล่ง live) | `version=2`, `prev_snapshot` เก็บค่าเดิม, `content_hash` เปลี่ยน, `status='active'`, นับ `changed` |
-| JT-05 | เปลี่ยนเงื่อนไขของรายการ curated | `status='needs_review'`, `review_reason='changed'`, ค่าที่แสดงให้ผู้ใช้ยังเป็นค่าเดิมจนกว่าคนยืนยัน (ตามที่ตัดสินใน scope-lock) |
+| JT-05 | เปลี่ยนเงื่อนไขของรายการ curated ที่เผยแพร่แล้ว | `status='needs_review'`, `review_reason='changed'` ผลค้นและรายละเอียดแสดงฉบับอนุมัติล่าสุดจนกว่าจะยืนยันฉบับใหม่ รวมกรณีอัปเดตต่อเนื่องและเริ่ม backend ใหม่ งานที่ยังไม่เคยอนุมัติ งานปิด งานหมดอายุ และรายการที่ถูกระงับใช้กติกาการมองเห็นเดิม |
 | JT-06 | รายการหายจากต้นทางในรอบที่สำเร็จ | `status='needs_review'`, `review_reason='missing'`, ไม่ลบแถว, นับ `missing` |
 | JT-07 | รอบที่ล้มเหลว (fetch error/timeout) | `state='failed'`, มี `error`, rollback, ไม่มีรายการถูกตั้ง `missing`, `last_run_id` ไม่เปลี่ยน, `sourceWarnings` มี provider นี้ |
 | JT-08 | ต้นทางตอบสำเร็จแต่ว่างเปล่า (เมื่อกำหนดค่ากันผิดพลาดแล้ว) | ไม่ตั้ง `missing` ทั้งหมด, `state='failed'` พร้อมข้อความ |
@@ -66,7 +66,7 @@ cmd /c "npm.cmd run check > .data\check.txt 2>&1"
 
 | รหัส | เงื่อนไข | ผลที่ต้องเป็น |
 |---|---|---|
-| JT-20 | รายการซ้ำข้าม provider (ชื่อ+องค์กรเดียวกัน) | provider แรกชนะ ตอบ `merged` ไม่ insert แถวซ้ำ |
+| JT-20 | ประกาศ SQLite ข้าม provider ที่ชื่อและองค์กรเดียวกัน | URL ต่างกันเก็บและแสดงเป็นคนละประกาศ URL เดียวกันตามการเทียบของ API เก็บทั้งสองแถวและรวมในผลค้นพร้อม `provenance.sourceLinks` |
 | JT-21 | ชื่อเดียวกันใน provider เดียวกัน | ไม่ถือว่าซ้ำ |
 | JT-22 | รายการขาดฟิลด์บังคับ, `sourceUrl` ไม่ใช่ http(s), `exact` ไม่มีพิกัด, `basis` นอก allow-list | ถูกปฏิเสธ ตอบ `rejected` พร้อม `index` และเหตุผล ไม่ insert |
 | JT-23 | ประกาศตรงกฎ scam | `suspicious=1` มีเหตุผล ไม่แสดงในผลค้นหาปกติ นับใน `hiddenSuspicious` |
