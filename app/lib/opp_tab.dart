@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
 import 'common.dart';
+import 'connected_accounts.dart';
 import 'money.dart';
 import 'opp_map.dart';
 import 'opp_screen.dart';
@@ -80,29 +81,43 @@ class _OppTabState extends State<OppTab> {
   final completeMapCategories = <OpportunityCategory?>{};
   List<DistrictPin>? districtPins;
   String submitted = '';
-  String? district;
   ApiException? error;
-  bool loading = false,
-      mapView = false,
-      noPins = false,
-      bySkill = false,
-      ranking = false;
+  bool loading = false, mapView = false, noPins = false;
   int generation = 0;
-  Map<String, Map<String, dynamic>> rank = {};
+  int profileGeneration = 0;
+  bool profileLoaded = false, hasRequestedResults = false;
+  PersonalProfile? profile;
+  Set<String> profileSkills = {};
+  String? defaultDistrict;
+  // The picker returns an empty string for an explicit choice of every district.
+  String? districtOverride;
+  bool? skillOverride;
 
   String get group => widget.app.oppGroup.value;
   OpportunityLane get lane => OpportunityLane.forGroup(group);
+  String? get district =>
+      districtOverride == '' ? null : districtOverride ?? defaultDistrict;
+  bool get bySkill =>
+      (skillOverride ?? profileSkills.isNotEmpty) &&
+      (!profileLoaded || profileSkills.isNotEmpty);
 
   @override
   void initState() {
     super.initState();
-    widget.app.oppGroup.addListener(_changeLane);
-    _reload();
+    final app = widget.app;
+    app.oppGroup.addListener(_changeLane);
+    app.changed.addListener(_refreshProfile);
+    app.accounts.addListener(_updateDefaultDistrict);
+    unawaited(app.accounts.refresh());
+    unawaited(_refreshProfile());
   }
 
   @override
   void dispose() {
-    widget.app.oppGroup.removeListener(_changeLane);
+    final app = widget.app;
+    app.oppGroup.removeListener(_changeLane);
+    app.changed.removeListener(_refreshProfile);
+    app.accounts.removeListener(_updateDefaultDistrict);
     searchDelay?.cancel();
     search.dispose();
     listScroll.dispose();
@@ -110,6 +125,46 @@ class _OppTabState extends State<OppTab> {
   }
 
   void _changeLane() => _reload();
+
+  Future<void> _refreshProfile() async {
+    final request = ++profileGeneration;
+    PersonalProfile? latest;
+    try {
+      latest = PersonalProfile(
+        await PersonalProfile.readFields(widget.app.api),
+        const {},
+      );
+    } on ApiException {
+      // The opportunity catalogue can still be browsed without a profile.
+    }
+    if (!mounted || request != profileGeneration) return;
+    final skills = latest?.fields['skills'];
+    setState(() {
+      profile = latest;
+      profileLoaded = true;
+      profileSkills = {
+        if (skills is List)
+          for (final skill in skills)
+            if (profileText(skill) case final text?) text.toLowerCase(),
+      };
+    });
+    _updateDefaultDistrict();
+  }
+
+  bool get _districtDefaultReady =>
+      profileLoaded &&
+      (profile == null ||
+          widget.app.accounts.value.thaid.status != AccountStatus.loading);
+
+  void _updateDefaultDistrict() {
+    if (!_districtDefaultReady) return;
+    final before = district;
+    final identity = widget.app.accounts.value.thaid.identity;
+    defaultDistrict = profile == null
+        ? null
+        : bangkokDistrictCode(identity?.district ?? profile?.district);
+    if (!hasRequestedResults || district != before) unawaited(_reload());
+  }
 
   Iterable<OpportunityCategory?> get _categories => switch (lane) {
     OpportunityLane.all => [null],
@@ -132,9 +187,13 @@ class _OppTabState extends State<OppTab> {
       error = null;
       loading = false;
       noPins = false;
-      bySkill = false;
-      rank = {};
     });
+    if (!hasRequestedResults &&
+        districtOverride == null &&
+        !_districtDefaultReady) {
+      return Future.value();
+    }
+    hasRequestedResults = true;
     return _loadPages(allPages: mapView);
   }
 
@@ -196,7 +255,7 @@ class _OppTabState extends State<OppTab> {
   }
 
   Future<void> _loadPages({bool allPages = false}) async {
-    if (loading) return;
+    if (loading || !hasRequestedResults) return;
     final request = generation;
     setState(() {
       loading = true;
@@ -253,7 +312,7 @@ class _OppTabState extends State<OppTab> {
           cursors.keys.any(
             (category) => !completeMapCategories.contains(category),
           ));
-      if (mapView && _hasNoPins) {
+      if (allPages && mapView && _hasNoPins) {
         setState(() {
           mapView = false;
           noPins = true;
@@ -263,64 +322,47 @@ class _OppTabState extends State<OppTab> {
       if (mounted && request == generation) {
         setState(() {
           error = failure;
-          if (mapView && _hasNoPins) {
+          if (allPages && mapView && _hasNoPins) {
             mapView = false;
             noPins = true;
           }
         });
       }
     } finally {
-      if (mounted && request == generation) setState(() => loading = false);
+      if (mounted && request == generation) {
+        setState(() => loading = false);
+        if (mapView && !allPages) unawaited(_loadPages(allPages: true));
+      }
     }
   }
 
-  Future<void> _rankBySkill() async {
-    if (bySkill) {
-      setState(() {
-        bySkill = false;
-        rank = {};
-      });
+  void _setBySkill(bool selected) {
+    if (selected && profileLoaded && profileSkills.isEmpty) {
+      toast(context, 'บอกทักษะของคุณก่อน แล้วจะเรียงงานให้ตรงทักษะ');
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => ProfileScreen(app: widget.app)),
+      );
       return;
     }
-    final request = generation;
-    setState(() => ranking = true);
-    try {
-      final api = widget.app.api;
-      final profile = await api.get('/v1/me/profile');
-      if ((profile['skills'] as List? ?? const []).isEmpty) {
-        throw ApiException(404, 'NO_SKILLS', '');
-      }
-      if (!mounted || request != generation) return;
-      final ids = items.values
-          .where((item) => item['suspicious'] != true)
-          .map((item) => item['id'])
-          .take(50)
-          .toList();
-      if (ids.isEmpty) return;
-      final response = await api.post('/v1/ai/rankings', {
-        'opportunityIds': ids,
-      });
-      if (!mounted || request != generation) return;
-      final ranked = (response['ranked'] as List? ?? const [])
-          .whereType<Map<String, dynamic>>();
-      setState(() {
-        bySkill = true;
-        rank = {for (final item in ranked) '${item['opportunityId']}': item};
-      });
-    } on ApiException catch (failure) {
-      if (!mounted || request != generation) return;
-      if (failure.status == 404) {
-        toast(context, 'บอกทักษะของคุณก่อน แล้วจะเรียงงานให้ตรงทักษะ');
-        await Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => ProfileScreen(app: widget.app)),
-        );
-      } else {
-        toast(context, failure.message);
-      }
-    } finally {
-      if (mounted) setState(() => ranking = false);
+    setState(() => skillOverride = selected);
+  }
+
+  bool _matchesSkill(Map<String, dynamic> item) {
+    if (item['suspicious'] == true) return false;
+    final skills = item['skills'];
+    if (skills is List &&
+        skills.any(
+          (skill) => profileSkills.contains(profileText(skill)?.toLowerCase()),
+        )) {
+      return true;
     }
+    // Keep the ranking service's title rule for listings without a skill match.
+    final title = '${item['title']}'.toLowerCase();
+    return profileSkills.any(
+      (skill) =>
+          title.contains(skill.length > 3 ? skill.substring(0, 3) : skill),
+    );
   }
 
   List<OpportunityPin> _pins() {
@@ -354,15 +396,10 @@ class _OppTabState extends State<OppTab> {
   bool get _hasNoPins => (districtPins?.isEmpty ?? true) && _pins().isEmpty;
 
   void _openDistrict(String name) {
-    final code = bangkokDistricts.entries
-        .where((entry) => entry.value == name)
-        .firstOrNull
-        ?.key;
+    final code = bangkokDistrictCode(name);
     if (code == null) return;
-    setState(() {
-      district = code;
-      mapView = false;
-    });
+    districtOverride = code;
+    mapView = false;
     _reload();
   }
 
@@ -418,7 +455,7 @@ class _OppTabState extends State<OppTab> {
       builder: (_) => _DistrictPicker(selected: district),
     );
     if (!mounted || code == null) return;
-    district = code.isEmpty ? null : code;
+    districtOverride = code;
     _reload();
   }
 
@@ -450,7 +487,7 @@ class _OppTabState extends State<OppTab> {
                         ),
                       ),
                       Expanded(
-                        child: loading
+                        child: loading || !hasRequestedResults
                             ? const Center(
                                 child: CircularProgressIndicator(
                                   semanticsLabel: 'กำลังโหลดพิกัด',
@@ -623,7 +660,7 @@ class _OppTabState extends State<OppTab> {
                 label: const Text('ตรงทักษะของฉัน'),
                 backgroundColor: Colors.white,
                 selected: bySkill,
-                onSelected: ranking ? null : (_) => _rankBySkill(),
+                onSelected: _setBySkill,
               ),
             ],
           ),
@@ -705,10 +742,13 @@ class _OppTabState extends State<OppTab> {
   ];
 
   Widget _list(BuildContext context) {
-    final shown = [
-      for (final id in rank.keys) ?items[id],
-      ...items.values.where((item) => !rank.containsKey(item['id'])),
-    ];
+    final matches = <Map<String, dynamic>>[];
+    final other = <Map<String, dynamic>>[];
+    final sortBySkill = lane == OpportunityLane.jobs && bySkill;
+    for (final item in items.values) {
+      (sortBySkill && _matchesSkill(item) ? matches : other).add(item);
+    }
+    final shown = [...matches, ...other];
     return RefreshIndicator(
       onRefresh: _reload,
       child: CustomScrollView(
@@ -743,6 +783,7 @@ class _OppTabState extends State<OppTab> {
                       ),
                     ),
                 if (shown.isEmpty &&
+                    hasRequestedResults &&
                     !loading &&
                     error == null &&
                     (lane != OpportunityLane.all &&
@@ -778,8 +819,11 @@ class _OppTabState extends State<OppTab> {
                         _card(context, item),
                     ],
                   ]
-                else
-                  for (final item in shown) _card(context, item),
+                else ...[
+                  for (final item in matches)
+                    _card(context, item, skillMatch: true),
+                  for (final item in other) _card(context, item),
+                ],
                 if (lane == OpportunityLane.all)
                   for (final item in shown.where(
                     (item) => OpportunityCategory.of(item) == null,
@@ -792,7 +836,7 @@ class _OppTabState extends State<OppTab> {
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Center(
-                child: loading
+                child: loading || !hasRequestedResults
                     ? const CircularProgressIndicator(
                         semanticsLabel: 'กำลังโหลดโอกาส',
                       )
@@ -826,7 +870,11 @@ class _OppTabState extends State<OppTab> {
     ],
   );
 
-  Widget _card(BuildContext context, Map<String, dynamic> item) {
+  Widget _card(
+    BuildContext context,
+    Map<String, dynamic> item, {
+    bool skillMatch = false,
+  }) {
     final id = item['id'] as String;
     final category = OpportunityCategory.of(item);
     final locations = OpportunityLocation.of(item);
@@ -836,7 +884,6 @@ class _OppTabState extends State<OppTab> {
     final province = location?.districtName;
     final source =
         item['dataStatus'] ?? (item['provenance'] as Map?)?['dataStatus'];
-    final fit = rank[id];
     return Card(
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
@@ -871,7 +918,7 @@ class _OppTabState extends State<OppTab> {
                 dataLabel(source),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-            if (fit?['reason'] case final String reason) Text(reason),
+            if (skillMatch) const Text('ตรงกับทักษะของคุณ'),
           ],
         ),
         trailing: const Icon(Icons.chevron_right),

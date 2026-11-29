@@ -64,6 +64,16 @@ class FlowApi extends Api {
   final districtCounts = <String, int>{};
   Completer<Map<String, dynamic>>? pendingSave;
   Map<String, dynamic>? previewFacts;
+  Map<String, dynamic> profile = {};
+  int? profileError;
+  Future<Map<String, dynamic>>? pendingProfile, pendingGovLink;
+  final pendingSearches = <String, Future<Map<String, dynamic>>>{};
+
+  List<Map<String, String>> get opportunityQueries => calls
+      .map(Uri.parse)
+      .where((uri) => uri.path == '/v1/opportunities')
+      .map((uri) => uri.queryParameters)
+      .toList();
 
   @override
   Future<Map<String, bool>?> currentPurposes() async => {'core': true};
@@ -81,6 +91,15 @@ class FlowApi extends Api {
     switch (uri.path) {
       case '/v1/me/settings':
         return {'largeText': largeText};
+      case '/v1/me/profile':
+        if (profileError case final status?) {
+          throw ApiException(status, 'TEST', 'profile');
+        }
+        if (pendingProfile case final pending?) return pending;
+        return profile;
+      case '/v1/me/gov-link':
+        if (pendingGovLink case final pending?) return pending;
+        return {};
       case '/v1/app-config':
         if (configFails) throw ApiException(503, 'TEST', 'config');
         return {
@@ -91,10 +110,11 @@ class FlowApi extends Api {
         if (connectFails) {
           throw ApiException(503, 'TEST', 'โหลดข้อมูลจำลองไม่ได้');
         }
-        final source = DemoSource.values.firstWhere(
-          (entry) => entry.id == uri.queryParameters['sources'],
+        final ids = uri.queryParameters['sources']?.split(',') ?? [];
+        final sources = DemoSource.values.where(
+          (source) => ids.contains(source.id),
         );
-        final preview = switch (source) {
+        Map<String, String> preview(DemoSource source) => switch (source) {
           DemoSource.thaid => {
             'name': 'สมศักดิ์ สมมติ',
             'age': '65 ปี',
@@ -112,8 +132,19 @@ class FlowApi extends Api {
         };
         return {
           'dataStatus': 'mock',
+          if (ids.contains('thaid'))
+            'identity': {
+              'dataStatus': 'mock',
+              'derived': {'district': 'ปทุมวัน'},
+            },
           'sources': [
-            {'field': source.field, 'preview': preview},
+            for (final source in sources)
+              {
+                'field': source.field,
+                'label': source.label,
+                'value': source.description,
+                'preview': preview(source),
+              },
           ],
         };
       case '/v1/money':
@@ -135,9 +166,10 @@ class FlowApi extends Api {
       case '/v1/me/memory':
         return {'items': []};
       case '/v1/opportunities':
-        expect(uri.queryParameters['area'], 'bangkok');
-        final category = uri.queryParameters['category'];
-        if (uri.queryParameters['includeDistrictPins'] == 'true') {
+        final query = uri.queryParameters;
+        expectSync(query['area'], 'bangkok');
+        final category = query['category'];
+        if (query['includeDistrictPins'] == 'true') {
           return {
             'districtPins': [
               if (districtCounts[category] case final count?)
@@ -150,8 +182,21 @@ class FlowApi extends Api {
             ],
           };
         }
+        final districtCode = query['districtCode'];
+        final search = query['q'];
+        if (pendingSearches[search] case final pending?) return pending;
         final candidates = entries.values
             .where((item) => category == null || item['category'] == category)
+            .where(
+              (item) =>
+                  districtCode == null ||
+                  OpportunityLocation.of(item)
+                      .any((location) => location.districtCode == districtCode),
+            )
+            .where(
+              (item) =>
+                  search == null || (item['title'] as String).contains(search),
+            )
             .toList();
         if (category == null || candidates.length < 2) {
           return {'items': candidates};
@@ -172,6 +217,13 @@ class FlowApi extends Api {
       return {...item, 'description': 'รายละเอียดล่าสุด ${item['id']}'};
     }
     return {};
+  }
+
+  @override
+  Future<Map<String, dynamic>> put(String path, Object body) async {
+    calls.add('PUT $path');
+    expect(path, '/v1/me/profile');
+    return profile = Map.of(body as Map<String, dynamic>);
   }
 
   @override
@@ -280,6 +332,21 @@ void main() {
     await choose(tester, 'ฉันรับทราบเงื่อนไขการใช้งานและประกาศความเป็นส่วนตัว');
     await choose(tester, 'เริ่มใช้งาน');
   }
+
+  Future<AppState> openJobs(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(800, 1080);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final app = AppState(api)..goTab(AppTab.opportunities, group: 'job');
+    await tester.pumpWidget(MoneyAnywhereApp(app: app));
+    return app;
+  }
+
+  bool skillSortSelected(WidgetTester tester) => tester
+      .widget<FilterChip>(find.widgetWithText(FilterChip, 'ตรงทักษะของฉัน'))
+      .selected;
+
+  const jobCategories = {'job_full', 'job_part', 'freelance'};
 
   testWidgets(
     'AC-02 connects four bundled sources in order and does not show them again',
@@ -514,6 +581,294 @@ void main() {
     }
   });
 
+  testWidgets(
+    'profile district and skills are applied to the initial jobs view',
+    (tester) async {
+      api.profile = {
+        'district': ' เขต บางนา ',
+        'skills': ['ทำอาหาร'],
+        'hoursPerWeek': 'เต็มเวลา',
+      };
+      api.entries['part1']!['skills'] = ['ทำอาหาร'];
+      api.entries['free1']!['title'] = 'รับคนทำอาหาร';
+      await openJobs(tester);
+      await tester.pumpAndSettle();
+
+      expect(
+        api.opportunityQueries.map((query) => query['category']).toSet(),
+        jobCategories,
+      );
+      for (final query in api.opportunityQueries) {
+        expect(query['districtCode'], '1047');
+        expect(query['district'], 'บางนา');
+        expect(query, isNot(contains('q')));
+      }
+      expect(find.widgetWithText(TextButton, 'เขตบางนา'), findsOneWidget);
+      expect(find.text('ประเภทงาน'), findsOneWidget);
+      expect(skillSortSelected(tester), isTrue);
+      final unmatched = find.text('ประกาศ full1');
+      expect(unmatched, findsOneWidget);
+      for (final match in ['ประกาศ part1', 'รับคนทำอาหาร']) {
+        expect(
+          tester.getTopLeft(find.text(match)).dy,
+          lessThan(tester.getTopLeft(unmatched).dy),
+        );
+      }
+      expect(find.text('ตรงกับทักษะของคุณ'), findsNWidgets(2));
+
+      await choose(tester, 'เขตบางนา');
+      await choose(tester, 'เขตคลองเตย');
+      expect(api.opportunityQueries.last['districtCode'], '1033');
+      expect(skillSortSelected(tester), isTrue);
+
+      await choose(tester, 'ประเภทงาน');
+      await choose(tester, 'พาร์ตไทม์');
+      await choose(tester, 'ฟรีแลนซ์');
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      final search = find.byType(TextField);
+      final beforeSearch = api.opportunityQueries.length;
+      await tester.enterText(search, 'ทำอาหาร');
+      await tester.pumpAndSettle();
+      final queries = api.opportunityQueries.skip(beforeSearch);
+      expect(queries.map((query) => query['category']).toSet(), {
+        'job_part',
+        'freelance',
+      });
+      expect(queries.every((query) => query['q'] == 'ทำอาหาร'), isTrue);
+      expect(skillSortSelected(tester), isTrue);
+      expect(find.text('รับคนทำอาหาร'), findsOneWidget);
+
+      await choose(tester, 'ตรงทักษะของฉัน');
+      expect(skillSortSelected(tester), isFalse);
+      await choose(tester, 'เขตคลองเตย');
+      await choose(tester, 'ทุกเขตในกรุงเทพฯ');
+      expect(api.opportunityQueries.last, isNot(contains('districtCode')));
+      await choose(tester, 'ขายสินค้า');
+      await choose(tester, 'หางาน');
+      await choose(tester, 'แผนของฉัน');
+      await choose(tester, 'โอกาส');
+      expect(
+        find.widgetWithText(TextButton, 'ทุกเขตในกรุงเทพฯ'),
+        findsOneWidget,
+      );
+      expect(find.text('ประเภทงาน (2)'), findsOneWidget);
+      expect(tester.widget<TextField>(search).controller?.text, 'ทำอาหาร');
+      expect(skillSortSelected(tester), isFalse);
+
+      await tester.tap(find.byTooltip('ล้างคำค้น'));
+      await tester.pumpAndSettle();
+      expect(api.opportunityQueries.last, isNot(contains('q')));
+      await choose(tester, 'ตรงทักษะของฉัน');
+      expect(skillSortSelected(tester), isTrue);
+      expect(
+        api.calls.where((call) => call.startsWith('POST /v1/ai/')),
+        isEmpty,
+      );
+      expect(
+        api.calls.where((call) => call.startsWith('PUT /v1/me/')),
+        isEmpty,
+      );
+    },
+  );
+
+  for (final (label, district, error) in [
+    ('empty', null, null),
+    ('unknown district', 'เมืองนนทบุรี', null),
+    ('missing', null, 404),
+    ('unavailable', null, 503),
+  ]) {
+    testWidgets('$label profile starts with all districts and skill sort off', (
+      tester,
+    ) async {
+      api.profile = {'district': ?district};
+      api.profileError = error;
+      await openJobs(tester);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.widgetWithText(TextButton, 'ทุกเขตในกรุงเทพฯ'),
+        findsOneWidget,
+      );
+      expect(skillSortSelected(tester), isFalse);
+      expect(find.text('ประกาศ full1'), findsOneWidget);
+      expect(api.opportunityQueries, hasLength(jobCategories.length));
+      for (final query in api.opportunityQueries) {
+        expect(query, isNot(contains('districtCode')));
+        expect(query, isNot(contains('district')));
+      }
+    });
+  }
+
+  testWidgets(
+    'the first query uses the verified ThaID district from the profile overview',
+    (tester) async {
+      api.user = true;
+      api.profile = {
+        'district': 'บางนา',
+        'skills': ['ทำอาหาร'],
+      };
+      final link = Completer<Map<String, dynamic>>();
+      api.pendingGovLink = link.future;
+      await openJobs(tester);
+      await tester.pump();
+      expect(api.calls, contains('/v1/me/gov-link'));
+      expect(api.opportunityQueries, isEmpty);
+
+      link.complete({
+        'status': 'connected',
+        'identity': {
+          'dataStatus': 'live',
+          'claimsVerified': true,
+          'derived': {'district': 'เขตคลองเตย'},
+        },
+      });
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextButton, 'เขตคลองเตย'), findsOneWidget);
+      expect(
+        api.opportunityQueries.map((query) => query['districtCode']).toSet(),
+        {'1033'},
+      );
+      await choose(tester, 'บัญชี');
+      await choose(tester, 'โปรไฟล์');
+      expect(find.text('เขตคลองเตย'), findsWidgets);
+    },
+  );
+
+  testWidgets(
+    'a delayed profile respects explicit all districts and skill sort off',
+    (tester) async {
+      final profile = Completer<Map<String, dynamic>>();
+      api.pendingProfile = profile.future;
+      final app = await openJobs(tester);
+      await tester.pump();
+      expect(api.opportunityQueries, isEmpty);
+
+      await tester.tap(find.text('ตรงทักษะของฉัน'));
+      await tester.pump();
+      expect(skillSortSelected(tester), isTrue);
+      await tester.tap(find.text('ตรงทักษะของฉัน'));
+      await tester.tap(find.widgetWithText(TextButton, 'ทุกเขตในกรุงเทพฯ'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.widgetWithText(ListTile, 'ทุกเขตในกรุงเทพฯ'));
+      await tester.pumpAndSettle();
+      expect(find.text('ประกาศ full1'), findsOneWidget);
+
+      app.goTab(AppTab.plans);
+      await tester.pumpAndSettle();
+      profile.complete({
+        'district': 'พระโขนง',
+        'skills': ['ทำอาหาร'],
+      });
+      await tester.pumpAndSettle();
+      app.goTab(AppTab.opportunities);
+      await tester.pumpAndSettle();
+      expect(
+        find.widgetWithText(TextButton, 'ทุกเขตในกรุงเทพฯ'),
+        findsOneWidget,
+      );
+      expect(skillSortSelected(tester), isFalse);
+      expect(api.opportunityQueries, hasLength(jobCategories.length));
+      expect(
+        api.opportunityQueries.every((q) => !q.containsKey('districtCode')),
+        isTrue,
+      );
+    },
+  );
+
+  testWidgets(
+    'the newest profile and search win when earlier responses finish last',
+    (tester) async {
+      final olderProfile = Completer<Map<String, dynamic>>();
+      api.pendingProfile = olderProfile.future;
+      final app = await openJobs(tester);
+      await tester.pump();
+      expect(api.calls, contains('/v1/me/profile'));
+
+      api.pendingProfile = null;
+      api.profile = {
+        'district': 'บางนา',
+        'skills': ['ทำอาหาร'],
+      };
+      app.bump();
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextButton, 'เขตบางนา'), findsOneWidget);
+      expect(skillSortSelected(tester), isTrue);
+
+      final olderSearch = Completer<Map<String, dynamic>>();
+      api.pendingSearches['เก่า'] = olderSearch.future;
+      api.entries['part1']!['title'] = 'ประกาศล่าสุด ทำอาหาร';
+      await tester.enterText(find.byType(TextField), 'เก่า');
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(api.opportunityQueries.last['q'], 'เก่า');
+      await tester.enterText(find.byType(TextField), 'ล่าสุด');
+      await tester.pumpAndSettle();
+
+      olderProfile.complete({'district': 'พระโขนง'});
+      olderSearch.complete({
+        'items': [listing('old', 'job_part')],
+      });
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextButton, 'เขตบางนา'), findsOneWidget);
+      expect(find.text('ประกาศล่าสุด ทำอาหาร'), findsOneWidget);
+      expect(find.text('ประกาศ old'), findsNothing);
+      expect(find.text('ตรงกับทักษะของคุณ'), findsOneWidget);
+      expect(skillSortSelected(tester), isTrue);
+    },
+  );
+
+  testWidgets(
+    'saving a profile updates only filters still following the profile',
+    (tester) async {
+      api.profile = {
+        'district': 'บางนา',
+        'skills': ['ทำอาหาร'],
+      };
+      await openJobs(tester);
+      await tester.pumpAndSettle();
+      await choose(tester, 'ตรงทักษะของฉัน');
+
+      Future<void> saveProfileDistrict(String district) async {
+        await choose(tester, 'บัญชี');
+        await choose(tester, 'โปรไฟล์');
+        await choose(tester, 'แก้ไขโปรไฟล์');
+        await tester.tap(
+          find.descendant(
+            of: find.byKey(const ValueKey('เขตที่อาศัย')),
+            matching: find.byType(DropdownButton<String>),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await choose(tester, district);
+        await choose(tester, 'บันทึกโปรไฟล์');
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        await choose(tester, 'โอกาส');
+      }
+
+      expect(api.opportunityQueries.last['districtCode'], '1047');
+      await saveProfileDistrict('คลองสาน');
+      expect(api.opportunityQueries.last['districtCode'], '1018');
+      expect(find.widgetWithText(TextButton, 'เขตคลองสาน'), findsOneWidget);
+      expect(skillSortSelected(tester), isFalse);
+
+      await choose(tester, 'เขตคลองสาน');
+      await choose(tester, 'เขตคลองเตย');
+      final lastChoice = api.opportunityQueries.length;
+      await saveProfileDistrict('คลองสามวา');
+      expect(api.profile['district'], 'คลองสามวา');
+      expect(api.opportunityQueries, hasLength(lastChoice));
+      expect(api.opportunityQueries.last['districtCode'], '1033');
+      expect(find.widgetWithText(TextButton, 'เขตคลองเตย'), findsOneWidget);
+      expect(skillSortSelected(tester), isFalse);
+      expect(
+        api.calls.where((call) => call == 'PUT /v1/me/profile'),
+        hasLength(2),
+      );
+    },
+  );
+
   test('AC-07 only in-range exact database coordinates qualify and legacy district names resolve', () {
     const known = {
       'district': 'เขตบางนา',
@@ -542,6 +897,7 @@ void main() {
       final entry = api.entries['full1']!;
       final locations = entry['locations'] as List;
       (locations.first as Map)['coordinateSource'] = 'database';
+      api.profile = {'district': 'บางนา'};
       final app = AppState(api)..oppGroup.value = 'job';
       await tester.pumpWidget(MaterialApp(home: OppTab(app: app)));
       await tester.pumpAndSettle();
@@ -550,6 +906,14 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       await choose(tester, 'ดูแผนที่');
+      expect(
+        api.opportunityQueries.map((query) => query['districtCode']).toSet(),
+        {'1047'},
+      );
+      expect(
+        api.opportunityQueries.any((q) => q['includeDistrictPins'] == 'true'),
+        isTrue,
+      );
       final pin = find.byTooltip('ประกาศ full1');
       expect(pin, findsOneWidget);
       expect(find.byTooltip('ประกาศ free1'), findsNothing);

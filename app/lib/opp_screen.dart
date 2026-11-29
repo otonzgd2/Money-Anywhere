@@ -43,10 +43,7 @@ class OppScreen extends StatefulWidget {
 class _OppScreenState extends State<OppScreen> {
   Map<String, dynamic>? item;
   bool loading = true, unavailable = false, loadFailed = false;
-  bool saved = false,
-      saving = false,
-      opening = false,
-      sourceUnavailable = false;
+  bool saved = false, saving = false, opening = false;
   int tasksRequest = 0;
 
   String get opportunityPath =>
@@ -128,47 +125,25 @@ class _OppScreenState extends State<OppScreen> {
     }
   }
 
-  Future<void> _openJob(Map data, String title) async {
-    setState(() {
-      opening = true;
-      sourceUnavailable = false;
-    });
+  Future<void> _openJob(Map<String, dynamic> data) async {
+    if (opening) return;
+    final provenance = data['provenance'] as Map?;
+    final source =
+        jobApplicationSourceUri(data['sourceUrl']) ??
+        jobApplicationSourceUri(provenance?['sourceUrl']);
+    final title = '${data['title'] ?? 'รายละเอียดงาน'}';
+    setState(() => opening = true);
     try {
-      if (widget.app.allowsDemo && data['dataStatus'] == 'mock') {
-        await openExternal(
-          context,
-          widget.app,
-          url: jobApplicationDemoUrl(widget.app.api.baseUrl, title),
-          title: title,
-          askAfterReturn: false,
-        );
-        return;
-      }
-      final source = await reachableJobApplicationUrl(data);
-      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
-      if (source != null) {
-        final opened = await openExternal(
-          context,
-          widget.app,
-          url: source.toString(),
-          title: title,
-          opportunityId: widget.id,
-          showError: false,
-        );
-        if (opened || !mounted || ModalRoute.of(context)?.isCurrent != true) {
-          return;
-        }
-      }
-      setState(() => sourceUnavailable = true);
-      if (widget.app.allowsDemo) {
-        await openExternal(
-          context,
-          widget.app,
-          url: jobApplicationDemoUrl(widget.app.api.baseUrl, title),
-          title: title,
-          askAfterReturn: false,
-        );
-      }
+      await openExternal(
+        context,
+        widget.app,
+        url:
+            source?.toString() ??
+            jobApplicationDemoUrl(widget.app.api.baseUrl, title),
+        title: title,
+        opportunityId: widget.id,
+        askAfterReturn: source != null,
+      );
     } finally {
       if (mounted) setState(() => opening = false);
     }
@@ -271,15 +246,6 @@ class _OppScreenState extends State<OppScreen> {
         ? matching
         : locations;
     final isJob = category?.isJob ?? data['mapGroup'] == 'job';
-    final info = widget.app.allowsDemo
-        ? bangkokDemoInfoUrl(
-            sourceUrl: url,
-            provider: provenance['provider'],
-            dataStatus: dataStatus,
-            baseUrl: widget.app.api.baseUrl,
-            opportunityId: widget.id,
-          )
-        : null;
     final mock = widget.mockAssessment || dataStatus == 'mock';
     final organization = data['organization'] ?? data['payer'];
     final detail = PlanInfo(
@@ -444,9 +410,7 @@ class _OppScreenState extends State<OppScreen> {
               ),
           ],
         ]),
-      if (info != null)
-        _sourceLink(info, title, 'ดูข้อมูลจำลอง')
-      else if (!isJob && url is String && !mock)
+      if (!isJob && url is String && !mock)
         _sourceLink(url, title, 'ดูประกาศต้นทาง'),
       if (!widget.isMoney)
         TextButton(onPressed: _report, child: const Text('รายงานประกาศนี้')),
@@ -454,7 +418,6 @@ class _OppScreenState extends State<OppScreen> {
   }
 
   Widget _actions(Map<String, dynamic> data) {
-    final provenance = (data['provenance'] as Map?) ?? const {};
     final isJob =
         !widget.isMoney &&
         (OpportunityCategory.of(data)?.isJob ?? data['mapGroup'] == 'job');
@@ -468,29 +431,14 @@ class _OppScreenState extends State<OppScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (isJob) ...[
+              if (isJob)
                 OutlinedButton.icon(
-                  onPressed: opening
-                      ? null
-                      : () => _openJob({
-                          ...provenance,
-                          'sourceUrl':
-                              data['sourceUrl'] ?? provenance['sourceUrl'],
-                          'dataStatus':
-                              data['dataStatus'] ?? provenance['dataStatus'],
-                        }, '${data['title']}'),
+                  onPressed: opening ? null : () => _openJob(data),
                   icon: const Icon(Icons.open_in_new),
                   label: Text(
                     opening ? 'กำลังเปิดประกาศต้นทาง' : 'รายละเอียดงาน',
                   ),
                 ),
-                if (sourceUnavailable)
-                  Text(
-                    widget.app.allowsDemo
-                        ? 'เปิดประกาศต้นทางไม่ได้ มีหน้าตัวอย่าง DEMO / MOCK ให้ดู'
-                        : 'เปิดประกาศต้นทางไม่ได้ ลองใหม่ได้',
-                  ),
-              ],
               FilledButton(
                 onPressed: saved || saving ? null : _save,
                 child: Text(

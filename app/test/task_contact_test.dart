@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +17,8 @@ const _demoPage = '$_baseUrl/docs/mockups/job-application.html';
 final _detailsDemoUrl =
     '$_demoPage#title=${Uri.encodeComponent(_listingTitle)}';
 const _jobUrl = 'https://careers.company.test/apply';
+const _sourceUrl = 'https://www.jobthai.com/th/job/123?lang=th#apply';
+const _alternateSourceUrl = 'http://www.jobbkk.com/jobs/detail/123';
 const _bangkokInfo =
     'http://localhost:8080/docs/mockups/opportunity-info.html?id=job-1';
 
@@ -26,6 +26,8 @@ class _ContactApi extends Api {
   _ContactApi({
     required this.moneyPlan,
     this.jobUrl,
+    this.sourceUrl,
+    this.hasSavedTask = true,
     this.listingMissing = false,
     this.mock = false,
     this.provider,
@@ -34,11 +36,14 @@ class _ContactApi extends Api {
 
   final bool moneyPlan;
   final String? jobUrl;
+  final String? sourceUrl;
+  final bool hasSavedTask;
   final bool listingMissing;
   final bool mock;
   final String? provider;
   final String category;
   int sourceReads = 0;
+  final reports = <(String, Object?)>[];
 
   Map<String, dynamic> get task => {
     'id': 't1',
@@ -59,7 +64,7 @@ class _ContactApi extends Api {
         return task;
       case '/v1/tasks':
         return {
-          'items': [task],
+          'items': [if (hasSavedTask) task],
         };
       case '/v1/opportunities/job-1':
         sourceReads++;
@@ -67,6 +72,7 @@ class _ContactApi extends Api {
         return {
           'title': _listingTitle,
           'category': category,
+          if (sourceUrl != null) 'sourceUrl': sourceUrl,
           'provenance': {
             'dataStatus': mock ? 'mock' : 'curated',
             'sourceUrl': jobUrl,
@@ -90,49 +96,19 @@ class _ContactApi extends Api {
         throw StateError('Unexpected path $path');
     }
   }
-}
-
-class _LinkClient implements HttpClient {
-  _LinkClient(this.statusCode);
-
-  final int statusCode;
 
   @override
-  Duration? connectionTimeout;
-
-  @override
-  Future<HttpClientRequest> getUrl(Uri url) async {
-    expect(url.toString(), _jobUrl);
-    return _LinkRequest(statusCode);
+  Future<Map<String, dynamic>> post(
+    String path, [
+    Object? body,
+    Map<String, String>? headers,
+  ]) async {
+    if (path != '/v1/opportunities/job-1/reports') {
+      throw StateError('Unexpected path $path');
+    }
+    reports.add((path, body));
+    return {};
   }
-
-  @override
-  void close({bool force = false}) {}
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _LinkRequest implements HttpClientRequest {
-  _LinkRequest(this.statusCode);
-
-  final int statusCode;
-
-  @override
-  Future<HttpClientResponse> close() async => _LinkResponse(statusCode);
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-class _LinkResponse implements HttpClientResponse {
-  _LinkResponse(this.statusCode);
-
-  @override
-  final int statusCode;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
@@ -201,103 +177,104 @@ void main() {
     return opened;
   }
 
-  Future<void> applyFromDetails(
-    WidgetTester tester, {
-    String? sourceUrl,
+  Future<void> openDetails(
+    WidgetTester tester,
+    _ContactApi api, {
+    bool demoEnabled = false,
   }) async {
-    final api = _ContactApi(moneyPlan: false, jobUrl: sourceUrl);
     addTearDown(api.close);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpWidget(
       MaterialApp(
         home: OppScreen(
-          app: AppState(api)..startupDemoEnabled = true,
+          app: AppState(api)..startupDemoEnabled = demoEnabled,
           opportunityId: 'job-1',
         ),
       ),
     );
     await tester.pumpAndSettle();
+  }
+
+  Future<void> tapJobDetails(WidgetTester tester) async {
     await tester.tap(find.text('รายละเอียดงาน'));
     await tester.pumpAndSettle();
   }
 
-  testWidgets(
-    'the job detail has a demo application button without a source URL',
-    (tester) async {
+  for (final (label, source) in [
+    ('missing URL', null),
+    ('preview URL', _bangkokInfo),
+    ('example domain', 'https://jobs.example.org/apply'),
+    ('reserved demo domain', 'https://jobs.invalid/apply'),
+    ('unsupported scheme', 'mailto:jobs@company.com'),
+  ]) {
+    testWidgets('job details opens the DEMO form for a $label', (tester) async {
       final opened = recordLinks();
-      await applyFromDetails(tester);
+      await openDetails(tester, _ContactApi(moneyPlan: false, jobUrl: source));
+      await tapJobDetails(tester);
       expect(opened, [_detailsDemoUrl]);
       await returnFromBrowser(tester);
       expect(find.text('กลับมาแล้ว 👋'), findsNothing);
-    },
-  );
+    });
+  }
 
   for (final category in ['job_part', 'grant']) {
     testWidgets(
-      'Bangkok demo $category keeps the record link and opens the sample job form',
+      'Bangkok demo $category removes the preview and keeps report and save',
       (tester) async {
-        final opened = recordLinks();
         final api = _ContactApi(
           moneyPlan: false,
           jobUrl: _bangkokInfo,
+          hasSavedTask: false,
           mock: true,
           provider: 'mock_bangkok_catalogue',
           category: category,
         );
-        addTearDown(api.close);
-        final app = AppState(api)..startupDemoEnabled = true;
-        await tester.pumpWidget(
-          MaterialApp(
-            home: OppScreen(app: app, opportunityId: 'job-1'),
-          ),
-        );
-        await tester.pumpAndSettle();
+        await openDetails(tester, api, demoEnabled: true);
 
-        if (category == 'job_part') {
-          await tester.tap(find.text('รายละเอียดงาน'));
-          await tester.pumpAndSettle();
-          expect(opened, [_detailsDemoUrl]);
-          await returnFromBrowser(tester);
-          opened.clear();
-        }
-        final link = find.text('ดูข้อมูลจำลอง');
-        await tester.ensureVisible(link);
-        await tester.tap(link);
+        final report = find.widgetWithText(TextButton, 'รายงานประกาศนี้');
+        await tester.ensureVisible(report);
+        expect(find.text('ดูข้อมูลจำลอง'), findsNothing);
+        final save = find.widgetWithText(FilledButton, 'บันทึกไว้ในแผนของฉัน');
+        expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+        await tester.tap(report);
         await tester.pumpAndSettle();
-        expect(opened, [_bangkokInfo]);
-        await returnFromBrowser(tester);
-        expect(find.text('กลับมาแล้ว 👋'), findsNothing);
+        await tester.tap(find.text('ข้อมูลผิด'));
+        await tester.pumpAndSettle();
+        expect(api.reports, hasLength(1));
+        final (path, body) = api.reports.single;
+        expect(path, '/v1/opportunities/job-1/reports');
+        expect(body, {'reason': 'wrong_info'});
       },
     );
   }
 
-  testWidgets(
-    'a broken link from job details opens the same demo HTML as a plan',
-    (tester) async {
+  for (final (label, source, nested, destination) in [
+    ('sourceUrl first', _sourceUrl, _alternateSourceUrl, _sourceUrl),
+    ('provenance.sourceUrl', null, _sourceUrl, _sourceUrl),
+    ('provenance after the preview URL', _bangkokInfo, _sourceUrl, _sourceUrl),
+  ]) {
+    testWidgets('job details launches $label even for mock data', (
+      tester,
+    ) async {
       final opened = recordLinks();
-      await HttpOverrides.runZoned(
-        () => applyFromDetails(tester, sourceUrl: _jobUrl),
-        createHttpClient: (_) => _LinkClient(404),
+      await openDetails(
+        tester,
+        _ContactApi(
+          moneyPlan: false,
+          sourceUrl: source,
+          jobUrl: nested,
+          mock: true,
+        ),
+        demoEnabled: true,
       );
-      expect(opened, [_detailsDemoUrl]);
-    },
-  );
-
-  testWidgets(
-    'a reachable link from job details opens the employer site directly',
-    (tester) async {
-      final opened = recordLinks();
-      await HttpOverrides.runZoned(
-        () => applyFromDetails(tester, sourceUrl: _jobUrl),
-        createHttpClient: (_) => _LinkClient(200),
-      );
-      expect(opened, [_jobUrl]);
+      await tapJobDetails(tester);
+      expect(opened, [destination]);
       await returnFromBrowser(tester);
       expect(find.text('กลับมาแล้ว 👋'), findsOneWidget);
       await tester.tap(find.text('ไม่ต้องบันทึก'));
       await tester.pumpAndSettle();
-    },
-  );
+    });
+  }
 
   testWidgets('AC-11 a mock job opens its sample only after the user taps', (
     tester,

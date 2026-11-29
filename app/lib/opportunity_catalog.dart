@@ -153,6 +153,14 @@ const bangkokDistricts = <String, String>{
   '1017': 'ห้วยขวาง',
 };
 
+String? bangkokDistrictCode(String? district) {
+  final name = district?.trim().replaceFirst(RegExp(r'^เขต\s*'), '');
+  return bangkokDistricts.entries
+      .where((entry) => entry.value == name)
+      .firstOrNull
+      ?.key;
+}
+
 class OpportunityLocation {
   OpportunityLocation(Map data)
     : districtName = _districtName(data),
@@ -172,9 +180,6 @@ class OpportunityLocation {
 
   static String? _districtCode(Map data) {
     if (data['districtCode'] case final Object code) return '$code';
-    final name = _districtName(data)
-        ?.trim()
-        .replaceFirst(RegExp(r'^เขต\s*'), '');
     final province = (data['province'] as String?)?.toLowerCase().replaceAll(
       RegExp(r'[\s.]'),
       '',
@@ -189,10 +194,7 @@ class OpportunityLocation {
         }.contains(province)) {
       return null;
     }
-    return bangkokDistricts.entries
-        .where((entry) => entry.value == name)
-        .firstOrNull
-        ?.key;
+    return bangkokDistrictCode(_districtName(data));
   }
 
   static LatLng? _point(Map data) {
