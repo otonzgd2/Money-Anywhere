@@ -73,6 +73,7 @@
         "docs/competition/skillwar/check-event-api.cjs",
         "docs/competition/skillwar/stage-checklist.md",
         "contracts/adapters/job-catalogue.js",
+        "contracts/fixtures/seed-minburi-pitch-jobs.js",
         "contracts/adapters/money.js",
         "contracts/adapters/bangkok-services.js",
         "contracts/adapters/store.js",

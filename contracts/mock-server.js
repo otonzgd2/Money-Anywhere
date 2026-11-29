@@ -112,11 +112,12 @@ function createServer(opts = {}) {
   if (appMode !== 'demo' && appMode !== 'user') throw new Error('APP_MODE must be demo or user');
   const govOn = appMode === 'demo' && (opts.govConnected ?? (process.env.GOV_CONNECTED === '1'));
   const demoOn = appMode === 'demo' && (opts.demo ?? (process.env.DEMO_MODE !== '0'));
+  let pitchDemo;
   if (demoOn) {
-    const pitch = readJson('fixtures/minburi-pitch-demo.json');
-    Object.assign(ref.facts, pitch.facts);
-    ref.moneyPrograms.push(...pitch.moneyPrograms);
-    Object.assign(ref.demoPersonas, pitch.demoPersonas);
+    pitchDemo = readJson('fixtures/minburi-pitch-demo.json');
+    Object.assign(ref.facts, pitchDemo.facts);
+    ref.moneyPrograms.push(...pitchDemo.moneyPrograms);
+    Object.assign(ref.demoPersonas, pitchDemo.demoPersonas);
   }
   const demoPersonas = demoOn ? { ...ref.demoPersonas, ...taxDemoPersonas, 'gov-prefill': govPrefillPersona(ref.thaid, undefined, opts.demoSourceRecords) } : {};
   const ai = opts.ai || createAi(opts.aiOptions || {});
@@ -445,11 +446,18 @@ function createServer(opts = {}) {
       .find(([word]) => text.includes(word))?.[1];
     const filters = { ...previous, ...(district ? { district: district.name, districtSource: named.length ? 'text' : 'profile' } : {}) };
     if (jobType) { filters.jobType = jobType; delete filters.skill; }
-    if (skill) { filters.skill = skill; if (!jobType) delete filters.jobType; }
-    if (/(?:ทำครัว|งานครัว|ทำอาหาร).*(?:อย่างเดียว|เท่านั้น|ได้แค่นี้)/.test(text)) filters.kitchenOnly = true;
+    const combined = /แม่บ้าน|ทำความสะอาด/.test(text) && /ทำครัว|งานครัว|ทำอาหาร/.test(text);
+    if (combined) {
+      filters.skills = ['ทำความสะอาด', 'ช่วยงานครัว', 'ทำอาหาร'].filter(value => skills.includes(value));
+      delete filters.skill; delete filters.jobType; delete filters.kitchenOnly;
+    } else if (skill) { filters.skill = skill; delete filters.skills; if (!jobType) delete filters.jobType; }
+    if (/(?:ทำครัว|งานครัว|ทำอาหาร).*(?:อย่างเดียว|เท่านั้น|ได้แค่นี้)/.test(text)) {
+      filters.kitchenOnly = true;
+      filters.skills = ['ช่วยงานครัว', 'ทำอาหาร'].filter(value => skills.includes(value));
+    }
     else if (skill && skill !== previous.skill) delete filters.kitchenOnly;
     if (shift) filters.shift = shift;
-    if (['district', 'skill', 'jobType', 'shift'].some(key => filters[key] !== previous[key])) filters.shownIds = [];
+    if (['district', 'skill', 'jobType', 'shift', 'skills'].some(key => JSON.stringify(filters[key]) !== JSON.stringify(previous[key]))) filters.shownIds = [];
     return filters;
   }
   const findIdea = id => ref.skillIdeas.find(idea => idea.id === id);
@@ -604,7 +612,7 @@ function createServer(opts = {}) {
 
   // ---- agent tools: what the AI may see and do for this one user ----
   function agentTools(d, device, context = {}) {
-    const facts = () => profileFacts(d, context).facts;
+    const facts = () => ({ ...profileFacts(d, context).facts, ...(context.floodFacts || {}) });
     const savedMoneyPlan = moneyId => {
       const task = moneyId && d.tasks.find(t => t.moneyId === moneyId);
       return task ? taskOut(task) : undefined;
@@ -622,7 +630,7 @@ function createServer(opts = {}) {
           const params = extra => {
             const q = new URLSearchParams({ group, ...extra });
             if (!js && a.q) q.set('q', a.q);
-            if (js?.skill) q.set('skill', js.skill);
+            if (js?.skill && !js?.skills?.length) q.set('skill', js.skill);
             if (js?.workMode || context.remote) q.set('workMode', js?.workMode || 'remote');
             if (js && chatJobDataMode) q.set('dataMode', chatJobDataMode);
             return q;
@@ -637,12 +645,22 @@ function createServer(opts = {}) {
             const inDistrict = search(d, params({ area: 'bangkok', district: name })).xs;
             xs = [...new Map([...pinned, ...inDistrict].map(o => [o.id, o])).values()];
           }
-          const items = xs.filter(o => (!js?.jobType || jobTypePatterns[js.jobType].test(o.title))
+          let matching = xs.filter(o => (!js?.skills || o.skills?.some(skill => js.skills.includes(skill)))
+            && (!js?.jobType || jobTypePatterns[js.jobType].test(o.title))
+            && (!(js?.skills?.includes('ทำความสะอาด') && js.skills.includes('ช่วยงานครัว')) || !/เสิร์ฟ/.test(o.title))
             && (!js?.kitchenOnly || !/เสิร์ฟ/.test(o.title))
             && (!context.sideJob || (sideJob(o) &&
             (context.spareHours === undefined || (advertisedShiftHours(o) ?? 0) <= context.spareHours)))
             && (!js?.shift || !jobShift(o).length || jobShift(o).includes(js.shift))
-            && !context.excludedJobs?.has(o.id)).slice(0, js && guardMode === 'soft' ? 5 : Math.min(5, a.limit || 3));
+            && !context.excludedJobs?.has(o.id));
+          if (js?.skills?.length > 1) {
+            const clean = matching.filter(o => o.skills?.includes('ทำความสะอาด'))
+              .sort((a, b) => Number(/แม่บ้าน|ทำความสะอาด/.test(b.title)) - Number(/แม่บ้าน|ทำความสะอาด/.test(a.title)));
+            const kitchen = matching.filter(o => !o.skills?.includes('ทำความสะอาด'));
+            matching = [];
+            while (clean.length || kitchen.length) { if (kitchen.length) matching.push(kitchen.shift()); if (clean.length) matching.push(clean.shift()); }
+          }
+          const items = matching.slice(0, js && guardMode === 'soft' ? 5 : Math.min(5, a.limit || 3));
           return { items: items.map(o => ({ id: o.id, title: o.title, money: o.money, district: o.location.district,
             workMode: o.location.workMode ?? (o.location.isRemote ? 'remote' : undefined),
             shiftUnknown: !!js?.shift && !jobShift(o).length, distanceKm: o.location.distanceKm, dataStatus: o.provenance.dataStatus })) };
@@ -750,8 +768,10 @@ function createServer(opts = {}) {
   on('POST', '/v1/me/gov-link', ({ d, device }) => { const g = govGate() || need(d, 'gov'); if (g) return g; dropGov(d); const s = govAdapter.start(device); d.gov = { status: 'pending', state: s.state }; return [201, { status: s.status, provider: govAdapter.provider, mock: true, authUrl: s.authUrl, state: s.state }]; });
   on('POST', '/v1/me/gov-link/callback', ({ d, device, body }) => {
     const g = govGate() || need(d, 'gov'); if (g) return g;
+    const pitchIdentity = demoOn && d.demoProfile?.owner === device && d.demoProfile?.persona === 'minburi-mother' ? pitchDemo.scenario.thaidMockIdentity : undefined;
+    const govProfile = pitchIdentity ? { ...d.profile, registryDistrict: pitchIdentity.registryDistrict } : d.profile || {};
     const r = d.gov.status === 'pending' && d.gov.state === body?.state
-      && govAdapter.finish(device, body.state, body.code, d.facts, d.profile || {}, opts.clock ? opts.clock() : Date.now());
+      && govAdapter.finish(device, body.state, body.code, d.facts, govProfile, opts.clock ? opts.clock() : Date.now());
     if (!r) return E(422, 'VALIDATION', 'state หรือ code ไม่ถูกต้อง');
     d.gov = r;
     if (r.identity) {
@@ -973,10 +993,14 @@ function createServer(opts = {}) {
     const sideHours = () => c.sideJobHours ?? partTimeHoursOf(d);
     const waiting = () => c.expect ? '\nกลับมาที่คำถาม: ' + c.expect.question : '';
     const turn = (reply, kind = 'in_scope', extra = {}, trace = {}) => {
+      const flood = demoOn && c.topic?.floodContext && c.topic.floodFacts;
+      const benefitLinks = flood ? money.list({ ...effectiveFacts(d), ...flood }, govData(d)).items
+        .filter(item => ['demo_flood_equipment', 'demo_flood_household'].includes(item.id) && item.status === 'check')
+        .map(item => ({ moneyId: item.id, title: item.title, status: item.status, amount: item.amount, dataStatus: item.dataStatus })) : [];
       const result = { aiStatus: 'guarded', reply: (masked ? 'ซ่อนข้อมูลส่วนตัวแล้ว\n' : '') + reply,
         ...(masked ? { maskedText: text } : {}),
         toolCalls: [], pendingActions: [], planLinks: [], memoryAdded: [], guard: { kind, policyVersion: guard.version },
-        step: c.expect || undefined, quickReplies: stepQuick(c.expect) || defaultReplies(), ...extra };
+        ...(benefitLinks.length ? { benefitLinks } : {}), step: c.expect || undefined, quickReplies: stepQuick(c.expect) || defaultReplies(), ...extra };
       if (turnNumber !== undefined) logAi(device, 'agent', result, { turnNumber, jobSearch: result.jobSearch,
         tools: result.toolCalls.map(call => call.tool), pendingActionIds: result.pendingActions.map(action => action.id), ...trace });
       return [200, result];
@@ -1012,6 +1036,7 @@ function createServer(opts = {}) {
         if (action.tool === 'update_facts') {
           const facts = action.args?.facts;
           if (!facts || typeof facts !== 'object' || Array.isArray(facts) || !Object.keys(facts).length || money.validateFacts(facts).errors.length) continue;
+          if (Object.hasOwn(facts, 'pitchFloodHomeDamaged') && action.userFloodAnswer !== true) continue;
         }
         const existing = action.tool === 'create_task' && plans.find(t => t.moneyId === action.args?.moneyId);
         if (existing) { alreadySaved.add(existing); continue; }
@@ -1020,7 +1045,9 @@ function createServer(opts = {}) {
           if (!money.route(action.args.moneyId, facts, govData(d))?.claimable) continue;
         }
         const id = 'pa' + d.seq++;
-        c.pending[id] = { ...action, turnNumber, ...(action.tool === 'save_income_goal' ? { goalVersion: c.goalVersion } : {}) };
+        c.pending[id] = { ...action, turnNumber, ...(action.tool === 'save_income_goal' ? { goalVersion: c.goalVersion } : {}),
+          ...(action.tool === 'update_facts' && Object.hasOwn(action.args?.facts || {}, 'pitchFloodHomeDamaged')
+            ? { floodVersion: c.floodVersion ?? 0, floodPrevious: effectiveFacts(d).pitchFloodHomeDamaged ?? null } : {}) };
         pendingActions.push({ id, tool: action.tool, label: action.label || tools[action.tool].label(action.args || {}) });
         if (action.args?.opportunityId) jobActions.set(action.args.opportunityId, id);
       }
@@ -1148,9 +1175,10 @@ function createServer(opts = {}) {
       const turnIds = new Set(), allTurnIds = new Set();
       const spareHours = regular ? sideHours() : undefined;
       const tools = agentTools(d, device, { ...benefitContext(benefit || {}), remote: income && c.topic.remote,
-        sideJob: regular, spareHours, excludedJobs, jobArea: income ? c.topic.jobArea : undefined, jobSearch: js });
+        sideJob: regular, spareHours, excludedJobs, jobArea: income ? c.topic.jobArea : undefined, jobSearch: js,
+        floodFacts: income && c.topic.floodContext ? c.topic.floodFacts : undefined });
       const allowed = income ? Object.fromEntries(Object.entries(tools).filter(([key]) =>
-        ['search_opportunities', 'search_bangkok_services', 'create_task', 'get_profile', ...(c.topic.floodContext ? ['get_money_overview', 'get_money_route'] : [])].includes(key))) : { ...tools };
+        ['search_opportunities', 'search_bangkok_services', 'create_task', 'get_profile', ...(c.topic.floodContext ? ['get_money_overview', 'get_money_route', 'update_facts'] : [])].includes(key))) : { ...tools };
       if (['injection', 'sensitive'].includes(kind)) delete allowed.remember;
       delete allowed.save_income_goal;
       delete allowed.plan_income_goal;
@@ -1175,7 +1203,7 @@ function createServer(opts = {}) {
       const strictNarrowed = income ? moreJobs || query === 'หางานใกล้บ้าน' ? 'หางานใกล้บ้าน' : 'ช่วยคิดทางเลือกหารายได้จากทักษะ' + (c.topic.remote ? 'ที่ทำจากบ้าน' : '')
         + (c.topic.limitedTravel ? ' เดินทางไกลไม่สะดวก' : '') : benefit && !shortAnswer.test(query) ? 'ช่วยอธิบายขั้นตอนของ ' + money.programs.find(program => program.id === benefit.id).title : query;
       const appliedFilters = income ? [js.district ? 'เขต ' + js.district : c.topic.jobArea ? 'กรุงเทพฯ' : '',
-        js.jobType && 'งาน' + js.jobType, js.skill && 'ทักษะ ' + js.skill, js.shift && 'ช่วง' + jobShiftLabels[js.shift],
+        js.jobType && 'งาน' + js.jobType, js.skill && 'ทักษะ ' + js.skill, js.skills?.length && 'ทักษะ ' + js.skills.join(' หรือ '), js.shift && 'ช่วง' + jobShiftLabels[js.shift],
         js.workMode === 'remote' && 'ทำจากบ้าน', regular && 'งานเสริม', spareHours !== undefined && 'เวลาว่าง ' + spareHours + ' ชม./สัปดาห์'].filter(Boolean) : [];
       const filterText = appliedFilters.length ? 'ตัวกรองที่ใช้: ' + appliedFilters.join(' · ') : '';
       const narrowed = guardMode === 'soft' ? [guard.mask(query), filterText].filter(Boolean).join('\n') : strictNarrowed;
@@ -1220,6 +1248,10 @@ function createServer(opts = {}) {
         if (!income) return runAssistant('เงินฉันอยู่ไหน', 'in_scope', { deterministic: true });
       }
       if (!out) out = await fallback();
+      if (income && c.topic.pendingFloodFacts && allowed.update_facts) {
+        out.pending = [...(out.pending || []).filter(action => action.tool !== 'update_facts'), { tool: 'update_facts', userFloodAnswer: true, args: { facts: c.topic.pendingFloodFacts } }];
+        c.topic.pendingFloodFacts = undefined;
+      }
       if (serviceEvidence && !out.toolCalls?.some(call => call.tool === 'search_bangkok_services')) {
         out.toolCalls = [...(out.toolCalls || []), { tool: 'search_bangkok_services' }];
       }
@@ -1242,6 +1274,10 @@ function createServer(opts = {}) {
       if (kind === 'scam' && out.aiStatus === 'fallback_rules' && income) {
         out.reply = 'ระวังงานที่ขอค่ามัดจำหรือให้โอนเงินก่อนสมัครค่ะ ตรวจผู้ว่าจ้างผ่านช่องทางทางการก่อน แล้วเลือกดูงานอื่นได้ค่ะ\n' + out.reply;
       }
+      if (income && c.topic.floodContext) {
+        out.reply = String(out.reply || '').split('\n')
+          .filter(line => !/สินเชื่อ|กู้ยืม|เงินกู้|พาณิชย์|เกษตรกร/.test(line)).join('\n');
+      }
       if (guardMode === 'soft') out.reply = guard.mask(out.reply || '');
       const result = details(out, allowed, query, [...turnIds], [...allTurnIds]);
       let { reply: generatedReply, ...extra } = result;
@@ -1257,7 +1293,8 @@ function createServer(opts = {}) {
           ...excludedJobs, ...(extra.opportunityLinks || []).map(link => link.opportunityId), ...mentionedIds
         ])];
         c.topic.jobResultIds = js.shownIds;
-        extra.jobSearch = { ...js, shownIds: undefined, excluded: excludedJobs.size, resultCount: returnedJobs.size - excludedJobs.size };
+        extra.jobSearch = { ...js, shownIds: undefined, excluded: excludedJobs.size, resultCount: returnedJobs.size - excludedJobs.size,
+          ...(regular ? { sideJob: true } : {}), ...(spareHours !== undefined ? { spareHours } : {}) };
         extra.quickReplies = returnedJobs.size > excludedJobs.size ? jobReplies() : [
           ...(js.district ? ['ค้นทั้งกรุงเทพฯ'] : []),
           ...(!js.jobType || js.skill ? ['ไม่จำกัดทักษะ'] : []),
@@ -1331,7 +1368,7 @@ function createServer(opts = {}) {
         c.topic.jobArea = { district: null }; c.topic.remote = false;
         delete c.topic.jobSearch.district; delete c.topic.jobSearch.districtSource; delete c.topic.jobSearch.workMode;
       }
-      if (text === 'ไม่จำกัดทักษะ') delete c.topic.jobSearch.skill;
+      if (text === 'ไม่จำกัดทักษะ') { delete c.topic.jobSearch.skill; delete c.topic.jobSearch.skills; delete c.topic.jobSearch.kitchenOnly; }
       if (text === 'ดูงานทุกประเภท') delete c.topic.jobSearch.jobType;
       if (text === 'ดูงานทำจากบ้าน') {
         c.topic.remote = true; c.topic.jobArea = undefined; c.topic.jobSearch.workMode = 'remote';
@@ -1346,7 +1383,15 @@ function createServer(opts = {}) {
       setStep(d, c, null);
       return runAssistant(text, 'in_scope', { income: true, moreJobs: true });
     }
-    if (guardMode === 'soft' && c.topic?.id === 'income' && c.topic.floodContext && /น้ำท่วม|น้ำเข้า|น้ำเข้าทั้ง|บ้าน.*ร้าน|ร้าน.*บ้าน/.test(text)) {
+    if (guardMode === 'soft' && c.topic?.id === 'income' && c.topic.floodContext && (/น้ำท่วม|น้ำเข้า|บ้าน.*(?:ร้าน|ท่วม|ผลกระทบ)|ร้าน.*บ้าน/.test(text) || sameQuestion?.fact === 'pitchFloodHomeDamaged')) {
+      const homeDamage = /บ้าน.{0,16}(?:ไม่ท่วม|ไม่ได้ท่วม|ไม่ได้รับผลกระทบ)|(?:ไม่ท่วม|ไม่ได้ท่วม|ไม่ได้รับผลกระทบ).{0,16}บ้าน|น้ำไม่เข้า/.test(text) ? false
+        : /น้ำเข้า.{0,16}บ้าน|น้ำเข้าทั้ง|บ้าน.{0,16}(?:น้ำเข้า|ถูกน้ำท่วม|ท่วม)/.test(text) || (sameQuestion?.fact === 'pitchFloodHomeDamaged' && /น้ำเข้า/.test(text)) ? true : undefined;
+      if (homeDamage === undefined && sameQuestion?.fact === 'pitchFloodHomeDamaged') return turn(sameQuestion.question, 'unclear');
+      if (homeDamage !== undefined && c.topic.floodFacts) {
+        c.floodVersion = (c.floodVersion || 0) + 1;
+        c.topic.floodFacts.pitchFloodHomeDamaged = homeDamage;
+        c.topic.pendingFloodFacts = { pitchFloodHomeDamaged: homeDamage };
+      }
       c.incomeQuestion = null;
       setStep(d, c, null);
       return runAssistant(text, 'in_scope', { income: true });
@@ -1391,7 +1436,11 @@ function createServer(opts = {}) {
     }
 
     if (explicit?.id === 'income') {
-      if (guardMode === 'soft' && /น้ำท่วม|อุทกภัย|ภัยพิบัติ/.test(text)) c.topic.floodContext = true;
+      if (demoOn && guardMode === 'soft' && /น้ำท่วม|อุทกภัย|ภัยพิบัติ/.test(text)) {
+        c.topic.floodContext = true;
+        c.topic.floodFacts ||= {};
+        if (/อุปกรณ์.{0,30}เสียหาย|เสียหาย.{0,30}อุปกรณ์/.test(text)) c.topic.floodFacts.pitchFloodEquipmentDamaged = true;
+      }
       if (text === intentOptions[1] && !c.incomeQuestion && c.goal?.amount && c.goal.kind) {
         return turn('แผนตามเป้าที่คุยกันอยู่ด้านบนค่ะ เลือกดูงานใกล้บ้านหรือเปลี่ยนเป้าหมายได้เลย', 'in_scope',
           { quickReplies: planReplies() });
@@ -1412,8 +1461,9 @@ function createServer(opts = {}) {
         c.topic.jobArea = named.length ? { district: named[0] } : c.topic.jobArea || (home && { district: home });
         if (!c.topic.jobArea) return askJobDistrict();
       }
-      setStep(d, c, null);
-      c.incomeQuestion = null;
+      c.incomeQuestion = c.topic.floodContext && effectiveFacts(d).pitchFloodHomeDamaged === undefined
+        ? choice('pitchFloodHomeDamaged', 'บ้านที่พักประจำอยู่ที่เดียวกับร้านไหม และน้ำเข้าตัวบ้านด้วยหรือเปล่าคะ?', undefined, 'text') : null;
+      setStep(d, c, c.incomeQuestion);
       return runAssistant(text, policy.kind, { income: true });
     }
     if (explicit) {
@@ -1558,6 +1608,8 @@ function createServer(opts = {}) {
     if (!action && !done) return E(404, 'NOT_FOUND', 'ไม่พบคำขอนี้');
     if (!body || !['confirm', 'reject'].includes(body.decision)) return E(422, 'VALIDATION', 'decision ต้องเป็น confirm หรือ reject');
     if (done) return done.decision === body.decision ? done.response : E(409, 'CONFLICT', 'ยืนยันผลของข้อเสนอนี้ไปแล้ว');
+    if (action.floodVersion !== undefined && action.floodVersion !== c.floodVersion) return E(409, 'CONFLICT', 'ข้อมูลบ้านเปลี่ยนแล้ว กรุณายืนยันคำตอบล่าสุด');
+    if (body.decision === 'confirm' && action.floodVersion !== undefined && (effectiveFacts(d).pitchFloodHomeDamaged ?? null) !== action.floodPrevious) return E(409, 'CONFLICT', 'ข้อมูลบ้านเปลี่ยนแล้ว กรุณายืนยันคำตอบล่าสุด');
     if (action.tool === 'save_income_goal' && action.goalVersion !== c.goalVersion) return E(409, 'CONFLICT', 'เป้าหมายเปลี่ยนแล้ว กรุณาใช้ข้อเสนอล่าสุด');
     let response = [200, { status: 'rejected' }];
     if (body.decision === 'confirm') {
@@ -1837,7 +1889,7 @@ function createServer(opts = {}) {
     d.consents.push({ id: 'c' + d.seq++, noticeVersion: NOTICE.version, ageConfirmed: true, purposes: Object.fromEntries(purposeIds.map(id => [id, id !== 'gov'])), at: nowIso() });
     d.profile = { ...per.profile }; const g = geo.geocode(per.profile.district); if (g) { d.profile.lat = g.lat; d.profile.lng = g.lng; }
     d.facts = { ...(per.initialAnswers || per.facts) };
-    d.demoProfile = { owner: device, checkedAt: nowIso(), identity: per.identity, records: per.records };
+    d.demoProfile = { owner: device, persona: p.id, checkedAt: nowIso(), identity: per.identity, records: per.records };
     per.tasks.forEach(oid => svc.createTask(d, { opportunityId: oid }));
     return [200, { persona: p.id, label: per.label, profile: d.profile, facts: effectiveFacts(d), taskCount: d.tasks.length, dataStatus: 'mock',
       ...(per.sources ? { identity: per.identity, sources: per.sources } : {}) }];

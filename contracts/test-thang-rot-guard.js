@@ -672,6 +672,91 @@ test('soft fallback keeps the requested district and kitchen filter', async () =
   assert.ok(follow.opportunityLinks.every(link => !link.title.includes('เสิร์ฟ')));
 });
 
+test('Min Buri mock identity is used only for the selected demo persona', async () => {
+  const api = client();
+  await api('POST', '/v1/demo/personas/minburi-mother');
+  await person(api, { gov: true });
+  const started = await api('POST', '/v1/me/gov-link', undefined, 201);
+  const linked = await api('POST', '/v1/me/gov-link/callback', { state: started.state, code: 'demo-bypass' });
+  assert.equal(linked.mock, true);
+  assert.equal(linked.identity.derived.displayName, 'นางมาลี สมมติ');
+  assert.equal(linked.identity.derived.district, 'มีนบุรี');
+});
+
+test('soft job search combines kitchen and cleaning, then narrows to kitchen', async () => {
+  const { api } = await openCatalogueChat({ server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' } });
+  await person(api, { profile: { district: 'มีนบุรี' } });
+  const convo = await chat(api);
+  const first = await convo.send('ช่วยหางานแม่บ้านหรือทำครัวในมีนบุรี');
+  assert.ok(first.jobSearch.skills.includes('ทำความสะอาด'));
+  assert.ok(first.jobSearch.skills.includes('ช่วยงานครัว'));
+  assert.ok(first.opportunityLinks.some(link => /แม่บ้าน|ทำความสะอาด/.test(link.title)));
+  assert.ok(first.opportunityLinks.some(link => /ครัว|อาหาร/.test(link.title)));
+  const second = await convo.send('ทำครัวได้อย่างเดียว');
+  assert.equal(second.jobSearch.skill, 'ช่วยงานครัว');
+  assert.deepEqual(second.jobSearch.skills, ['ช่วยงานครัว', 'ทำอาหาร']);
+  assert.ok(second.opportunityLinks.length > 0);
+  assert.ok(second.opportunityLinks.every(link => !/แม่บ้าน|เสิร์ฟ/.test(link.title)));
+});
+
+test('flood details stay in conversation until the person confirms saving', async () => {
+  const { api } = await openCatalogueChat({ server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' } });
+  await api('POST', '/v1/demo/personas/minburi-mother');
+  await person(api);
+  const convo = await chat(api);
+  const first = await convo.send('น้ำท่วมมีนบุรี อุปกรณ์ขายข้าวแกงเสียหาย ขอเงินช่วยและช่วยหางานแม่บ้านหรือทำครัว');
+  assert.equal(first.step?.fact, 'pitchFloodHomeDamaged');
+  const answer = await convo.send('อยู่ที่เดียวกันจ้ะ น้ำเข้าทั้งบ้านกับร้าน');
+  assert.deepEqual(new Set(answer.benefitLinks.map(item => item.moneyId)), new Set(['demo_flood_equipment', 'demo_flood_household']));
+  assert.equal((await api('GET', '/v1/me/facts')).pitchFloodHomeDamaged, undefined);
+  const action = answer.pendingActions.find(item => item.tool === 'update_facts');
+  assert.ok(action);
+  await api('POST', '/v1/ai/conversations/' + convo.conversationId + '/actions/' + action.id, { decision: 'confirm' });
+  assert.equal((await api('GET', '/v1/me/facts')).pitchFloodHomeDamaged, true);
+});
+
+test('changed flood answer cannot confirm an older answer', async () => {
+  const { api } = await openCatalogueChat({ server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' } });
+  await api('POST', '/v1/demo/personas/minburi-mother');
+  await person(api);
+  const convo = await chat(api);
+  await convo.send('น้ำท่วมมีนบุรี อุปกรณ์ขายข้าวแกงเสียหาย ขอเงินช่วยและช่วยหางานแม่บ้านหรือทำครัว');
+  const yes = await convo.send('น้ำเข้าทั้งบ้านกับร้าน');
+  const oldAction = yes.pendingActions.find(item => item.tool === 'update_facts');
+  const no = await convo.send('ร้านอยู่คนละที่ บ้านไม่ท่วมและไม่ได้รับผลกระทบ');
+  assert.deepEqual(no.benefitLinks.map(item => item.moneyId), ['demo_flood_equipment']);
+  await api('POST', '/v1/ai/conversations/' + convo.conversationId + '/actions/' + oldAction.id, { decision: 'confirm' }, 409);
+  assert.equal((await api('GET', '/v1/me/facts')).pitchFloodHomeDamaged, undefined);
+});
+
+test('short flood answer uses the displayed question and external edits invalidate confirmation', async () => {
+  const { api } = await openCatalogueChat({ server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' } });
+  await api('POST', '/v1/demo/personas/minburi-mother');
+  await person(api);
+  const convo = await chat(api);
+  await convo.send('น้ำท่วมมีนบุรี อุปกรณ์ขายข้าวแกงเสียหาย ขอเงินช่วยและช่วยหางานแม่บ้านหรือทำครัว');
+  const ambiguous = await convo.send('ใช่');
+  assert.equal(ambiguous.step?.fact, 'pitchFloodHomeDamaged');
+  assert.equal(ambiguous.pendingActions.some(item => item.tool === 'update_facts'), false);
+  const answer = await convo.send('ใช่ น้ำเข้าด้วย');
+  assert.ok(answer.benefitLinks.some(item => item.moneyId === 'demo_flood_household'));
+  const action = answer.pendingActions.find(item => item.tool === 'update_facts');
+  assert.ok(action);
+  await api('PATCH', '/v1/me/facts', { pitchFloodHomeDamaged: false });
+  await api('POST', '/v1/ai/conversations/' + convo.conversationId + '/actions/' + action.id, { decision: 'confirm' }, 409);
+  assert.equal((await api('GET', '/v1/me/facts')).pitchFloodHomeDamaged, false);
+});
+
+test('model cannot propose an unreported flood answer', async () => {
+  const { api } = await openCatalogueChat({ server: { guardMode: 'soft', opportunitySearchCatalogue: 'sqlite' },
+    pending: [{ tool: 'update_facts', args: { facts: { pitchFloodHomeDamaged: true } } }] });
+  await api('POST', '/v1/demo/personas/minburi-mother');
+  await person(api);
+  const turn = await (await chat(api)).send('น้ำท่วมมีนบุรี อุปกรณ์ขายข้าวแกงเสียหาย ขอเงินช่วยและช่วยหางานแม่บ้านหรือทำครัว');
+  assert.equal(turn.pendingActions.some(item => item.tool === 'update_facts'), false);
+  assert.equal((await api('GET', '/v1/me/facts')).pitchFloodHomeDamaged, undefined);
+});
+
 test('model money guard checks actual amounts, not arbitrary numbers in tool results', () => {
   const { guardMoney } = require('./adapters/agent');
   const results = [JSON.stringify({ rulesVersion: '2026-5000', items: [{ amount: { basis: 'none' }, reasons: [{ text: 'รหัส 9000' }] }, { money: { min: 14000, max: 17500 } }] })];

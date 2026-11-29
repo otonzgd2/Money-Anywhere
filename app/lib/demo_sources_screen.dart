@@ -4,6 +4,7 @@ import 'api.dart';
 import 'chat.dart';
 import 'common.dart';
 import 'profile_overview_screen.dart';
+import 'thaid.dart';
 
 const _sources = {
   'thaid': (label: 'ThaID', details: 'ชื่อ อายุ และที่อยู่ตามทะเบียนบ้าน'),
@@ -31,6 +32,53 @@ class DemoSourcesScreen extends StatefulWidget {
 class _DemoSourcesScreenState extends State<DemoSourcesScreen> {
   final Set<String> selected = {..._sources.keys};
   bool opening = false;
+
+  Future<void> _openMinburi() async {
+    if (opening) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('เริ่มเคสแม่มีนบุรี'),
+        content: const Text(
+          'เริ่มเคสจำลองใหม่และล้างข้อมูลกับแผนของเคสเดโมนี้ก่อนหน้า',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('ยกเลิก'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('เริ่มเคสใหม่'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => opening = true);
+    final demo = widget.app.forMinburiDemo();
+    try {
+      await demo.api.post('/v1/demo/personas/minburi-mother');
+      if (!mounted) return;
+      await connectThaid(context, demo);
+      if (!mounted) return;
+      setState(() => opening = false);
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => ChatScreen(
+            app: demo,
+            session: demo.chat,
+            title: 'แม่มีนบุรี · DEMO',
+          ),
+        ),
+      );
+    } on ApiException catch (error) {
+      if (mounted) toast(context, error.message);
+    } finally {
+      demo.api.close();
+      if (mounted) setState(() => opening = false);
+    }
+  }
 
   Future<void> _open(_DemoDestination destination) async {
     if (opening) return;
@@ -118,6 +166,10 @@ class _DemoSourcesScreenState extends State<DemoSourcesScreen> {
                       }),
               ),
             const SizedBox(height: 16),
+            OutlinedButton(
+              onPressed: opening ? null : _openMinburi,
+              child: const Text('เริ่มเคสแม่มีนบุรี · DEMO / MOCK'),
+            ),
             FilledButton(
               onPressed: opening ? null : () => _open(_DemoDestination.chat),
               child: const Text('ทดสอบแชต'),

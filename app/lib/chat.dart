@@ -3,10 +3,109 @@ import 'package:material_ui/material_ui.dart';
 import 'api.dart';
 import 'chat_composer.dart';
 import 'common.dart';
+import 'home_tab.dart';
 import 'opp_screen.dart';
 import 'opportunity_catalog.dart';
 import 'task_screen.dart';
 import 'thang_rot_theme.dart';
+
+class _JobResults extends StatefulWidget {
+  const _JobResults({required this.app, required this.filters});
+  final AppState app;
+  final Map<String, dynamic> filters;
+
+  @override
+  State<_JobResults> createState() => _JobResultsState();
+}
+
+class _JobResultsState extends State<_JobResults> {
+  late final Future<List<Map<String, dynamic>>> results = _load();
+
+  Future<List<Map<String, dynamic>>> _load() async {
+    final filters = widget.filters;
+    final skills = filters['skills'] is List
+        ? (filters['skills'] as List).whereType<String>().toList()
+        : [if (filters['skill'] is String) filters['skill'] as String];
+    final items = <String, Map<String, dynamic>>{};
+    final excludeServing =
+        filters['kitchenOnly'] == true ||
+        (skills.contains('ทำความสะอาด') && skills.contains('ช่วยงานครัว'));
+    for (final skill in skills.isEmpty ? [''] : skills) {
+      final path = Uri(
+        path: '/v1/opportunities',
+        queryParameters: {
+          'group': 'job',
+          'area': 'bangkok',
+          'limit': '100',
+          if (filters['district'] is String)
+            'district': filters['district'] as String,
+          if (skill.isNotEmpty) 'skill': skill,
+          if (filters['workMode'] is String)
+            'workMode': filters['workMode'] as String,
+        },
+      ).toString();
+      final response = await widget.app.api.get(path);
+      for (final entry
+          in (response['items'] as List? ?? const []).whereType<Map>()) {
+        final item = Map<String, dynamic>.from(entry);
+        final id = item['id'];
+        if (id is String &&
+            !(excludeServing && '${item['title']}'.contains('เสิร์ฟ'))) {
+          items[id] = item;
+        }
+      }
+    }
+    return items.values.toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final skills = widget.filters['skills'] is List
+        ? (widget.filters['skills'] as List).join(' หรือ ')
+        : '${widget.filters['skill'] ?? 'ทุกทักษะ'}';
+    return Scaffold(
+      appBar: AppBar(title: const Text('งานที่ตรงกับทักษะ')),
+      body: FutureBuilder<List<Map<String, dynamic>>>(
+        future: results,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(child: Text('โหลดงานไม่ได้ ลองใหม่อีกครั้ง'));
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final jobs = snapshot.data!;
+          return ListView(
+            children: [
+              ListTile(
+                title: Text('เขต ${widget.filters['district'] ?? 'ทั้งหมด'}'),
+                subtitle: Text(skills),
+              ),
+              if (jobs.isEmpty)
+                const ListTile(title: Text('ไม่พบงานตามตัวกรอง')),
+              for (final job in jobs)
+                ListTile(
+                  title: Text('${job['title']}'),
+                  subtitle: Text(
+                    '${(job['provenance'] as Map?)?['dataStatus'] == 'mock' ? 'DEMO / MOCK · ' : ''}${oppMoney(job)}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => OppScreen(
+                        app: widget.app,
+                        opportunityId: job['id'] as String,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
 
 /// The server checks each message before passing it to the AI.
 class ChatScreen extends StatefulWidget {
@@ -70,6 +169,8 @@ class _Msg {
     this.actions = const [],
     this.planLinks = const [],
     this.opportunities = const [],
+    this.benefits = const [],
+    this.hasJobSearch = false,
   });
   final bool mine;
   final String text;
@@ -77,6 +178,8 @@ class _Msg {
   final List<Map<String, dynamic>> actions;
   final List<_PlanLink> planLinks;
   final List<_OpportunityLink> opportunities;
+  final List<Map<String, dynamic>> benefits;
+  final bool hasJobSearch;
 }
 
 const _guardLabel = {
@@ -114,6 +217,7 @@ class ChatSession extends ChangeNotifier {
   final Map<String, ({String message, bool retry})> actionErrors = {};
   final Set<Uri> unavailableSources = {};
   List<String> quick = [];
+  Map<String, dynamic>? latestJobSearch;
   String? stepId;
   String? conversationId;
   String? error;
@@ -142,6 +246,7 @@ class ChatSession extends ChangeNotifier {
     actionErrors.clear();
     unavailableSources.clear();
     quick = [];
+    latestJobSearch = null;
     stepId = null;
     conversationId = null;
     questionNumber = 0;
@@ -230,6 +335,9 @@ class ChatSession extends ChangeNotifier {
             ? 'ซ่อนข้อความที่มีข้อมูลส่วนตัว'
             : text,
       );
+      if (result['jobSearch'] is Map) {
+        latestJobSearch = Map<String, dynamic>.from(result['jobSearch'] as Map);
+      }
       _msgs.add(
         _Msg(
           false,
@@ -254,6 +362,14 @@ class ChatSession extends ChangeNotifier {
               })
                 _OpportunityLink(id, title, Map<String, dynamic>.from(link)),
           ],
+          benefits: [
+            for (final link in result['benefitLinks'] as List? ?? const [])
+              if (link is Map &&
+                  link['moneyId'] is String &&
+                  link['title'] is String)
+                Map<String, dynamic>.from(link),
+          ],
+          hasJobSearch: result['jobSearch'] is Map,
         ),
       );
       quick = (result['quickReplies'] as List? ?? const []).cast<String>();
@@ -442,6 +558,28 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
+  Widget _benefitRow(Map<String, dynamic> benefit) {
+    return Card(
+      child: ListTile(
+        title: Text('${benefit['title']}'),
+        subtitle: const Text('ควรตรวจต่อ · รอตรวจยอด · DEMO / MOCK'),
+        trailing: TextButton(
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => OppScreen.money(
+                app: widget.app,
+                moneyId: benefit['moneyId'] as String,
+                summary: benefit,
+                mockAssessment: true,
+              ),
+            ),
+          ),
+          child: const Text('ดูรายละเอียด'),
+        ),
+      ),
+    );
+  }
+
   Widget _opportunityRow(_OpportunityLink link, Map<String, dynamic>? action) {
     final source = link.source;
     final saveId = action?['id'];
@@ -544,6 +682,17 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                   ),
                 ),
+                if (widget.app.pitchDemo)
+                  IconButton(
+                    tooltip: 'หน้าแรกของเดโม',
+                    color: Colors.white,
+                    icon: const Icon(Icons.home_outlined),
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => HomeTab(app: widget.app),
+                      ),
+                    ),
+                  ),
                 if (s.started)
                   TextButton.icon(
                     onPressed: sending || deciding.isNotEmpty
@@ -689,6 +838,25 @@ class _ChatScreenState extends State<ChatScreen> {
               TextButton(
                 onPressed: () => _openTask(plan.taskId),
                 child: Text(plan.label),
+              ),
+            for (final benefit in m.benefits) _benefitRow(benefit),
+            if (widget.app.pitchDemo &&
+                m.hasJobSearch &&
+                s.latestJobSearch != null &&
+                s.latestJobSearch!['jobType'] == null &&
+                s.latestJobSearch!['shift'] == null &&
+                s.latestJobSearch!['sideJob'] != true &&
+                s.latestJobSearch!['workMode'] != 'remote')
+              TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => _JobResults(
+                      app: widget.app,
+                      filters: s.latestJobSearch!,
+                    ),
+                  ),
+                ),
+                child: const Text('ดูงานตามตัวกรองล่าสุด'),
               ),
             for (final link in m.opportunities)
               _opportunityRow(link, actionsById[link.actionId]),

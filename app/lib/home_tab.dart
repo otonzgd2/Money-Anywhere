@@ -285,6 +285,14 @@ class _HomeTabState extends State<HomeTab> {
         .length;
     final planned = tasks.map((x) => x['moneyId']).whereType<String>().toSet();
     final firstThing = found.where((i) => !planned.contains(i['id'])).toList();
+    final floodBenefits = items
+        .where(
+          (item) =>
+              (item['id'] == 'demo_flood_equipment' ||
+                  item['id'] == 'demo_flood_household') &&
+              item['status'] == 'check',
+        )
+        .toList();
 
     return Scaffold(
       body: RefreshIndicator(
@@ -359,6 +367,23 @@ class _HomeTabState extends State<HomeTab> {
                       child: Center(child: CircularProgressIndicator()),
                     ),
                   if (loaded && started) ...[
+                    if (floodBenefits.isNotEmpty) ...[
+                      Text('สิทธิที่ควรตรวจต่อ', style: t.titleMedium),
+                      for (final item in floodBenefits)
+                        Card(
+                          child: ListTile(
+                            title: Text('${item['title']}'),
+                            subtitle: const Text('รอตรวจยอด · DEMO / MOCK'),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => _open(
+                              OppScreen.money(
+                                app: app,
+                                moneyId: '${item['id']}',
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                     // 1) unfinished plan → its next step; 2) otherwise the first money item not yet planned; 3) all done.
                     if (next != null)
                       _NextStepCard(

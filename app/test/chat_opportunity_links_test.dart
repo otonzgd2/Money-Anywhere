@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:money_anywhere/api.dart';
 import 'package:money_anywhere/chat.dart';
 import 'package:money_anywhere/common.dart';
+import 'package:money_anywhere/demo_sources_screen.dart';
+import 'package:money_anywhere/home_tab.dart';
 import 'package:money_anywhere/opp_screen.dart';
 import 'package:money_anywhere/task_screen.dart';
 
@@ -14,6 +16,9 @@ class _ChatApi extends Api {
   final decisions = <String>[];
   final reads = <String>[];
   final failures = <ApiException>[];
+
+  @override
+  Api forDemo(String name) => this;
 
   static const task = {
     'id': 'task-demo',
@@ -35,6 +40,9 @@ class _ChatApi extends Api {
     Object? body,
     Map<String, String>? headers,
   ]) async {
+    if (path == '/v1/demo/personas/minburi-mother') {
+      return {'dataStatus': 'mock'};
+    }
     if (path == '/v1/ai/conversations') {
       return {'conversationId': 'chat-1', 'greeting': 'พร้อมค้นงาน'};
     }
@@ -48,9 +56,79 @@ class _ChatApi extends Api {
   @override
   Future<Map<String, dynamic>> get(String path) async {
     reads.add(path);
+    if (path.startsWith('/v1/opportunities?')) {
+      final skill = Uri.parse(path).queryParameters['skill'];
+      return {
+        'items': [
+          {
+            'id': 'job-$skill',
+            'title': skill == 'ทำความสะอาด' ? 'แม่บ้าน' : 'ผู้ช่วยครัว',
+            'money': {'basis': 'none'},
+            'provenance': {'dataStatus': 'mock'},
+          },
+        ],
+      };
+    }
     if (path == '/v1/tasks/task-demo') return task;
     if (path == '/v1/tasks') return {'items': []};
     return {'id': 'job-1', 'title': 'งานธุรการ', 'category': 'job_part'};
+  }
+}
+
+class _PitchHomeApi extends Api {
+  @override
+  Future<Map<String, bool>?> currentPurposes() async => {
+    'core': true,
+    'ai': true,
+  };
+
+  @override
+  Future<Map<String, dynamic>> get(String path) async {
+    if (path == '/v1/me/facts') return {'pitchFloodHomeDamaged': true};
+    if (path == '/v1/me/gov-link') return {'status': 'not_connected'};
+    if (path == '/v1/tasks') {
+      return {
+        'items': [
+          {
+            'id': 'kitchen-task',
+            'title': 'ผู้ช่วยครัว',
+            'status': 'active',
+            'steps': ['ติดต่อผู้ประกาศ'],
+            'doneCount': 0,
+          },
+        ],
+      };
+    }
+    if (path == '/v1/money') {
+      return {
+        'summary': {'monthly': 0, 'once': 0, 'counted': 0, 'pending': 2},
+        'items': [
+          {
+            'id': 'demo_flood_equipment',
+            'title': 'อุปกรณ์ DEMO',
+            'status': 'check',
+            'amount': {'basis': 'none'},
+          },
+          {
+            'id': 'demo_flood_household',
+            'title': 'บ้าน DEMO',
+            'status': 'check',
+            'amount': {'basis': 'none'},
+          },
+        ],
+      };
+    }
+    if (path.startsWith('/v1/money/')) {
+      return {
+        'id': path.split('/').last,
+        'title': 'รายละเอียดสิทธิ',
+        'status': 'check',
+        'amount': {'basis': 'none'},
+        'documents': [],
+        'channels': [],
+      };
+    }
+    throw StateError('Unexpected GET $path');
   }
 }
 
@@ -65,23 +143,139 @@ const _job = {
   'sourceStatus': 'ok',
 };
 
-Future<void> _open(WidgetTester tester, _ChatApi api) async {
+Future<void> _open(
+  WidgetTester tester,
+  _ChatApi api, {
+  bool pitch = false,
+}) async {
   addTearDown(api.close);
   await tester.binding.setSurfaceSize(const Size(480, 900));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(
     MaterialApp(
-      home: ChatScreen(app: AppState(api), session: ChatSession()),
+      home: ChatScreen(
+        app: pitch ? AppState(api).forMinburiDemo() : AppState(api),
+        session: ChatSession(),
+      ),
     ),
   );
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField), 'หางานบางนา');
   await tester.pump();
   await tester.tap(find.byTooltip('ส่งข้อความ'));
+  if (pitch) {
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ยอมรับและส่ง'));
+  }
   await tester.pumpAndSettle();
 }
 
 void main() {
+  testWidgets('pitch job list is hidden when it cannot preserve a shift filter', (tester) async {
+    final api = _ChatApi({
+      'reply': 'งานกะเช้า',
+      'jobSearch': {'district': 'มีนบุรี', 'skill': 'ช่วยงานครัว', 'shift': 'morning'},
+    });
+    await _open(tester, api, pitch: true);
+    expect(find.text('ดูงานตามตัวกรองล่าสุด'), findsNothing);
+  });
+
+  testWidgets('pitch demo lets the person skip the mock identity connection', (
+    tester,
+  ) async {
+    final api = _ChatApi({'reply': 'พร้อม'});
+    addTearDown(api.close);
+    await tester.binding.setSurfaceSize(const Size(480, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DemoSourcesScreen(
+          app: AppState(api),
+          personaPath: '/v1/demo/personas/gov-prefill',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('เริ่มเคสแม่มีนบุรี · DEMO / MOCK'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('เริ่มเคสใหม่'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('ไม่ใช่ตอนนี้'));
+    await tester.pumpAndSettle();
+    expect(find.text('แม่มีนบุรี · DEMO'), findsOneWidget);
+    expect(find.byType(ChatScreen), findsOneWidget);
+  });
+
+  testWidgets('home keeps both flood benefits visible with a saved job', (
+    tester,
+  ) async {
+    final api = _PitchHomeApi();
+    addTearDown(api.close);
+    await tester.binding.setSurfaceSize(const Size(480, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(home: HomeTab(app: AppState(api))));
+    await tester.pumpAndSettle();
+    expect(find.text('อุปกรณ์ DEMO'), findsOneWidget);
+    expect(find.text('บ้าน DEMO'), findsOneWidget);
+    expect(find.textContaining('ผู้ช่วยครัว'), findsOneWidget);
+    await tester.tap(find.text('อุปกรณ์ DEMO'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<OppScreen>(find.byType(OppScreen)).id,
+      'demo_flood_equipment',
+    );
+  });
+
+  testWidgets('pitch job list uses the current district and both skills', (
+    tester,
+  ) async {
+    final api = _ChatApi({
+      'reply': 'พบงาน',
+      'jobSearch': {
+        'district': 'มีนบุรี',
+        'skills': ['ทำความสะอาด', 'ช่วยงานครัว'],
+      },
+    });
+    await _open(tester, api, pitch: true);
+    await tester.tap(find.text('ดูงานตามตัวกรองล่าสุด'));
+    await tester.pumpAndSettle();
+    expect(find.text('แม่บ้าน'), findsOneWidget);
+    expect(find.text('ผู้ช่วยครัว'), findsOneWidget);
+    final searches = api.reads
+        .where((path) => path.startsWith('/v1/opportunities?'))
+        .map(Uri.parse)
+        .toList();
+    expect(searches.length, 2);
+    expect(
+      searches.every((uri) => uri.queryParameters['district'] == 'มีนบุรี'),
+      isTrue,
+    );
+  });
+
+  testWidgets('opens a benefit suggested by the current conversation', (
+    tester,
+  ) async {
+    final api = _ChatApi({
+      'reply': 'มีรายการที่ควรตรวจต่อ',
+      'benefitLinks': [
+        {
+          'moneyId': 'demo_flood_equipment',
+          'title': 'ค่าเครื่องมือ DEMO',
+          'status': 'check',
+          'dataStatus': 'mock',
+          'amount': {'basis': 'none'},
+        },
+      ],
+    });
+    await _open(tester, api);
+    expect(find.textContaining('รอตรวจยอด'), findsOneWidget);
+    await tester.tap(find.text('ดูรายละเอียด'));
+    await tester.pumpAndSettle();
+    final screen = tester.widget<OppScreen>(find.byType(OppScreen));
+    expect(screen.id, 'demo_flood_equipment');
+    expect(screen.isMoney, isTrue);
+  });
+
   testWidgets('opens the source and detail from the matching result', (
     tester,
   ) async {

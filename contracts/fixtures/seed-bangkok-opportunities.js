@@ -227,7 +227,7 @@ function buildRows(now) {
 }
 
 function verifyCoverage(db) {
-  const groups = db.prepare('SELECT district, category, count(*) AS total FROM job_posting WHERE provider = ? GROUP BY district, category')
+  const groups = db.prepare("SELECT district, category, count(*) AS total FROM job_posting WHERE provider = ? AND external_id NOT LIKE 'pitch-%' GROUP BY district, category")
     .all(BANGKOK_DEMO_PROVIDER);
   const totals = new Map(groups.map(({ district, category, total }) => [district + ':' + category, total]));
   if (totals.size !== districts.length * taxonomies.categories.length || districts.length !== 50 || taxonomies.categories.length !== 10) {

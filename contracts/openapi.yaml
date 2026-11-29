@@ -1280,6 +1280,10 @@ components:
             district: { type: string }
             districtSource: { type: string, enum: [text, profile] }
             skill: { type: string }
+            skills: { type: array, items: { type: string }, description: "ค้นงานที่ตรงอย่างน้อยหนึ่งทักษะ" }
+            kitchenOnly: { type: boolean, description: "ผู้ใช้ระบุเฉพาะงานครัว" }
+            sideJob: { type: boolean }
+            spareHours: { type: number }
             jobType: { type: string, description: "Explicit occupation requested by the user" }
             workMode: { type: string }
             shift: { type: string }
@@ -1304,6 +1308,18 @@ components:
               checkedAt: { type: string, format: date-time }
               actionId: { type: string }
               savedTaskId: { type: string }
+        benefitLinks:
+          type: array
+          description: "รายการเดโมที่ควรตรวจต่อจากข้อมูลในบทสนทนา ยังไม่ยืนยันสิทธิ"
+          items:
+            type: object
+            required: [moneyId, title, status, amount, dataStatus]
+            properties:
+              moneyId: { type: string }
+              title: { type: string }
+              status: { type: string }
+              amount: { type: object }
+              dataStatus: { type: string }
         planLinks:
           type: array
           description: "แผนรับเงินที่บันทึกในโปรไฟล์ของแชต และผู้ใช้ยังไม่ได้แจ้งว่าได้รับเงิน"

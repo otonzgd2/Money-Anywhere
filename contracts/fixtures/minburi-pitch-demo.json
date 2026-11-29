@@ -1,4 +1,14 @@
 {
+  "scenario": {
+    "dataStatus": "mock",
+    "event": "เคสสมมติน้ำท่วมมีนบุรี กันยายน 2569 ร้านขายข้าวแกงและอุปกรณ์เสียหาย",
+    "homeDamageInitiallyKnown": false,
+    "thaidMockIdentity": {
+      "dataStatus": "mock",
+      "displayName": "นางมาลี สมมติ",
+      "registryDistrict": "มีนบุรี"
+    }
+  },
   "facts": {
     "pitchFloodEquipmentDamaged": {
       "question": "อุปกรณ์ประกอบอาชีพเสียหายจากน้ำท่วมหรือไม่",
@@ -55,7 +65,7 @@
     "minburi-mother": {
       "label": "แม่มีนบุรี ประสบอุทกภัย (DEMO / MOCK)",
       "profile": { "displayName": "แม่มีนบุรี (สมมติ)", "district": "มีนบุรี", "skills": ["ทำอาหาร", "ทำความสะอาด"], "hoursPerWeek": "20-40", "goals": ["ตรวจเงินที่ควรได้", "หางาน"] },
-      "facts": { "work": "ทำงานอิสระ", "pitchFloodEquipmentDamaged": true },
+      "facts": { "ageBand": "ต่ำกว่า 60", "work": "ทำงานอิสระ", "pitchFloodEquipmentDamaged": true },
       "tasks": []
     }
   }

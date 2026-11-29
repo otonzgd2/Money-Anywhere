@@ -21,8 +21,12 @@ enum DemoChatProfile {
 /// One object for the whole app. [changed] is bumped after anything that changes server data
 /// (answers, consent, tasks, delete); every tab listens and reloads (ui-states.md §5).
 class AppState {
-  AppState(this.api) : demo = false, changed = ValueNotifier(0);
-  AppState._demo(this.api, this.changed) : demo = true;
+  AppState(this.api)
+    : demo = false,
+      pitchDemo = false,
+      changed = ValueNotifier(0);
+  AppState._demo(this.api, this.changed, {this.pitchDemo = false})
+    : demo = true;
 
   final Api api;
   late final ConnectedAccounts accounts = ConnectedAccounts(api);
@@ -30,6 +34,7 @@ class AppState {
   Future<void>? onboardingWrite;
   bool deletingData = false;
   final bool demo;
+  final bool pitchDemo;
   bool startupDemoEnabled = false;
   bool get allowsDemo => demo || startupDemoEnabled;
   final ChatSession chat = ChatSession();
@@ -44,6 +49,9 @@ class AppState {
 
   AppState forDemoChat(DemoChatProfile profile) =>
       AppState._demo(api.forDemo(profile.deviceSuffix), changed);
+
+  AppState forMinburiDemo() =>
+      AppState._demo(api.forDemo('minburi-pitch'), changed, pitchDemo: true);
 
   void bump() => changed.value++;
   void goTab(AppTab destination, {String? group}) {
