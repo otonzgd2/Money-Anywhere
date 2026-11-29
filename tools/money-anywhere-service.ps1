@@ -111,6 +111,8 @@ try {
         Invoke-Native $wrapper @('install')
     }
     Set-Service -Name $serviceName -StartupType Automatic
+    Invoke-Native sc.exe @('failure', $serviceName, 'reset=', '86400', 'actions=', 'restart/5000/restart/15000/restart/30000')
+    Invoke-Native sc.exe @('failureflag', $serviceName, '1')
     Start-Service -Name $serviceName
 
     # Check that the listener belongs to a Node child of this service wrapper.

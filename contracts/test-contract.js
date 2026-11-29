@@ -58,6 +58,16 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
   const partner = client(base, { 'X-Api-Key': 'test-key' });
 
   // System and conventions
+  const disconnectedRequest = {
+    method: 'POST',
+    url: '/v1/health',
+    async *[Symbol.asyncIterator]() {
+      throw Object.assign(new Error('aborted'), { code: 'ECONNRESET' });
+    },
+  };
+  const handleRequest = server.listeners('request')[0];
+  const handledDisconnect = await handleRequest(disconnectedRequest, { destroyed: true }).then(() => true, () => false);
+  check('an interrupted request body does not reject the HTTP handler', handledDisconnect);
   const miss = await noDevice('getProfile', { expect: 400 });
   check('missing X-Device-Id is rejected with MISSING_DEVICE', miss.data && miss.data.code === 'MISSING_DEVICE');
   const health = await call('getHealth', { expect: 200 });

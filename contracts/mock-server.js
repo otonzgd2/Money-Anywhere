@@ -1785,7 +1785,14 @@ function createServer(opts = {}) {
       res.writeHead(200, { 'Content-Type': type + '; charset=utf-8', 'Referrer-Policy': 'no-referrer' });
       return res.end(content);
     }
-    let raw = ''; for await (const c of req) raw += c;
+    let raw = '';
+    try {
+      for await (const chunk of req) raw += chunk;
+    } catch (error) {
+      if (req.destroyed || res.destroyed || error.code === 'ECONNRESET') return;
+      if (opts.debug) console.error(error);
+      return send(...E(400, 'VALIDATION', 'อ่านข้อมูลคำขอไม่ได้'));
+    }
     let body; try { body = raw ? JSON.parse(raw) : undefined; } catch { return send(...E(400, 'VALIDATION', 'JSON ไม่ถูกต้อง')); }
     for (const r of R) {
       const m = r.method === req.method && u.pathname.match(r.re); if (!m) continue;
