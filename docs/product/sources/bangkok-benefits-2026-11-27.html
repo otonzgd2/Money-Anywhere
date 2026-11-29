@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>สิทธิและบริการสำหรับคนตกงาน ผู้สูงอายุ และผู้พิการในกรุงเทพมหานคร</title>
   <style>
@@ -14,11 +14,11 @@
     }
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
-    html { scroll-padding-top:5rem; }
+    html { scroll-padding-top:1rem; }
     body { margin:0; color:var(--ink); background:var(--paper); font: 1.06rem/1.65 system-ui, "Noto Sans Thai", sans-serif; }
     header { background:linear-gradient(135deg,var(--accent),#0b4fd6); color:white; border-radius:0 0 22px 22px; }
-    .container { width:min(100% - 2rem, 92rem); margin-inline:auto; }
-    .intro { padding-block:2rem; }
+    .container { width:100%; max-width:96rem; margin-inline:auto; padding-inline:max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+    .intro { padding-block:1.3rem; }
     h1 { font-size:clamp(1.55rem, 4vw, 2.6rem); line-height:1.36; margin:.6rem 0; max-width:34ch; }
     h2 { font-size:clamp(1.25rem, 3vw, 1.7rem); line-height:1.4; margin:0; }
     p { margin:.55rem 0; }
@@ -26,63 +26,91 @@
     header p { max-width:72ch; }
     main { padding-block:1.6rem 2rem; }
     a { color:var(--link); text-underline-offset: .2em; }
-    a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, .table:focus-visible {
+    a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, .table:focus-visible, .benefit:focus-visible {
       outline:3px solid #a64f00; outline-offset:3px;
     }
-    .quick-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.7rem; padding:0; margin:.7rem 0 1.5rem; list-style:none; }
+    .quick-links { display:grid; grid-template-columns:1fr; gap:.7rem; padding:0; margin:.7rem 0 1.5rem; list-style:none; }
     .quick-links a { display:block; min-height:44px; background:var(--panel); border:1px solid var(--border); border-radius:1rem; padding:.75rem .9rem; text-decoration:none; height:100%; }
     .quick-links a:hover strong { text-decoration:underline; }
     .quick-links span { display:block; color:var(--muted); }
-    .controls { display:grid; grid-template-columns:minmax(12rem, 2fr) repeat(2, minmax(10rem, 1fr)) auto; align-items:end; gap:.75rem; padding:.9rem; border:1px solid var(--border); border-radius:.7rem; background:var(--panel); }
-    .controls label { display:grid; gap:.25rem; font-weight:650; }
-    input, select, button { width:100%; min-height:2.8rem; font:inherit; color:var(--ink); border:1px solid #879fa1; border-radius:.4rem; background:white; padding:.35rem .65rem; }
-    button { cursor:pointer; font-weight:700; color:var(--link); }
+    .controls { display:grid; grid-template-columns:minmax(0,1fr); align-items:end; gap:.75rem; }
+    .controls label { display:grid; min-width:0; gap:.25rem; font-weight:650; }
+    input, select, button { width:100%; min-width:0; min-height:44px; font:inherit; color:var(--ink); border:1px solid #879fa1; border-radius:.5rem; background:white; padding:.45rem .65rem; }
+    button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; cursor:pointer; font-weight:700; color:var(--link); }
+    button svg { width:1.15rem; height:1.15rem; flex-shrink:0; }
     .heading { margin:1.35rem 0 .65rem; }
     .count { font-weight:700; }
     .note { color:var(--muted); }
-    .table { background:var(--panel); border:1px solid var(--border); border-radius:.6rem; overflow:auto; max-height:74vh; }
-    table { border-collapse:separate; border-spacing:0; min-width:94rem; width:100%; }
-    thead th { position:sticky; top:0; z-index:1; text-align:left; background:#e1eef0; }
-    th, td { padding:.68rem .8rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); border-right:1px solid #e5ecec; }
-    .benefit { min-width:12rem; font-weight:750; }
-    .amount { background:var(--mint); color:#144a37; min-width:13rem; }
-    thead .amount { background:var(--mint-head); }
-    .group { min-width:9rem; }
-    .scope { min-width:9rem; }
-    .eligibility, .contact { min-width:13rem; }
-    .documents, .sources { min-width:12rem; }
+    .table { min-width:0; }
+    table, tbody, tbody tr, tbody th, td { display:block; width:100%; min-width:0; }
+    table { border-collapse:separate; border-spacing:0; }
+    thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    tbody tr { background:var(--panel); border:1px solid var(--border); border-radius:.8rem; margin-bottom:.85rem; scroll-margin-top:1rem; }
+    th, td { padding:.6rem .75rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--border); overflow-wrap:anywhere; }
+    .benefit { font-size:1.2rem; font-weight:750; border-radius:.8rem .8rem 0 0; }
+    .amount { background:var(--mint); color:#144a37; }
+    td:not(.group)::before { content:attr(data-label); display:block; font-size:.91rem; color:var(--muted); font-weight:700; }
+    td:last-child { border-bottom:0; }
+    .detail-toggle { margin-top:.65rem; border-color:#b8c9e6; background:#f1f6ff; }
+    .detail-toggle::after { content:""; width:.5rem; height:.5rem; border-right:2px solid; border-bottom:2px solid; transform:translateY(-2px) rotate(45deg); margin-left:.25rem; }
+    .detail-toggle[aria-expanded="true"]::after { transform:translateY(2px) rotate(225deg); }
+    tr[data-expanded="false"] .detail-cell { display:none; }
     .tags { display:flex; flex-wrap:wrap; gap:.3rem; }
     .tag { display:inline-block; white-space:nowrap; padding:.12rem .48rem; border:1px solid var(--border); border-radius:1rem; background:#f4f8f8; }
     .kind { display:block; color:var(--muted); }
-    tr:target > * { border-top:3px solid #297a74; }
+    tr:target { outline:2px solid #297a74; outline-offset:2px; }
     .sources-list { margin:0; padding-inline-start:1.2em; }
+    .sources-list a, footer a { display:inline-flex; align-items:center; min-height:44px; padding-block:.4rem; overflow-wrap:anywhere; }
     .sources-list li + li { margin-top:.25rem; }
     .empty { padding:1rem; border:1px solid var(--border); background:white; border-radius:.5rem; }
+    .empty button { margin-top:.65rem; width:auto; }
     footer { padding:1.25rem 0; }
-    @media (max-width:56rem) {
+    @media (min-width:40rem) {
+      .container { padding-inline:1.5rem; }
       .controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .controls label:first-child { grid-column:1 / -1; }
+      .controls > button { grid-column:1 / -1; justify-self:start; width:auto; }
+      .quick-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      tbody { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; }
+      tbody tr { margin-bottom:0; }
     }
-    @media (max-width:42rem) {
-      .container { width:calc(100% - 1.25rem); }
-      .intro { padding-block:1.3rem; }
-      .quick-links { grid-template-columns:1fr; }
-      .table { overflow:visible; border:0; max-height:none; background:transparent; }
-      table, tbody, tr, tbody th, td { display:block; width:100%; min-width:0 !important; }
-      thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
-      tbody tr { background:var(--panel); border:1px solid var(--border); border-radius:.6rem; margin-bottom:.85rem; overflow:hidden; scroll-margin-top:1rem; }
-      tbody th, td { border-right:0; padding:.54rem .7rem; }
-      .benefit { font-size:1.24rem; }
-      td:not(.group)::before { content:attr(data-label); display:block; font-size:.91rem; color:var(--muted); font-weight:700; }
-      td:last-child { border-bottom:0; }
-      tr:target > :not(:first-child) { border-top:0; }
+    @media (min-width:64rem) {
+      .intro { padding-block:2rem; }
+      .controls { grid-template-columns:minmax(12rem,2fr) repeat(2,minmax(0,1fr)) auto; padding:1rem; border:1px solid var(--border); border-radius:.8rem; background:var(--panel); }
+      .controls label:first-child, .controls > button { grid-column:auto; }
+    }
+    @media screen and (min-width:96rem) {
+      .table { background:var(--panel); border:1px solid var(--border); border-radius:.6rem; overflow:auto; max-height:80vh; scroll-padding-top:5.5rem; }
+      table { display:table; min-width:88rem; }
+      thead { position:static; display:table-header-group; width:auto; height:auto; clip-path:none; overflow:visible; }
+      thead tr, tbody tr { display:table-row; }
+      tbody { display:table-row-group; }
+      tbody th, td, tr[data-expanded="false"] .detail-cell { display:table-cell; width:auto; }
+      thead th { position:sticky; top:0; z-index:1; background:#e1eef0; }
+      thead .amount { background:var(--mint-head); }
+      th, td { padding:.68rem .8rem; border-right:1px solid var(--border); }
+      .benefit { min-width:12rem; font-size:inherit; border-radius:0; }
+      .amount, .eligibility, .contact { min-width:12rem; }
+      .group, .scope { min-width:8rem; }
+      .documents, .sources { min-width:10rem; }
+      td:not(.group)::before, .detail-toggle { display:none; }
+      tr:target { outline:0; }
+      tr:target > * { border-top:3px solid #297a74; }
     }
     @media print {
       body, header { color:#000; background:#fff; font-size:10pt; }
-      .controls, .quick-links, footer a { display:none !important; }
+      .controls, .quick-links, .detail-toggle, .empty, footer a { display:none !important; }
       .table { max-height:none; overflow:visible; }
-      table { min-width:0; }
-      thead th { position:static; }
+      table { display:table; min-width:0; }
+      thead { display:table-header-group; position:static; width:auto; height:auto; clip-path:none; overflow:visible; }
+      tbody { display:table-row-group; }
+      thead tr, tbody tr { display:table-row; }
+      tbody th, td, tr[data-expanded="false"] .detail-cell { display:table-cell; width:auto; }
+      td:not(.group)::before { display:none; }
+      .benefit { font-size:inherit; }
+      th, td { padding:.4rem; }
+      .sources-list a { display:inline; min-height:0; padding:0; }
+      tr:target { outline:0; }
       tr { break-inside:avoid; }
     }
   </style>
@@ -121,16 +149,16 @@
           <option value="bma">บริการใน กทม.</option>
         </select>
       </label>
-      <button type="reset">ล้างตัวกรอง</button>
+      <button type="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>ล้างตัวกรอง</button>
     </form>
     <section aria-labelledby="table-heading">
       <div class="heading">
-        <h2 id="table-heading">ตารางสิทธิและบริการ</h2>
+        <h2 id="table-heading">สิทธิและบริการทั้งหมด</h2>
         <p id="result-count" class="count" role="status" aria-live="polite">แสดง 25 จาก 25 รายการ</p>
         <p class="note">เลือกกลุ่มเพื่อดูรายการที่เกี่ยวข้อง รายการหนึ่งอาจแสดงได้หลายกลุ่ม ก่อนยื่นเรื่องให้ตรวจทะเบียนบ้านหรือพื้นที่รับผิดชอบและเอกสารในคู่มือของหน่วยงาน</p>
       </div>
-      <p id="empty" class="empty" hidden>ไม่พบรายการตรงกับคำค้นหาหรือตัวกรอง</p>
-      <div class="table" tabindex="0" role="region" aria-labelledby="table-heading">
+      <div id="empty" class="empty" hidden><p>ไม่พบรายการตรงกับคำค้นหาหรือตัวกรอง</p><button type="button" id="clear-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>ล้างตัวกรองและค้นหาใหม่</button></div>
+      <div class="table" role="region" aria-labelledby="table-heading">
         <table role="table">
           <thead role="rowgroup"><tr role="row"><th scope="col">สิทธิหรือบริการ</th><th scope="col">กลุ่ม</th><th scope="col" class="amount">เงินหรือค่าใช้จ่าย</th><th scope="col">ขอบเขตบริการ</th><th scope="col">ใครใช้ได้</th><th scope="col">ติดต่อในกรุงเทพฯ</th><th scope="col">เอกสารที่ควรเตรียม</th><th scope="col">แหล่งอ้างอิง</th></tr></thead>
           <tbody role="rowgroup">
@@ -408,6 +436,37 @@
       text: normalize(element.textContent),
     }));
 
+    function setExpanded(row, expanded) {
+      row.element.dataset.expanded = String(expanded);
+      row.toggle.setAttribute('aria-expanded', String(expanded));
+      row.toggle.textContent = expanded ? 'ย่อรายละเอียด' : 'ดูรายละเอียด';
+      row.toggle.setAttribute('aria-label', row.toggle.textContent + ' ' + row.title.textContent);
+    }
+
+    for (const row of rows) {
+      row.title = row.element.querySelector('.benefit');
+      row.title.tabIndex = -1;
+      // Preserve table semantics when CSS presents the same records as cards.
+      row.element.setAttribute('role', 'row');
+      for (const cell of row.element.cells) {
+        cell.setAttribute('role', cell.tagName === 'TH' ? 'rowheader' : 'cell');
+      }
+      const details = row.element.querySelectorAll('.eligibility, .contact, .documents, .sources');
+      for (const cell of details) {
+        cell.id = row.element.id + '-' + cell.className;
+        cell.classList.add('detail-cell');
+      }
+      row.toggle = document.createElement('button');
+      row.toggle.type = 'button';
+      row.toggle.className = 'detail-toggle';
+      row.toggle.setAttribute('aria-controls', Array.from(details, cell => cell.id).join(' '));
+      row.toggle.addEventListener('click', () => {
+        setExpanded(row, row.toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      row.element.querySelector('.scope').append(row.toggle);
+      setExpanded(row, false);
+    }
+
     function updateResults() {
       const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
       let visible = 0;
@@ -428,14 +487,43 @@
     filters.addEventListener('input', updateResults);
     filters.addEventListener('change', updateResults);
     filters.addEventListener('reset', () => requestAnimationFrame(updateResults));
-    for (const shortcut of document.querySelectorAll('.quick-links a')) {
-      shortcut.addEventListener('click', () => {
-        filters.reset();
-        updateResults();
+
+    function openBenefit(id) {
+      const row = rows.find(row => row.element.id === id);
+      if (!row) return;
+      filters.reset();
+      updateResults();
+      setExpanded(row, true);
+      requestAnimationFrame(() => {
+        row.title.focus({ preventScroll:true });
+        row.element.scrollIntoView({ block:'start' });
       });
     }
+
+    for (const shortcut of document.querySelectorAll('.quick-links a')) {
+      shortcut.addEventListener('click', event => {
+        event.preventDefault();
+        if (location.hash !== shortcut.hash) history.pushState(null, '', shortcut.hash);
+        openBenefit(shortcut.hash.slice(1));
+      });
+    }
+    window.addEventListener('hashchange', () => openBenefit(location.hash.slice(1)));
+    document.querySelector('#clear-empty').addEventListener('click', () => {
+      filters.reset();
+      updateResults();
+      query.focus();
+    });
+    const desktop = window.matchMedia('(min-width:96rem)');
+    const tableRegion = document.querySelector('.table');
+    function updateTableFocus() {
+      if (desktop.matches) tableRegion.tabIndex = 0;
+      else tableRegion.removeAttribute('tabindex');
+    }
+    desktop.addEventListener('change', updateTableFocus);
+    updateTableFocus();
     filters.hidden = false;
     updateResults();
+    openBenefit(location.hash.slice(1));
   </script>
 </body>
 </html>
