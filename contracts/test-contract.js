@@ -1043,7 +1043,19 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
     check('Bangkok seed adds 5,100 entries over 50 districts and 10 categories without duplicating on repeat',
       bangkokSeed.inserted === 5100 && bangkokSeed.districts === 50 && bangkokSeed.categories === 10
       && seedBangkokOpportunities(jobDbFile).inserted === 0);
-    jobServer = createServer({ jobDbFile, jobs: false, demo: true });
+    const bangNaSource = 'https://gov.bangkok.go.th/ServiceDetail?id=test-grant';
+    const bangNaSummary = 'รายละเอียดทุนที่สำนักงานเขตบางนา';
+    const bangNaDb = new DatabaseSync(jobDbFile);
+    try {
+      bangNaDb.exec(fs.readFileSync(path.join(__dirname, '../docs/entities/database-script/003_create_bang_na_opportunities.sql'), 'utf8'));
+      bangNaDb.prepare('INSERT INTO bang_na_opportunity (title, summary, source_url) VALUES (?, ?, ?)')
+        .run('ทุนประกอบอาชีพเขตบางนา', bangNaSummary, bangNaSource);
+      bangNaDb.prepare('INSERT INTO bang_na_opportunity_category (source_url, category) VALUES (?, ?)')
+        .run(bangNaSource, 'grant');
+    } finally {
+      bangNaDb.close();
+    }
+    jobServer = createServer({ jobDbFile, jobs: false, demo: true, opportunitySearchCatalogue: 'sqlite' });
     const mockBase = await listen(jobServer);
     const bangkokClient = client(mockBase, { 'X-Device-Id': 'device-bangkok-mock' });
     const bangNaGrants = (await bangkokClient('searchOpportunities', {
@@ -1078,10 +1090,41 @@ const NOTICE = require('./fixtures/reference.json').privacyNotice.version;
       && sample.location.precision === 'city' && Number.isFinite(sample.location.lat) && Number.isFinite(sample.location.lng)
       && info.ok && info.headers.get('content-type').startsWith('text/html') && (await info.text()).includes('DEMO / MOCK'));
     const realData = (await bangkokClient('searchOpportunities', {
-      query: { district: 'บางนา', category: 'grant', dataMode: 'real', includeDistrictPins: true }, expect: 200
+      query: { area: 'bangkok', districtCode: '1047', category: 'grant', dataMode: 'real', includeDistrictPins: true }, expect: 200
     })).data;
     check('Bangkok demo records and district markers are excluded from real data searches',
       realData.districtPins.length === 0 && realData.items.every(item => item.provenance.provider !== BANGKOK_DEMO_PROVIDER));
+    const bangNaGrant = realData.items.find(item => item.provenance.sourceUrl === bangNaSource);
+    check('Bang Na curated SQLite data is available to the app with district and category filters',
+      bangNaGrant?.summary === bangNaSummary && bangNaGrant.provenance.dataStatus === 'curated'
+      && bangNaGrant.location.districtCode === '1047' && bangNaGrant.category === 'grant');
+    if (bangNaGrant) {
+      const { data: detail } = await bangkokClient('getOpportunity', { params: { id: bangNaGrant.id }, expect: 200 });
+      check('Bang Na detail retains the seeded summary and original link',
+        detail.summary === bangNaSummary && detail.provenance.sourceUrl === bangNaSource);
+    }
+    const sqliteJobs = (await bangkokClient('searchOpportunities', {
+      query: { area: 'bangkok', category: 'job_full', catalogue: 'sqlite', limit: 100 }, expect: 200
+    })).data;
+    check('SQLite opportunity search excludes both mock and curated JSON fixtures',
+      sqliteJobs.items.some(item => item.provenance.provider === BANGKOK_DEMO_PROVIDER)
+      && sqliteJobs.items.every(item => !['mock', 'official'].includes(item.provenance.provider)));
+    const allJobs = (await bangkokClient('searchOpportunities', {
+      query: { area: 'bangkok', category: 'job_full', catalogue: 'all', limit: 100 }, expect: 200
+    })).data;
+    check('Explicit all-catalogue search still returns the original JSON fixtures',
+      allJobs.items.some(item => item.id === 'mock_j3') && allJobs.items.some(item => item.id === 'official_doe_smartjob'));
+    const clearBangNa = new DatabaseSync(jobDbFile);
+    try {
+      clearBangNa.exec('PRAGMA foreign_keys = ON; DELETE FROM bang_na_opportunity');
+    } finally {
+      clearBangNa.close();
+    }
+    const cleared = (await bangkokClient('searchOpportunities', {
+      query: { area: 'bangkok', districtCode: '1047', category: 'grant', dataMode: 'real' }, expect: 200
+    })).data;
+    check('Clearing SQLite removes Bang Na results without a server restart', cleared.totalCount === 0);
+    if (bangNaGrant) await bangkokClient('getOpportunity', { params: { id: bangNaGrant.id }, expect: 404 });
   } finally {
     if (jobServer?.listening) await new Promise(resolve => jobServer.close(resolve));
     if (fs.existsSync(jobDbFile)) fs.unlinkSync(jobDbFile);

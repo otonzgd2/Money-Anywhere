@@ -331,6 +331,7 @@ paths:
         - { name: q, in: query, schema: { type: string } }
         - { name: group, in: query, schema: { type: string, description: "map group id or all" } }
         - { name: dataMode, in: query, schema: { type: string, enum: [all, real, mock], default: all }, description: "real includes live, curated and open_data" }
+        - { name: catalogue, in: query, schema: { type: string, enum: [all, sqlite] }, description: "sqlite returns only rows from the SQLite catalogue. The local app server defaults to sqlite. all includes other sources." }
         - { name: category, in: query, schema: { type: string, description: "one of the 10 categories" } }
         - { name: province, in: query, schema: { type: string }, description: "Matches a provider-supplied province." }
         - { name: district, in: query, schema: { type: string }, description: "Matches a provider-supplied district." }

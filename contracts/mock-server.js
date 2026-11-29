@@ -41,11 +41,13 @@ const { intentQuestion, intentOptions, benefitOptions, expense, jobRequest, mont
 const { resolveProfileFacts } = require('./adapters/profile-facts');
 const { openJobCatalogue, collapseJobListings, normalizeJobText, jobDedupKey, reviewScamSignals, REPORT_HIDE_REASON,
   BANGKOK_DEMO_PROVIDER, BANGKOK_INFO_PATH } = require('./adapters/job-catalogue');
+const { localCatalogueFile, loadBangNaOpportunities } = require('./adapters/bang-na-catalogue');
 const { createJobSync, createDemoJobSync, createJobPush, JobFeedError, DEMO_JOB_PROVIDER, JOB_REFRESH_MINUTES, WORK_MODES } = require('./adapters/job-sync');
 const { readJobFileFeeds } = require('./adapters/job-file-feed');
 const { JOBICY_SOURCE, createJobicyFeed } = require('./adapters/jobicy');
 
 const DIR = __dirname;
+const BANG_NA_PROVIDER = 'bma_bang_na';
 const readJson = f => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const nowIso = () => new Date().toISOString();
 const daysAgo = d => d ? Math.max(0, Math.round((Date.now() - new Date(d)) / 864e5)) : undefined;
@@ -132,6 +134,7 @@ function createServer(opts = {}) {
 
   // ---- shared catalogue ----
   const opps = new Map();
+  const bangNaFile = opts.bangNaDbFile || opts.jobDbFile;
   const fileFeeds = readJobFileFeeds(opts.jobFeedsFile, opts.fetch);
   if (opts.jobicySync && !opts.jobDbFile) throw new Error('JOBICY_SYNC requires JOB_DB_FILE');
   if (fileFeeds.length && !opts.jobDbFile) throw new Error('JOB_FEEDS_FILE requires JOB_DB_FILE');
@@ -143,7 +146,7 @@ function createServer(opts = {}) {
     clock: opts.jobClock
   };
   const sqliteRefreshJobs = new Map();
-  if (jobCatalogue) {
+  if (jobCatalogue && opts.demoJobRefresh !== false) {
     const mockJobRefresh = createDemoJobSync({
       ...syncOptions,
       feedFile: opts.mockJobFeedFile || path.join(DIR, 'fixtures/opportunities-mock.json'),
@@ -174,13 +177,18 @@ function createServer(opts = {}) {
   const pushJobs = jobCatalogue && createJobPush(syncOptions);
   const sqliteProviders = new Set([...(jobCatalogue?.providers() || []), ...sqliteRefreshJobs.keys()]);
   const isLegacy = opportunity => !sqliteProviders.has(opportunity.provenance.provider);
+  const bangNaValues = () => loadBangNaOpportunities(bangNaFile, ref.taxonomies.categories)
+    .map(item => opportunityFromInput(BANG_NA_PROVIDER, 'curated', 'เว็บไซต์กรุงเทพมหานคร', item));
+  const sqliteOpportunityValues = () => (jobCatalogue?.all() || []).concat(bangNaValues());
   const opportunityValues = () => {
-    const legacy = [...opps.values()];
-    if (!jobCatalogue) return legacy;
+    const legacy = [...opps.values()].filter(isLegacy);
+    const combined = legacy.concat(sqliteOpportunityValues());
+    if (!jobCatalogue) return combined;
     const rank = opportunity => fixtureOrder.get(opportunity.id) ?? fixtureOrder.size;
-    return legacy.filter(isLegacy).concat(jobCatalogue.all()).sort((a, b) => rank(a) - rank(b));
+    return combined.sort((a, b) => rank(a) - rank(b));
   };
   const findOpportunity = id => {
+    if (typeof id === 'string' && id.startsWith(BANG_NA_PROVIDER + '_')) return bangNaValues().find(o => o.id === id);
     const legacy = opps.get(id);
     if (legacy && isLegacy(legacy)) return legacy;
     return jobCatalogue?.get(id);
@@ -199,14 +207,11 @@ function createServer(opts = {}) {
   const reports = [], hiddenByReports = new Set();
   // A10: the same listing from two sources is kept once (first source wins). Key = title + organisation, ignoring
   // spacing, punctuation and bracketed notes.
-  function upsert(provider, dataStatus, attribution, input) {
-    const id = provider + '_' + input.externalId, key = jobDedupKey(input);
-    const legacyDuplicate = [...opps.values()].find(o => isLegacy(o) && o.provenance.provider !== provider && jobDedupKey(o) === key);
-    const duplicate = legacyDuplicate || jobCatalogue?.findDuplicate(key, provider);
-    if (duplicate) return { id: duplicate.id, merged: true };
+  function opportunityFromInput(provider, dataStatus, attribution, input) {
+    const id = provider + '_' + input.externalId;
     const reasons = scam(input.title + ' ' + (input.conditions || []).join(' ') + ' ' + (input.suspiciousText || ''));
     if (hiddenByReports.has(id)) reasons.push(REPORT_HIDE_REASON);
-    opps.set(id, {
+    return {
       id, title: input.title, organization: input.organization, category: input.category, mapGroup: input.mapGroup,
       location: input.location ? withoutCoordinateSource(input.location) : { precision: 'none' },
       locations: input.locations?.map(withoutCoordinateSource),
@@ -217,8 +222,16 @@ function createServer(opts = {}) {
       provenance: { provider, dataStatus, sourceUrl: input.sourceUrl, updatedAt: input.updatedAt, expiresAt: input.expiresAt, fetchedAt: nowIso(), ageDays: daysAgo(input.updatedAt), attribution },
       suspicious: reasons.length > 0, suspiciousReasons: reasons, checklistTemplateId: input.category,
       skills: Array.isArray(input.skills) && input.skills.length ? input.skills : undefined, forOlder: input.forOlder || undefined
-    });
-    return { id, merged: false };
+    };
+  }
+  function upsert(provider, dataStatus, attribution, input) {
+    const key = jobDedupKey(input);
+    const legacyDuplicate = [...opps.values()].find(o => isLegacy(o) && o.provenance.provider !== provider && jobDedupKey(o) === key);
+    const duplicate = legacyDuplicate || jobCatalogue?.findDuplicate(key, provider);
+    if (duplicate) return { id: duplicate.id, merged: true };
+    const opportunity = opportunityFromInput(provider, dataStatus, attribution, input);
+    opps.set(opportunity.id, opportunity);
+    return { id: opportunity.id, merged: false };
   }
   fx.items.forEach(r => upsert('mock', 'mock', 'DEMO / MOCK', {
     externalId: r.id.replace(/^mock_/, ''), title: r.title, organization: r.organization, category: r.category, mapGroup: r.mapGroup,
@@ -289,10 +302,11 @@ function createServer(opts = {}) {
   if (saved) {
     if ((saved.appMode ?? 'demo') !== appMode) throw new Error('DATA_FILE belongs to a different APP_MODE');
     readDevices(saved).forEach(([id, d]) => devices.set(id, d));
-    (saved.ingested || []).forEach(o => opps.set(o.id, o));
+    const savedOpportunities = (saved.ingested || []).filter(o => o.provenance.provider !== BANG_NA_PROVIDER);
+    savedOpportunities.forEach(o => opps.set(o.id, o));
     reports.push(...(saved.reports || [])); (saved.hiddenByReports || []).forEach(x => hiddenByReports.add(x));
     notifier.restore(saved.reminders);
-    for (const o of saved.ingested || []) if (!srcState.some(s => s.provider === o.provenance.provider))
+    for (const o of savedOpportunities) if (!srcState.some(s => s.provider === o.provenance.provider))
       srcState.push({ provider: o.provenance.provider, name: o.provenance.provider, kind: 'ส่งเข้าผ่าน Integrations', attribution: o.provenance.attribution, direction: 'push', state: 'ok' });
     srcState.forEach(s => { s.itemCount = [...opps.values()].filter(o => o.provenance.provider === s.provider).length; });
   }
@@ -419,7 +433,7 @@ function createServer(opts = {}) {
   }
 
   // ---- shared services (used by HTTP routes and by the AI agent) ----
-  function search(d, q) {
+  function search(d, q, catalogue = 'all') {
     const c = searchPoint(d, q), r = q.has('radiusKm') ? +q.get('radiusKm') : 5, group = q.get('group') || 'all', cat = q.get('category'), text = (q.get('q') || '').trim();
     const onlyMoney = q.get('onlyMoney') === 'true', showSus = q.get('showSuspicious') === 'true', sort = q.get('sort') || 'near';
     const key = { near: o => o.location.distanceKm ?? 1e9, money: o => -(o.money.max ?? -1), fresh: o => o.provenance.ageDays ?? 1e9 }[sort];
@@ -428,7 +442,8 @@ function createServer(opts = {}) {
     const bangkok = q.get('area') === 'bangkok';
     const province = normalizeJobText(q.get('province')), district = districtName(q.get('district')), districtCode = q.get('districtCode');
     const skill = normalizeJobText(q.get('skill')), workMode = q.get('workMode');
-    let xs = opportunityValues().filter(o => !dataStatuses || dataStatuses.has(o.provenance.dataStatus)).map(fresh).map(o => o.location.precision === 'exact' ? { ...o, location: { ...o.location, distanceKm: +km(c, o.location).toFixed(2) } } : o)
+    const entries = catalogue === 'sqlite' ? sqliteOpportunityValues() : opportunityValues();
+    let xs = entries.filter(o => !dataStatuses || dataStatuses.has(o.provenance.dataStatus)).map(fresh).map(o => o.location.precision === 'exact' ? { ...o, location: { ...o.location, distanceKm: +km(c, o.location).toFixed(2) } } : o)
       .filter(o => group === 'all' || o.mapGroup === group).filter(o => !cat || o.category === cat)
       .filter(o => !text || (o.title + ' ' + (o.organization || '')).includes(text))
       .filter(o => !onlyMoney || o.money.basis !== 'none')
@@ -716,9 +731,11 @@ function createServer(opts = {}) {
   // Opportunities
   on('GET', '/v1/opportunities', ({ d, q, req }) => {
     const dataMode = q.get('dataMode') ?? 'all';
+    const catalogue = q.get('catalogue') ?? opts.opportunitySearchCatalogue ?? 'all';
     if (dataMode !== 'all' && !OPPORTUNITY_DATA_MODES.has(dataMode)) return E(400, 'VALIDATION', 'dataMode ไม่ถูกต้อง');
+    if (catalogue !== 'all' && catalogue !== 'sqlite') return E(400, 'VALIDATION', 'catalogue ไม่ถูกต้อง');
     if (q.has('workMode') && !WORK_MODES.has(q.get('workMode'))) return E(400, 'VALIDATION', 'workMode ไม่ถูกต้อง');
-    const res = search(d, q); if (!res) return E(400, 'VALIDATION', 'sort ไม่ถูกต้อง');
+    const res = search(d, q, catalogue); if (!res) return E(400, 'VALIDATION', 'sort ไม่ถูกต้อง');
     const limit = Math.min(100, Math.max(1, +(q.get('limit') || 30)));
     const start = q.get('cursor') ? +Buffer.from(q.get('cursor'), 'base64url').toString() || 0 : 0;
     const warn = allSourceStates().filter(s => s.state === 'failed').map(s => s.provider);
@@ -1828,7 +1845,10 @@ if (require.main === module) {
   const port = +(process.env.PORT || 8080);
   // `npm run mock` keeps data in contracts/.data/ (git-ignored) so a restart does not wipe the demo.
   const dataDir = process.env.APP_MODE === 'user' ? path.join(DIR, '.data', 'user') : path.join(DIR, '.data');
-  const s = createServer({ live: process.env.LIVE === '1', debug: true, jobDbFile: process.env.JOB_DB_FILE,
+  const configuredJobDb = process.env.JOB_DB_FILE;
+  const jobDbFile = configuredJobDb || (fs.existsSync(localCatalogueFile) ? localCatalogueFile : undefined);
+  const s = createServer({ live: process.env.LIVE === '1', debug: true, jobDbFile,
+    opportunitySearchCatalogue: 'sqlite', demoJobRefresh: Boolean(configuredJobDb),
     mockJobFeedFile: process.env.MOCK_JOB_FEED_FILE, jobicySync: process.env.JOBICY_SYNC === '1', jobFeedsFile: process.env.JOB_FEEDS_FILE,
     dataFile: process.env.DATA_FILE !== undefined ? process.env.DATA_FILE : path.join(dataDir, 'state.json'),
     aiLogFile: process.env.AI_LOG_FILE !== undefined ? process.env.AI_LOG_FILE : path.join(dataDir, 'ai-calls.jsonl') });
