@@ -31,6 +31,17 @@ P1 ส่งออก CommonJS `createChat(ports)` จาก `contracts/event/ai
 
 P1 เขียน unit test ด้วย fake ports ใน branch ตัวเอง P3 ทดสอบ HTTP และ ports ใน branch ตัวเองด้วยข้อมูล mock ที่โหลดจริง ถ้ายังไม่มี `chat.cjs` ให้ chat routes คืน 503 ที่อ่านได้ระหว่างซ้อม branch พอรวมแล้วต้องเรียก module จริงทั้งสาม route และทดสอบใหม่ การเชื่อม route เริ่มที่ P3 และใช้ approval path เดิมของ chat ตาม OpenAPI
 
+### ข้อตกลงเพิ่มเติมจาก Main ล่าสุดสำหรับวันแข่ง
+
+Source ที่ตรวจ: `2020bc5f13c289aad89d899b1e7592009bdce53f` (30 พ.ย. 2569) ไม่ใช่ SHA ของ build วันแข่งหรือหลักฐานว่า ZIP ถูก export จากรุ่นนี้ ตรวจ `STARTER-INVENTORY.json` และ preflight ของชุดที่ได้รับจริงก่อนเริ่ม
+
+- P1/P3 ล็อก seam สำหรับอ่านสิทธิ/preview จาก facts และค้นบริการ กทม. ก่อนแยก branch; P2 ใช้ OpenAPI เดียวกัน. `POST /v1/money/preview` ไม่เก็บข้อมูลและไม่ยืนยันสิทธิ; ถ้าต้องเปิดข้อมูลเดิมบน Home ให้ตกลงการเก็บ facts/state ต่อ device และ consent.
+- Starter มี `GET /v1/bangkok-services` (ส่ง `X-Device-Id`, optional `query` หรือ `id`) คืน `available, items, notice` จาก `contracts/adapters/bangkok-services.js` และ `docs/entities/database-script/demo/bangkok-services.db`. ชุดอ้างอิง 25 รายการค้นเมื่อ 27 พ.ย. 2569 มีสถานะ `curated_reference` ไม่ใช่การยืนยันสิทธิรายบุคคล; แยกจาก persona/งาน DEMO / MOCK. ไม่รวมเงินกู้หรือบริการเป็นยอดเงินรอรับ. หากฐานหาย (`available: false`) หรือผลว่าง ห้ามแต่งรายการ ยอดเงิน หรือ URL.
+- ใช้ SQLite ชุดที่เลือกและ provenance เดียวกันใน UI, AI และ fallback; ไม่สลับไป JSON คนละชุดโดยเงียบ. ล็อกกฎหางานให้ตรงกัน: เขตในคำขอก่อน ตามด้วยเขตที่ผู้ใช้กรอกเองที่รองรับ แล้วเขต ThaID ที่รองรับ; ถ้าไม่มีหรือกำกวมให้ถาม และขยายพื้นที่เมื่อผู้ใช้เลือก. ไม่เปลี่ยนกฎที่อยู่ทะเบียนสำหรับตรวจสิทธิ.
+- P2 ใช้ [UI design reference](https://github.com/otonzgd2/Money-Anywhere/blob/2020bc5f13c289aad89d899b1e7592009bdce53f/docs/handoff/thang-rot-ui-refresh.md) เป็นแบบหน้าตาเมื่อกติกาอนุญาต ไม่คัดลอกแอปที่ทำเสร็จแล้ว. ห้าแท็บ: หน้าแรก / คุยกับ AI / โอกาส / แผนของฉัน / บัญชี. ให้เส้นพิชมาก่อน; ป้าย/ยอด/สถานะมาจาก API. ลิงก์เสียหรือไม่พร้อมให้แจ้งตามจริง ฟอร์มสมัครตัวอย่างเปิดเฉพาะ DEMO.
+- P1 ตรวจ guard จากพฤติกรรมอ้างอิงล่าสุด: ใช้ยอดจากฟิลด์เงินของ tool เท่านั้น ไม่ใช้ ID/เขต/วันที่เป็นยอด ไม่แสดงเปอร์เซ็นต์ที่ยืนยันไม่ได้ ตัด tool markup และไม่ชวนกดยืนยันหรืออ้างบันทึกเมื่อไม่มี action จริง.
+- ก่อน freeze ตรวจทั้งเส้นแม่มีนบุรีและ smoke บางนา รวม endpoint บริการ กทม. (ฐานพร้อม, รายการมี sources/วันที่ค้น, ผลว่าง), กรณีบ้านไม่ท่วม งานครัวเท่านั้น ยืนยันซ้ำ และ timeout. จด SHA วันแข่ง, APK/DB hash, API URL และ provider/model; ทดสอบบนเครื่องจริงโดยไม่พึ่ง LAN/VPN เดิม. `--starter` ไม่ยืนยัน live AI หรือพิชทั้งเส้น.
+
 ## 10:00–10:45 | วางสามพรอมต์นี้คนละ branch
 
 ### P1 | หัวหน้าทีมและ AI orchestration | 30–40 นาที
@@ -42,7 +53,7 @@ P1 เขียน unit test ด้วย fake ports ใน branch ตัวเ�
 ### P2 | Flutter และทดสอบ Android | 25–35 นาที
 
 ```text
-/aidlc --scope express Own app/** on p2-mobile. Read event-brief.md, contracts/openapi.yaml and docs/competition/skillwar/full-score-spec.md (S3–S4). Keep the starter shell and implement one mobile route: AI consent, Thai chat, source-labelled results, confirm one save, open the saved plan. Start with contract-shaped widget fixtures stored only under app/test while the API is built. Render DEMO / MOCK on every mock row; launch only http/https and show unavailable status. Support old replies without opportunityLinks, fallback_rules, maskedText, action retry with the same actionId after lost confirmation, and a closed listing message on 409. Run flutter analyze and targeted widget tests, then build/install debug APK with the actual local API URL. Test on device when one is attached. Work locally; do not deploy or edit contracts. Report SHA, APK path/URL, tests and what was actually driven on Android.
+/aidlc --scope express Own app/** on p2-mobile. Read event-brief.md, Money-Anywhere-Event-Prompts.md (Min Buri pitch, shared data policy and UI reference), contracts/openapi.yaml and docs/competition/skillwar/full-score-spec.md (S3–S4). Keep the starter shell and implement the core mobile route first: AI consent, Thai chat, source-labelled results, confirm one save, open the saved plan. Start with contract-shaped widget fixtures stored only under app/test while the API is built. Render DEMO / MOCK on every mock row; launch only http/https and show unavailable status. Support old replies without opportunityLinks, fallback_rules, maskedText, action retry with the same actionId after lost confirmation, and a closed listing message on 409. Run flutter analyze and targeted widget tests, then build/install debug APK with the actual local API URL. Test on device when one is attached. Work locally; do not deploy or edit contracts. Report SHA, APK path/URL, tests and what was actually driven on Android.
 ```
 
 ### P3 | API และ mock data | 25–40 นาที
@@ -92,7 +103,7 @@ node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --requi
 ```
 
 ชี้ URL ที่ backend ทำงานจริง หากใช้มือถือ USB ให้รัน backend บนเครื่องที่เสียบมือถือแล้วใช้ `adb reverse tcp:8080 tcp:8080` Kiro ที่เขียนโค้ดใช้การตั้งค่าของ Kiro ส่วน provider ที่แอปเรียกตอนรันใช้ credential และ URL ของ app backend ตามโจทย์วันแข่ง สองส่วนนี้ตรวจแยกกัน
-# เคสพิชแม่มีนบุรี: เพิ่มในงานของ P1–P3
+## เคสพิชแม่มีนบุรี: เพิ่มในงานของ P1–P3
 
 ข้อมูลเคสอยู่ใน `contracts/fixtures/minburi-pitch-demo.json` เป็นข้อมูลสมมติ รายการสิทธิมีแหล่งอ้างอิง แต่ต้องตรวจเงื่อนไขและยอดกับหน่วยงาน แสดง `DEMO / MOCK` และ `รอตรวจยอด` เสมอ ห้ามนำบทพูดมาตอบแทนผล AI ที่รันจริง
 
