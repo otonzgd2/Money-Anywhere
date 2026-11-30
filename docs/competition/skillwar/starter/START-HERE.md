@@ -6,7 +6,7 @@
 2. จากรากโฟลเดอร์ เปิด API ด้วย `node contracts/starter-server.cjs` ค่าเริ่มต้นคือ `http://127.0.0.1:8080` และใช้สำเนา SQLite แยกใน `contracts/.data/` ทุกครั้ง เปลี่ยน port ด้วยตัวแปร `PORT`
 3. เปิดอีก terminal แล้วรัน `node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --starter` เพื่อยืนยัน health, consent และรายการบางนาจาก SQLite
 4. เข้า `app/` แล้วรัน `flutter pub get`, `flutter analyze` และ `flutter test` ใช้ Android Emulator กับ `flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080` หรือมือถือ USB กับ `adb reverse tcp:8080 tcp:8080` แล้ว `flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8080`
-5. เลือก agent `aidlc` ใน Kiro IDE หรือใช้ `kiro-cli --v3` แล้วเปิด [พรอมต์วันแข่ง](Money-Anywhere-Event-Prompts.md) แล้วทำเส้นแชตค้นงานและบันทึกแผนก่อน เมื่อกำหนด provider และทำเส้นทางหลักแล้ว ให้รัน `node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --require-live` และซ้อมเคสใน [รายการ QA](docs/competition/skillwar/qa-scenarios.json) บน Android
+5. เลือก agent `aidlc` ใน Kiro IDE หรือใช้ `kiro-cli --v3` แล้วเปิด [พรอมต์วันแข่ง](Money-Anywhere-Event-Prompts.md) แล้วทำเส้นแม่มีนบุรีตั้งแต่ consent ถึงสิทธิ งาน การยืนยัน และ Home ตามข้อตกลงและเช็กลิสต์ร่วมก่อน เมื่อกำหนด provider และทำเส้นทางหลักแล้ว ให้รัน `node docs/competition/skillwar/check-event-api.cjs http://127.0.0.1:8080 --require-live` และซ้อมเคสใน [รายการ QA](docs/competition/skillwar/qa-scenarios.json) บน Android
 
 ก่อนแข่งให้ซ้อมในโฟลเดอร์ทิ้ง ใช้ `node preflight-event.cjs` ทันทีหลังแตก ZIP เพื่อตรวจไฟล์, เครื่องมือ และ `aidlc doctor --offline` ชุดนี้มีไฟล์โปรเจกต์ AI-DLC 2.11.4 เครื่องของแต่ละคนต้องมีคำสั่ง `aidlc` ใน PATH และเปิด Kiro ได้อยู่แล้ว ถ้า file hashes เปลี่ยนหลังเริ่มพัฒนา ให้ใช้ `aidlc doctor --offline` โดยตรง
 
@@ -23,3 +23,5 @@ API ตั้งต้นรองรับ health, app-config, taxonomies, priv
 ฐาน `docs/entities/database-script/demo/bangkok-services.db` มี 25 รายการอ้างอิงสิทธิและบริการในกรุงเทพฯ จากการค้นวันที่ 27 พ.ย. 2569 เรียก `GET /v1/bangkok-services` พร้อม `X-Device-Id` เพื่อดูรายการหรือใส่ `query` ค้นคำสั้น ๆ ข้อมูลนี้ไม่ใช่สิทธิรายบุคคล เงินกู้เป็นหนี้ และต้องตรวจเงื่อนไขปัจจุบันกับหน่วยงาน
 
 จดผลจริงใน [เช็กลิสต์พร้อมขึ้นเวที](docs/competition/skillwar/stage-checklist.md) และใช้ [คู่มือวันแข่ง](docs/competition/skillwar/event-runbook.md) สำหรับเวลาส่ง, บทสาธิต, Android, เด็ค และวิดีโอสำรอง
+
+ก่อนแยก branch ให้ P1–P3 อ่านลำดับเอกสาร จุดเชื่อม และเช็กลิสต์แม่มีนบุรีใน [พรอมต์วันแข่ง](Money-Anywhere-Event-Prompts.md) ร่วมกัน ใช้ `full-score-spec.md` เป็นข้อมูลอ้างอิงย้อนหลัง ไม่ใช่ผลทดสอบของ build วันแข่ง
